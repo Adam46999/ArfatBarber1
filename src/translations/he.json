@@ -179,8 +179,9 @@
                      "empty":  "אין כרגע מוצרים בקטגוריה זו",
                      "hero_title":  "מוצרים שנבחרו בקפידה"
                  },
-  "success_whatsapp_hint": "שמרו את הקוד ופרטי התור אצלכם. ההודעה מוכנה לשליחה למספר שלכם.",
-  "success_whatsapp_action": "שליחת הקוד ופרטי התור לוואטסאפ",
+  "success_whatsapp_hint": "לשינוי או ביטול התור בקלות. ההודעה מוכנה לשליחה למספר שלכם.",
+  "success_whatsapp_action": "שליחת הקוד ופרטי התור",
   "success_whatsapp_title": "שמרו את פרטי התור שלכם",
-  "success_whatsapp_reminder": "אל תשכחו לשמור את הקוד"
+  "success_whatsapp_reminder": "אל תשכחו לשמור את הקוד",
+  "success_whatsapp_subtitle": "לוואטסאפ האישי שלכם"
 }

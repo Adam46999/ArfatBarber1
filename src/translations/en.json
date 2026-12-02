@@ -179,8 +179,9 @@
                      "empty":  "No products are available in this category",
                      "hero_title":  "Carefully Selected Products"
                  },
-  "success_whatsapp_hint": "Keep your booking code and details handy. Your message is ready to send to your number.",
-  "success_whatsapp_action": "Send code and booking details to WhatsApp",
+  "success_whatsapp_hint": "Easily change or cancel your booking. Your message is ready to send to your number.",
+  "success_whatsapp_action": "Send code and booking details",
   "success_whatsapp_title": "Save your booking details",
-  "success_whatsapp_reminder": "Don't forget to save your code"
+  "success_whatsapp_reminder": "Don't forget to save your code",
+  "success_whatsapp_subtitle": "To your own WhatsApp"
 }

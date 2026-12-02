@@ -179,8 +179,9 @@
                      "empty":  "لا توجد منتجات في هذا القسم حاليًا",
                      "hero_title":  "منتجات مختارة بعناية"
                  },
-  "success_whatsapp_hint": "خلي كود الحجز وتفاصيله محفوظة عندك. الرسالة جاهزة للإرسال لرقمك.",
-  "success_whatsapp_action": "إرسال الكود وتفاصيل الحجز للواتساب",
+  "success_whatsapp_hint": "لتعديل أو إلغاء حجزك بسهولة. الرسالة جاهزة للإرسال لرقمك.",
+  "success_whatsapp_action": "إرسال الكود وتفاصيل الحجز",
   "success_whatsapp_title": "احفظ تفاصيل حجزك",
-  "success_whatsapp_reminder": "لا تنسى تحفظ الكود"
+  "success_whatsapp_reminder": "لا تنسى تحفظ الكود",
+  "success_whatsapp_subtitle": "إلى الواتساب الخاص بك"
 }

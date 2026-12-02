@@ -134,7 +134,7 @@ export default function SuccessModal({
         </p>
 
         {canSendToWhatsApp ? (
-          <div className="w-full rounded-2xl border border-[#e5d8bb] bg-[#f8f5ed] p-3.5">
+          <div className="w-full rounded-[20px] border border-[#e5d8bb] bg-gradient-to-br from-[#fffdf8] to-[#f8f5ed] p-3.5">
 
             <style>{`
               @keyframes arfatWhatsappGlow {
@@ -149,10 +149,10 @@ export default function SuccessModal({
 
               @keyframes arfatWhatsappShine {
                 0%, 15% {
-                  transform: translateX(330%) skewX(-15deg);
+                  transform: translateX(330%) skewX(-18deg);
                 }
                 55%, 100% {
-                  transform: translateX(-150%) skewX(-15deg);
+                  transform: translateX(-150%) skewX(-18deg);
                 }
               }
 
@@ -169,6 +169,7 @@ export default function SuccessModal({
                   left: 0;
                   width: 45%;
                   pointer-events: none;
+                  z-index: 0;
                   background: linear-gradient(
                     105deg,
                     transparent,
@@ -177,12 +178,12 @@ export default function SuccessModal({
                     rgba(210,65,75,.12) 75%,
                     transparent
                   );
-                  transform: translateX(330%) skewX(-15deg);
+                  transform: translateX(330%) skewX(-18deg);
                   animation: arfatWhatsappShine 3s ease-in-out infinite;
                 }
               }
               @keyframes arfatBellAttention {
-                0%, 76%, 100% { transform: rotate(0); }
+                0%, 65%, 100% { transform: rotate(0); }
                 80% { transform: rotate(12deg); }
                 84% { transform: rotate(-12deg); }
                 88% { transform: rotate(8deg); }
@@ -190,7 +191,7 @@ export default function SuccessModal({
               }
 
               @keyframes arfatArrowAttention {
-                0%, 70%, 100% { transform: translateY(0); }
+                0%, 65%, 100% { transform: translateY(0); }
                 82% { transform: translateY(4px); }
                 92% { transform: translateY(0); }
               }
@@ -214,7 +215,7 @@ export default function SuccessModal({
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="h-7 w-7"
+                className="h-10 w-10 rounded-[14px] bg-[#f0e7d4] p-2"
                 aria-hidden="true"
               >
                 <path d="M6 4h12v17l-6-4-6 4z" />
@@ -272,15 +273,16 @@ export default function SuccessModal({
               rel="noopener noreferrer"
               onClick={() => setWhatsappClicked(true)}
               className={[
-                "relative flex min-h-[66px] w-full items-center justify-center gap-3 overflow-hidden",
-                "rounded-2xl border border-[#ba5555] bg-white px-3 py-3.5",
+                "relative isolate flex min-h-[70px] w-full items-center gap-2.5 overflow-hidden",
+                "rounded-[17px] border border-[#ce9996] bg-white px-3 py-3",
                 "text-[15px] font-extrabold leading-6 text-[#a32e32]",
-                "shadow-sm transition-colors hover:bg-[#fff8f8]",
+                "shadow-sm transition-all duration-200 hover:bg-[#fff8f8] active:scale-[0.985]",
                 "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#f2cece]",
                 !whatsappClicked ? "arfat-whatsapp-attention" : "",
               ].join(" ")}
             >
-              <svg
+              <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] border border-[#d9eee0] bg-[#edf8f0]">
+<svg
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 className="h-7 w-7 shrink-0 text-[#16a34a]"
@@ -288,12 +290,33 @@ export default function SuccessModal({
               >
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.004 2a10 10 0 0 0-8.64 15.04L2 22l5.09-1.335A10 10 0 1 0 12.004 2m0 18.166a8.16 8.16 0 0 1-4.163-1.14l-.299-.178-3.022.792.806-2.945-.195-.302a8.166 8.166 0 1 1 6.873 3.773"/>
               </svg>
+</span>
 
-              <span className="relative min-w-0">
-                {t("success_whatsapp_action", {
-                  defaultValue: "إرسال الكود وتفاصيل الحجز للواتساب"
-                })}
+              <span className="relative z-10 min-w-0 flex-1 text-start">
+                <span className="block text-[14px] font-extrabold leading-5 text-[#a32e32]">
+                  {t("success_whatsapp_action", {
+                    defaultValue: "إرسال الكود وتفاصيل الحجز"
+                  })}
+                </span>
+                <span className="mt-1 block text-[12px] font-medium leading-5 text-[#947472]">
+                  {t("success_whatsapp_subtitle", {
+                    defaultValue: "إلى الواتساب الخاص بك"
+                  })}
+                </span>
               </span>
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="relative z-10 h-4 w-4 shrink-0 text-[#b33b36] rtl:rotate-180"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6"/>
+              </svg>
             </a>
 
             <p className="mt-3 text-xs font-medium leading-5 text-[#786b55]">
