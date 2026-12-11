@@ -495,3 +495,14 @@ html[data-arfat-theme="dark"] .arfat-public {
   --hero-arabic-display-shadow:
     0 2px 10px rgba(0,0,0,.55);
 }
+
+/* GOLDEN EDGE V14E */
+
+.arfat-public {
+  --hero-edge-color: #CBA875;
+  --hero-edge-size: 0.85px;
+  --hero-edge-negative: -0.85px;
+  --hero-edge-diagonal: 0.60px;
+  --hero-edge-diagonal-negative: -0.60px;
+  --hero-edge-shadow: rgba(0,0,0,.38);
+}

@@ -806,3 +806,20 @@ position: absolute;
   line-height: 1.24;
   text-wrap: balance;
 }
+
+/* GOLDEN EDGE V14E
+   Preserve Arabic glyph connections.
+   Apply exterior color to the rendered text.
+*/
+
+.arfat-public .hero-title[data-hero-arabic="true"] {
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+
+  filter:
+    drop-shadow(var(--hero-edge-size) 0 0 var(--hero-edge-color))
+    drop-shadow(var(--hero-edge-negative) 0 0 var(--hero-edge-color))
+    drop-shadow(0 var(--hero-edge-size) 0 var(--hero-edge-color))
+    drop-shadow(0 var(--hero-edge-negative) 0 var(--hero-edge-color))
+    drop-shadow(0 3px 5px var(--hero-edge-shadow));
+}
