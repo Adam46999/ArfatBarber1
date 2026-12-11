@@ -168,24 +168,24 @@ function InstagramSlider() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#fbfaf7_0%,#f3ead7_48%,#fbfaf7_100%)] px-3 py-12 text-center sm:px-5 md:px-10 md:py-20">
+      <section className="relative overflow-hidden bg-[var(--arfat-page)] text-[var(--arfat-text)] px-3 py-12 text-center sm:px-5 md:px-10 md:py-20">
         <div
           className="pointer-events-none absolute inset-0"
           aria-hidden="true"
         >
           <div className="absolute -left-28 -top-28 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
           <div className="absolute -bottom-28 -right-28 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
-          <div className="absolute left-1/2 top-4 h-40 w-[72%] -translate-x-1/2 rounded-full bg-white/60 blur-3xl" />
+          <div className="absolute left-1/2 top-4 h-40 w-[72%] -translate-x-1/2 rounded-full bg-[var(--arfat-glow)] blur-3xl" />
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/35 to-transparent" />
         </div>
 
         <div
-          className="relative isolate mx-auto max-w-5xl overflow-hidden rounded-[32px] border border-[#d6b864]/40 bg-[linear-gradient(180deg,rgba(255,255,255,0.96)_0%,rgba(255,252,245,0.92)_100%)] px-3 py-6 shadow-[0_28px_80px_rgba(71,52,15,0.16)] ring-1 ring-white/90 backdrop-blur-xl sm:px-5 sm:py-8 md:rounded-[38px] md:px-7 md:py-10"
+          className="relative isolate mx-auto max-w-5xl overflow-hidden rounded-[32px] border arfat-surface px-3 py-6 shadow-none ring-0 backdrop-blur-xl sm:px-5 sm:py-8 md:rounded-[38px] md:px-7 md:py-10"
           data-aos="fade-up"
         >
           <div className="relative z-10 mx-auto mb-6 max-w-2xl px-2 md:mb-9">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#d5b55f]/35 bg-[#fbf4df]/80 px-3 py-1.5 shadow-[0_6px_18px_rgba(159,119,31,0.10)] backdrop-blur">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#c79a36]/12 text-[#9a7220]">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--arfat-border)] bg-[var(--arfat-selected)] px-3 py-1.5 shadow-[0_6px_18px_rgba(159,119,31,0.10)] backdrop-blur">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#c79a36]/12 text-[var(--arfat-accent)]">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -202,7 +202,7 @@ function InstagramSlider() {
                 </svg>
               </span>
 
-              <span className="text-[11px] font-extrabold tabular-nums tracking-[0.18em] text-[#806628]">
+              <span className="text-[11px] font-extrabold tabular-nums tracking-[0.18em] text-[var(--arfat-accent)]">
                 {images.length}
               </span>
 
@@ -211,7 +211,7 @@ function InstagramSlider() {
               <span className="h-1.5 w-1.5 rounded-full bg-[#c79a36] shadow-[0_0_0_4px_rgba(199,154,54,0.10)]" />
             </div>
 
-            <h2 className="font-heading text-[2rem] font-black leading-tight tracking-[-0.025em] text-[#30291f] sm:text-4xl md:text-[2.65rem]">
+            <h2 className="font-heading text-[2rem] font-black leading-tight tracking-[-0.025em] text-[var(--arfat-text)] sm:text-4xl md:text-[2.65rem]">
               <span className="relative inline-block">
                 {t("slider_title") || "????? ?? ???????"}
 
@@ -226,11 +226,11 @@ function InstagramSlider() {
               className="mt-5 flex items-center justify-center md:hidden"
               aria-hidden="true"
             >
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-black/[0.06] bg-white/75 px-3 py-1.5 shadow-sm backdrop-blur">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--arfat-border)] bg-[var(--arfat-surface)] px-3 py-1.5 shadow-sm backdrop-blur">
                 <svg
                   viewBox="0 0 32 16"
                   fill="none"
-                  className="h-4 w-8 text-[#9a7b39] motion-safe:animate-pulse"
+                  className="h-4 w-8 text-[var(--arfat-muted)] motion-safe:animate-pulse"
                 >
                   <path
                     d="M2 8h28M6 4 2 8l4 4M26 4l4 4-4 4"
@@ -250,11 +250,11 @@ function InstagramSlider() {
             </div>
           </div>
 
-          <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[28px] border border-[#d4b76d]/30 bg-[linear-gradient(180deg,rgba(241,232,213,0.82)_0%,rgba(255,255,255,0.78)_100%)] p-1.5 shadow-[0_18px_48px_rgba(59,44,13,0.13)] ring-1 ring-white/75 sm:p-2 md:rounded-[34px]">
-            <div className="pointer-events-none absolute inset-x-8 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white to-transparent" aria-hidden="true" />
+          <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[28px] border border-[var(--arfat-border)] bg-[var(--arfat-soft)] p-1.5 shadow-none ring-0 sm:p-2 md:rounded-[34px]">
+            <div className="pointer-events-none absolute inset-x-8 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[var(--arfat-divider)] to-transparent" aria-hidden="true" />
 
-            <div className="pointer-events-none absolute left-3 top-3 z-20 h-7 w-7 rounded-tl-xl border-l border-t border-white/65" aria-hidden="true" />
-            <div className="pointer-events-none absolute right-3 top-3 z-20 h-7 w-7 rounded-tr-xl border-r border-t border-white/65" aria-hidden="true" />
+            <div className="pointer-events-none absolute left-3 top-3 z-20 h-7 w-7 rounded-tl-xl border-l border-t border-[var(--arfat-border)]" aria-hidden="true" />
+            <div className="pointer-events-none absolute right-3 top-3 z-20 h-7 w-7 rounded-tr-xl border-r border-t border-[var(--arfat-border)]" aria-hidden="true" />
             <Swiper
               modules={[Thumbs]}
               onSwiper={setMainSwiper}
@@ -289,12 +289,12 @@ function InstagramSlider() {
                   <button
                     type="button"
                     onClick={() => setOpenedImage(index)}
-                    className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[26px] border border-white/70 bg-[#17140f] text-left shadow-[0_18px_44px_rgba(31,23,8,0.22)] outline-none transition duration-300 active:scale-[0.995] focus-visible:ring-4 focus-visible:ring-gold/40 md:rounded-[32px]"
+                    className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[26px] border border-[var(--arfat-border)] bg-[var(--arfat-night)] text-left shadow-[0_18px_44px_rgba(31,23,8,0.22)] outline-none transition duration-300 active:scale-[0.995] focus-visible:ring-4 focus-visible:ring-gold/40 md:rounded-[32px]"
                     aria-label={`${t("open_image") || "فتح الصورة"} ${
                       index + 1
                     }`}
                   >
-                    <div className="relative isolate flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-[#17140f] sm:aspect-[16/11] md:aspect-[16/10]">
+                    <div className="relative isolate flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-[var(--arfat-night)] sm:aspect-[16/11] md:aspect-[16/10]">
                       <img
                         src={image}
                         alt=""
@@ -327,16 +327,16 @@ function InstagramSlider() {
             </Swiper>
 
             <div className="mt-4 flex items-center gap-3 px-1 md:mt-5">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/[0.08]">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--arfat-track)]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#c99a35] to-gold transition-[width] duration-300 ease-out"
+                  className="h-full rounded-full bg-[var(--arfat-gold-fill)] transition-[width] duration-300 ease-out"
                   style={{
                     width: `${((activeIndex + 1) / images.length) * 100}%`,
                   }}
                 />
               </div>
 
-              <span className="min-w-[3.8rem] text-end text-xs font-bold tabular-nums tracking-wide text-[#7c6740]">
+              <span className="min-w-[3.8rem] text-end text-xs font-bold tabular-nums tracking-wide text-[var(--arfat-muted)]">
                 {activeIndex + 1} / {images.length}
               </span>
             </div>
@@ -375,7 +375,7 @@ function InstagramSlider() {
                       <button
                         type="button"
                         onClick={() => handleThumbnailClick(index)}
-                        className={`relative block aspect-square w-full overflow-hidden rounded-[15px] border-[3px] bg-[#eeeae1] outline-none transition-all duration-300 focus-visible:ring-4 focus-visible:ring-gold/30 ${
+                        className={`relative block aspect-square w-full overflow-hidden rounded-[15px] border-[3px] bg-[var(--arfat-soft)] outline-none transition-all duration-300 focus-visible:ring-4 focus-visible:ring-gold/30 ${
                           isActive
                             ? "scale-[0.98] border-gold opacity-100 shadow-[0_8px_22px_rgba(179,135,39,0.24)]"
                             : "border-transparent opacity-55 hover:opacity-85"

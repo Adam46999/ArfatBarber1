@@ -4,6 +4,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
 
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var mode = "system";
+        try {
+          mode = localStorage.getItem("arfat-theme") || "system";
+        } catch (_) {}
+        if (mode !== "light" && mode !== "dark") {
+          mode = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark" : "light";
+        }
+        document.documentElement.dataset.arfatTheme = mode;
+      })();
+    </script>
 <link rel="icon" type="image/png" href="/barber-logo.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="/pwa-icon-180.png" />

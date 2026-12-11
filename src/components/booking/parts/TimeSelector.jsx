@@ -90,19 +90,19 @@ export default function TimeSelector({
   if (!hours || availableTimes.length === 0) {
     return (
       <div
-        className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 text-right"
+        className="flex items-start gap-3 rounded-2xl border border-[var(--arfat-warning-border)] bg-[var(--arfat-warning-soft)] px-4 py-4 text-right"
         role="status"
       >
-        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-amber-700 shadow-sm">
+        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--arfat-warning-soft)] text-[var(--arfat-warning)] shadow-sm">
           <ClockIcon />
         </div>
 
         <div>
-          <p className="text-sm font-bold text-amber-900">
+          <p className="text-sm font-bold text-[var(--arfat-warning)]">
             {translate(t, "no_hours", "لا توجد مواعيد متاحة في هذا اليوم.")}
           </p>
 
-          <p className="mt-1 text-xs leading-5 text-amber-800">
+          <p className="mt-1 text-xs leading-5 text-[var(--arfat-warning)]">
             {translate(
               t,
               "choose_another_day",
@@ -139,15 +139,15 @@ export default function TimeSelector({
               "focus-visible:ring-4 focus-visible:ring-gold/25",
 
               isSelected
-                ? "border-[#b98a21] bg-gradient-to-br from-[#e6bd57] to-[#f3d77f] text-[#172033] shadow-[0_6px_14px_rgba(185,138,33,0.22)]"
-                : "border-slate-300 bg-white text-slate-800 hover:border-[#c9a64d] hover:bg-[#fffaf0]",
+                ? "border-[var(--arfat-gold-fill)] bg-[var(--arfat-gold-fill)] text-[var(--arfat-on-gold)] shadow-[0_6px_14px_rgba(185,138,33,0.22)]"
+                : "border-[var(--arfat-control-border)] bg-[var(--arfat-surface)] text-[var(--arfat-text)] hover:border-[var(--arfat-accent)] hover:bg-[var(--arfat-soft)]",
             ].join(" ")}
           >
             <span>{time}</span>
 
             {isSelected && (
               <span
-                className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-white/80 text-[#806013]"
+                className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[var(--arfat-on-gold)] text-[var(--arfat-gold-fill)]"
                 aria-hidden="true"
               >
                 <CheckIcon />

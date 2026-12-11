@@ -32,7 +32,7 @@ function Footer() {
 
   return (
     <footer
-      className="relative overflow-hidden bg-[#171717] px-4 pb-24 pt-12 text-[#f5f1e8] font-body sm:px-6 sm:pb-16 sm:pt-14"
+      className="relative overflow-hidden bg-[var(--arfat-night)] px-4 pb-24 pt-12 text-[#f5f1e8] font-body sm:px-6 sm:pb-16 sm:pt-14"
       dir="rtl"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">

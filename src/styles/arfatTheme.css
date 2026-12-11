@@ -1,0 +1,460 @@
+/* ARFAT unified semantic design system */
+
+.arfat-public {
+  --arfat-page: #f1ede5;
+  --arfat-section: #eae4d9;
+  --arfat-surface: #faf7f0;
+  --arfat-soft: #e7e0d4;
+  --arfat-input: #f5f1e9;
+  --arfat-text: #28241e;
+  --arfat-muted: #675e51;
+  --arfat-border: #cfc3b0;
+  --arfat-accent: #795629;
+  --arfat-selected: #e9d9bc;
+  --arfat-action: #332a20;
+  --arfat-on-action: #fff8ec;
+  --arfat-brand: #d4b37b;
+  --arfat-night: #191919;
+  --arfat-night-text: #f5eee1;
+  --arfat-focus: #936b35;
+  --arfat-shadow: 0 10px 28px rgba(44,33,17,.07);
+
+  color-scheme: light;
+  background: var(--arfat-page);
+  color: var(--arfat-text);
+}
+
+html[data-arfat-theme="dark"] .arfat-public {
+  --arfat-page: #121212;
+  --arfat-section: #181818;
+  --arfat-surface: #222222;
+  --arfat-soft: #292929;
+  --arfat-input: #1b1b1b;
+  --arfat-text: #f3f0ea;
+  --arfat-muted: #b6b3ad;
+  --arfat-border: #424242;
+  --arfat-accent: #d6b681;
+  --arfat-selected: #393126;
+  --arfat-action: #d4b37b;
+  --arfat-on-action: #221b11;
+  --arfat-brand: #d4b37b;
+  --arfat-night: #151515;
+  --arfat-night-text: #f5eee1;
+  --arfat-focus: #dfbd85;
+  --arfat-shadow: 0 10px 28px rgba(0,0,0,.14);
+
+  color-scheme: dark;
+}
+
+.arfat-public .arfat-theme-picker {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(212,179,123,.26);
+  border-radius: 13px;
+  background: rgba(212,179,123,.09);
+  color: var(--arfat-brand);
+}
+
+.arfat-public .arfat-theme-picker:focus-within {
+  outline: 2px solid var(--arfat-brand);
+  outline-offset: 3px;
+}
+
+.arfat-public .arfat-header {
+  background: var(--arfat-night);
+  border-bottom: 1px solid rgba(212,179,123,.24);
+  box-shadow: 0 4px 20px rgba(0,0,0,.10);
+}
+
+.arfat-public .arfat-language {
+  min-height: 44px;
+  color: var(--arfat-night-text);
+  background: #252525;
+  border-color: rgba(212,179,123,.24);
+  box-shadow: none;
+}
+
+.arfat-public .arfat-language option {
+  background: #252525;
+  color: #f5eee1;
+}
+
+.arfat-public .arfat-section-title {
+  color: var(--arfat-text);
+  font-size: clamp(25px,5.8vw,34px);
+  line-height: 1.4;
+  letter-spacing: normal;
+  font-weight: 800;
+}
+
+.arfat-public .arfat-section-icon {
+  background: var(--arfat-selected);
+  color: var(--arfat-accent);
+}
+
+.arfat-public .arfat-section-line {
+  background: var(--arfat-accent);
+  width: 36px;
+  height: 2px;
+  box-shadow: none;
+}
+
+.arfat-public .arfat-surface {
+  background: var(--arfat-surface);
+  color: var(--arfat-text);
+  border-color: var(--arfat-border);
+  box-shadow: var(--arfat-shadow);
+}
+
+.arfat-public .arfat-input {
+  background: var(--arfat-input);
+  color: var(--arfat-text);
+}
+
+.arfat-public .arfat-input::placeholder {
+  color: var(--arfat-muted);
+  opacity: .85;
+}
+
+.arfat-public .arfat-action {
+  background: var(--arfat-action);
+  color: var(--arfat-on-action);
+  border-color: var(--arfat-action);
+}
+
+.arfat-public .arfat-action:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 360px) {
+  .arfat-public .arfat-header > div:first-of-type {
+    padding-inline: 8px;
+  }
+
+  .arfat-public .arfat-header a[aria-label="Arfat Barber - Home"] {
+    gap: 6px;
+  }
+
+  .arfat-public .arfat-header a[aria-label="Arfat Barber - Home"] img {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arfat-public .arfat-theme-picker {
+    transition: none;
+  }
+}
+/* V6 - centralized color roles */
+
+.arfat-public {
+  --arfat-disabled-bg: #e8e4dc;
+  --arfat-disabled-text: #716b61;
+  --arfat-control-border: #bcb3a5;
+  --arfat-success: #286c47;
+  --arfat-success-soft: #e1eee5;
+  --arfat-warning: #865a16;
+  --arfat-warning-soft: #f4e8cc;
+  --arfat-danger: #a52c3d;
+  --arfat-danger-soft: #f8e5e7;
+  --arfat-gold-fill: #cba875;
+  --arfat-on-gold: #191919;
+  --arfat-track: #ded9d0;
+  --arfat-glow: rgba(203,168,117,.08);
+}
+
+html[data-arfat-theme="dark"] .arfat-public {
+  --arfat-disabled-bg: #1e1e1e;
+  --arfat-disabled-text: #96938d;
+  --arfat-control-border: #77736d;
+  --arfat-success: #95d1ac;
+  --arfat-success-soft: #20382a;
+  --arfat-warning: #e5bd79;
+  --arfat-warning-soft: #3b3020;
+  --arfat-danger: #f29ba6;
+  --arfat-danger-soft: #3d2429;
+  --arfat-gold-fill: #cba875;
+  --arfat-on-gold: #191919;
+  --arfat-track: #383838;
+  --arfat-glow: rgba(203,168,117,.035);
+}
+
+.arfat-public .arfat-input {
+  border-color: var(--arfat-control-border);
+}
+
+.arfat-public .arfat-color-primary {
+  background: var(--arfat-gold-fill);
+  border-color: var(--arfat-gold-fill);
+  color: var(--arfat-on-gold);
+}
+
+.arfat-public .arfat-color-secondary {
+  background: var(--arfat-surface);
+  border-color: var(--arfat-control-border);
+  color: var(--arfat-text);
+}
+
+.arfat-public .arfat-color-secondary:hover {
+  background: var(--arfat-soft);
+  color: var(--arfat-text);
+}
+
+.arfat-public .arfat-color-disabled {
+  background: var(--arfat-disabled-bg);
+  border-color: var(--arfat-border);
+  color: var(--arfat-disabled-text);
+}
+
+.arfat-public .arfat-color-selected {
+  background: var(--arfat-selected);
+  border-color: var(--arfat-accent);
+  color: var(--arfat-accent);
+}
+
+.arfat-public .arfat-color-danger {
+  background: var(--arfat-danger-soft);
+  color: var(--arfat-danger);
+}
+
+.arfat-public .arfat-color-success {
+  background: var(--arfat-success-soft);
+  color: var(--arfat-success);
+}
+/* ====================================================
+   SIGNATURE HERO V7
+   Central visual identity
+   ==================================================== */
+
+.arfat-public {
+  --hero-background: #171717;
+  --hero-text: #f8f5ee;
+  --hero-muted: #e2dfd8;
+  --hero-accent: #dfc394;
+  --hero-gold: var(--arfat-gold-fill, #cba875);
+  --hero-gold-hover: #dfbf8c;
+  --hero-on-gold: var(--arfat-on-gold, #191919);
+  --hero-glass: rgba(17,17,17,.68);
+  --hero-border: rgba(223,195,148,.36);
+  --hero-note-bg: rgba(23,23,23,.94);
+  --hero-note-border: rgba(223,195,148,.24);
+  --hero-danger: #f3a5ae;
+  --hero-danger-bg: #40262a;
+  --hero-success: #9ddbb5;
+  --hero-success-bg: #20392a;
+  --hero-button-radius: 14px;
+  --hero-note-radius: 16px;
+  --hero-motion-duration: 220ms;
+  --hero-image-filter:
+    grayscale(.45) saturate(.85)
+    contrast(1.06) brightness(1.04);
+  --hero-overlay-center: rgba(12,12,12,.52);
+  --hero-overlay-edge: rgba(12,12,12,.08);
+  --hero-transition: var(--arfat-page);
+}
+
+html[data-arfat-theme="dark"] .arfat-public {
+  --hero-image-filter:
+    grayscale(.55) saturate(.8)
+    contrast(1.08) brightness(.98);
+  --hero-overlay-center: rgba(10,10,10,.56);
+  --hero-overlay-edge: rgba(10,10,10,.12);
+}
+
+/* ================================================
+   LIVING SIGNATURE V8
+   Central appearance configuration
+   ================================================ */
+
+.arfat-public {
+  --hero-text: #fff9ef;
+  --hero-muted: #eee7da;
+  --hero-accent: #e5cba2;
+  --hero-gold: #d4b583;
+  --hero-gold-hover: #e4c99e;
+  --hero-on-gold: #1b1916;
+  --hero-glass: rgba(18,18,18,.78);
+  --hero-border: rgba(229,203,162,.38);
+  --hero-note-bg: rgba(23,23,23,.91);
+  --hero-note-border: rgba(229,203,162,.24);
+
+  --hero-image-filter:
+    grayscale(.24)
+    saturate(.88)
+    sepia(.07)
+    contrast(1.04)
+    brightness(1.06);
+
+  --hero-overlay-center: rgba(9,9,9,.65);
+  --hero-overlay-edge: rgba(9,9,9,.13);
+
+  --hero-title-weight: 750;
+  --hero-title-shadow: 0 3px 15px rgba(0,0,0,.85);
+  --hero-subtitle-shadow: 0 2px 8px rgba(0,0,0,.85);
+
+  --hero-primary-shadow:
+    0 8px 22px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.22);
+
+  --hero-secondary-shadow:
+    0 6px 18px rgba(0,0,0,.13);
+
+  --hero-entrance-duration: 850ms;
+  --hero-image-duration: 1100ms;
+  --hero-motion-duration: 180ms;
+
+  --arfat-rating-track: #ded8ce;
+  --arfat-avatar-bg: #e6ded0;
+  --arfat-avatar-text: #795a31;
+  --arfat-star-bg: #eee4d0;
+  --arfat-star-color: #87612d;
+  --arfat-gallery-matte: #e9e4db;
+  --arfat-gallery-glow: rgba(164,132,82,.04);
+  --arfat-divider: #d8d1c5;
+  --arfat-focus-visible: #8e6937;
+}
+
+html[data-arfat-theme="dark"] .arfat-public {
+  --hero-image-filter:
+    grayscale(.35)
+    saturate(.82)
+    sepia(.05)
+    contrast(1.05)
+    brightness(1.01);
+
+  --hero-overlay-center: rgba(8,8,8,.68);
+  --hero-overlay-edge: rgba(8,8,8,.17);
+
+  --arfat-rating-track: #353535;
+  --arfat-avatar-bg: #32302c;
+  --arfat-avatar-text: #d9bb8c;
+  --arfat-star-bg: #383027;
+  --arfat-star-color: #dfbc82;
+  --arfat-gallery-matte: #202020;
+  --arfat-gallery-glow: rgba(203,168,117,.025);
+  --arfat-divider: #393939;
+  --arfat-focus-visible: #d6b681;
+}
+
+/* ================================================
+   EXACT THEME V10
+   Shared semantic state colors
+   ================================================ */
+
+.arfat-public {
+  --arfat-success-border: #b5d0be;
+  --arfat-danger-border: #dcb5bc;
+  --arfat-warning-border: #d9c492;
+  --arfat-success-solid: #286747;
+  --arfat-on-success: #ffffff;
+  --arfat-danger-solid: #ad3042;
+  --arfat-danger-hover: #942637;
+  --arfat-on-danger: #ffffff;
+  --arfat-calendar-header: var(--arfat-soft);
+  --arfat-calendar-available: #386e4c;
+  --arfat-calendar-on-available: #ffffff;
+  --arfat-calendar-limited: #96702a;
+  --arfat-state-glow: rgba(128,94,22,.08);
+  --arfat-focus-ring: rgba(147,107,53,.25);
+  --arfat-success-ring: rgba(40,108,71,.24);
+  --arfat-danger-ring: rgba(165,44,61,.24);
+}
+
+html[data-arfat-theme="dark"] .arfat-public {
+  --arfat-success-border: #385d46;
+  --arfat-danger-border: #70414b;
+  --arfat-warning-border: #705a36;
+  --arfat-success-solid: #95d1ac;
+  --arfat-on-success: #183124;
+  --arfat-danger-solid: #b94759;
+  --arfat-danger-hover: #cd596a;
+  --arfat-on-danger: #ffffff;
+  --arfat-calendar-header: #292929;
+  --arfat-calendar-available: #386e4c;
+  --arfat-calendar-on-available: #ffffff;
+  --arfat-calendar-limited: #d2b178;
+  --arfat-state-glow: rgba(203,168,117,.06);
+  --arfat-focus-ring: rgba(214,182,129,.25);
+  --arfat-success-ring: rgba(149,209,172,.25);
+  --arfat-danger-ring: rgba(242,155,166,.25);
+}
+
+/* Preserve validation border colors when fields
+   use the shared input surface. */
+
+.arfat-public .arfat-input {
+  background-color: var(--arfat-input);
+  color: var(--arfat-text);
+}
+
+.arfat-public .arfat-input[aria-invalid="true"] {
+  border-color: var(--arfat-danger);
+}
+
+.arfat-public .arfat-input:disabled {
+  background-color: var(--arfat-disabled-bg);
+  color: var(--arfat-disabled-text);
+}
+
+/* DIRECT THEME TOGGLE V11 */
+
+.arfat-public .arfat-theme-toggle {
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 140ms ease;
+}
+
+.arfat-public .arfat-theme-toggle:active {
+  transform: scale(.94);
+}
+
+.arfat-public .arfat-theme-toggle-icon {
+  flex-shrink: 0;
+  animation: arfatThemeIconV11 220ms ease-out both;
+}
+
+@keyframes arfatThemeIconV11 {
+  from {
+    opacity: .45;
+    transform: rotate(-18deg) scale(.86);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@media (hover: hover) {
+  .arfat-public .arfat-theme-toggle:hover {
+    background: rgba(212,179,123,.17);
+    border-color: var(--arfat-brand);
+  }
+}
+
+.arfat-public .arfat-theme-toggle:focus-visible {
+  outline: 2px solid var(--arfat-brand);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arfat-public .arfat-theme-toggle,
+  .arfat-public .arfat-theme-toggle:active,
+  .arfat-public .arfat-theme-toggle-icon {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}

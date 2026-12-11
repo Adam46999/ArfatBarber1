@@ -1,7 +1,8 @@
-﻿// ✅ App.jsx بعد تعديل حماية FCM
+// ✅ App.jsx بعد تعديل حماية FCM
 import Header from "./components/layout/Header";
 import AppRoutes from "./routes";
 import "./i18n";
+import "./styles/arfatTheme.css";
 import { useTranslation } from "react-i18next";
 import FloatingWhatsappButton from "./components/layout/FloatingWhatsappButton";
 import { useEffect } from "react";
@@ -35,7 +36,7 @@ function App() {
   }, []);
 
   return (
-    <div className={`${fontClass} min-h-screen`}>
+    <div className={`${fontClass} min-h-screen ${["/", "/booking", "/booking-form", "/contact"].includes(location.pathname) ? "arfat-public" : ""}`}>
       {!isBarberRoute && <Header />}
       <AppRoutes />
       <FloatingWhatsappButton />

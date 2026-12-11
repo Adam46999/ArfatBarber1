@@ -681,14 +681,14 @@ function BookingSection() {
 
   const submitMessageClasses = (() => {
     if (submitStage === "error" || submitStage === "offline") {
-      return "border-red-200/80 bg-gradient-to-r from-red-50 via-[#fff9f7] to-red-50 text-red-900 shadow-[0_10px_26px_rgba(127,29,29,0.08)]";
+      return "border-[var(--arfat-danger-border)] bg-[var(--arfat-danger-soft)] text-[var(--arfat-danger)] shadow-[0_10px_26px_rgba(127,29,29,0.08)]";
     }
 
     if (submitStage === "success") {
-      return "border-emerald-200 " + "bg-emerald-50 " + "text-emerald-800";
+      return "border-[var(--arfat-success-border)] " + "bg-[var(--arfat-success-soft)] " + "text-[var(--arfat-success)]";
     }
 
-    return "border-[#d8bd74]/55 bg-gradient-to-r from-[#fff9e8] via-[#fffdf7] to-[#fbf1d6] text-[#715619] shadow-[0_10px_26px_rgba(128,94,22,0.10)]";
+    return "border-[var(--arfat-warning-border)] bg-[var(--arfat-warning-soft)] text-[var(--arfat-warning)] shadow-[0_10px_26px_rgba(128,94,22,0.10)]";
   })();
 
   return (
@@ -696,8 +696,8 @@ function BookingSection() {
       id="booking"
       dir={isRTL ? "rtl" : "ltr"}
       className={[
-        "border-t border-[#c8a34d]/10 bg-gradient-to-b from-[#f8f6f1] via-[#f6f2e9] to-[#efe9de]",
-        "text-primary",
+        "border-t border-[var(--arfat-border)] bg-[var(--arfat-section)]",
+        "text-[var(--arfat-text)]",
         "py-10 sm:py-14",
         "px-3 sm:px-4",
         fontClass,
@@ -712,14 +712,14 @@ function BookingSection() {
 
         {!isOnline && (
           <div
-            className="mb-4 rounded-[18px] border border-red-200/80 bg-gradient-to-r from-red-50 via-[#fff9f7] to-red-50 px-4 py-3.5 shadow-[0_8px_22px_rgba(127,29,29,0.07)] sm:px-5"
+            className="mb-4 rounded-[18px] border border-[var(--arfat-danger-border)] bg-[var(--arfat-danger-soft)] px-4 py-3.5 shadow-[0_8px_22px_rgba(127,29,29,0.07)] sm:px-5"
             role="alert"
           >
-            <p className="text-sm font-bold text-red-800">
+            <p className="text-sm font-bold text-[var(--arfat-danger)]">
               لا يوجد اتصال بالإنترنت
             </p>
 
-            <p className="mt-1 text-xs leading-5 text-red-700">
+            <p className="mt-1 text-xs leading-5 text-[var(--arfat-danger)]">
               معلوماتك لن تُمسح. يمكنك متابعة الحجز فور عودة الاتصال.
             </p>
           </div>
@@ -731,28 +731,28 @@ function BookingSection() {
 
         <div className="mb-6 sm:mb-8">
           {loadingWeeklyHours && !workingHours ? (
-            <div className="rounded-[18px] border border-[#e5dcc9] bg-gradient-to-r from-[#fffdf8] via-white to-[#faf6ed] px-4 py-4 shadow-[0_8px_24px_rgba(31,24,12,0.06)] sm:px-5 sm:py-5">
+            <div className="rounded-[18px] border arfat-surface px-4 py-4 shadow-[0_8px_24px_rgba(31,24,12,0.06)] sm:px-5 sm:py-5">
               <div className="flex items-center justify-center gap-3">
                 <div
                   className="h-6 w-6 animate-spin rounded-full border-2 border-gold border-t-transparent"
                   aria-hidden="true"
                 />
 
-                <p className="text-sm font-semibold text-slate-600">
+                <p className="text-sm font-semibold text-[var(--arfat-muted)]">
                   جاري تحميل ساعات العمل...
                 </p>
               </div>
             </div>
           ) : weeklyHoursError && !workingHours ? (
             <div
-              className="rounded-[18px] border border-red-200/80 bg-gradient-to-b from-red-50 to-[#fff9f7] px-4 py-4 text-center shadow-[0_8px_24px_rgba(127,29,29,0.07)] sm:px-5 sm:py-5"
+              className="rounded-[18px] border border-[var(--arfat-danger-border)] bg-[var(--arfat-danger-soft)] px-4 py-4 text-center shadow-[0_8px_24px_rgba(127,29,29,0.07)] sm:px-5 sm:py-5"
               role="alert"
             >
-              <p className="text-sm font-bold text-red-800">
+              <p className="text-sm font-bold text-[var(--arfat-danger)]">
                 تعذر تحميل ساعات العمل
               </p>
 
-              <p className="mt-2 text-xs leading-5 text-red-700">
+              <p className="mt-2 text-xs leading-5 text-[var(--arfat-danger)]">
                 لم نعرض أي مواعيد غير مؤكدة. افحص اتصال الإنترنت ثم حاول مرة
                 أخرى.
               </p>
@@ -760,7 +760,7 @@ function BookingSection() {
               <button
                 type="button"
                 onClick={retryWeeklyHours}
-                className="mt-4 min-h-[44px] rounded-xl bg-red-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-red-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200"
+                className="mt-4 min-h-[44px] rounded-xl bg-[var(--arfat-danger-solid)] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--arfat-danger-hover)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200"
               >
                 إعادة المحاولة
               </button>
@@ -774,10 +774,10 @@ function BookingSection() {
 
               {weeklyHoursError && (
                 <div
-                  className="mt-3 rounded-[16px] border border-amber-200/80 bg-gradient-to-r from-amber-50 via-[#fffaf0] to-amber-50 px-4 py-3.5 shadow-[0_6px_18px_rgba(146,104,20,0.06)]"
+                  className="mt-3 rounded-[16px] border border-[var(--arfat-warning-border)] bg-[var(--arfat-warning-soft)] px-4 py-3.5 shadow-[0_6px_18px_rgba(146,104,20,0.06)]"
                   role="status"
                 >
-                  <p className="text-xs font-semibold leading-5 text-amber-900">
+                  <p className="text-xs font-semibold leading-5 text-[var(--arfat-warning)]">
                     {weeklyHoursAreStale
                       ? "نعرض آخر ساعات عمل تم تحميلها بنجاح. يمكنك إعادة التحديث للتأكد."
                       : invalidDays.length > 0
@@ -788,7 +788,7 @@ function BookingSection() {
                   <button
                     type="button"
                     onClick={retryWeeklyHours}
-                    className="mt-2 inline-flex min-h-[40px] items-center rounded-xl border border-amber-300/70 bg-white/65 px-3 py-2 text-xs font-bold text-amber-900 transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-200"
+                    className="mt-2 inline-flex min-h-[40px] items-center rounded-xl border border-[var(--arfat-warning-border)] bg-[var(--arfat-warning-soft)] px-3 py-2 text-xs font-bold text-[var(--arfat-warning)] transition hover:bg-[var(--arfat-soft)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-200"
                   >
                     تحديث ساعات العمل
                   </button>
@@ -800,7 +800,7 @@ function BookingSection() {
 
         <div id="booking-form-start" />
 
-        <div className="space-y-6 rounded-[28px] border border-[#c8a34d]/20 bg-gradient-to-b from-white via-[#fffdf9] to-[#faf6ed] p-5 shadow-[0_24px_70px_rgba(31,24,12,0.14)] ring-1 ring-white/80 sm:p-8">
+        <div className="space-y-6 rounded-[28px] border arfat-surface p-5 shadow-none ring-0 sm:p-8">
           {/* =============================================
               نافذة نجاح الحجز
               ============================================= */}
@@ -849,10 +849,10 @@ function BookingSection() {
                 الاسم
                 =========================================== */}
 
-            <div id="field-fullName" className="scroll-mt-24 rounded-[20px] border border-[#e7e0d2] bg-[linear-gradient(180deg,#fffdfa_0%,#ffffff_100%)] p-4 shadow-[0_8px_24px_rgba(15,23,42,0.045)] transition-[border-color,box-shadow] duration-200 focus-within:border-[#c9a44b]/70 focus-within:shadow-[0_10px_28px_rgba(128,94,22,0.10)] sm:p-5">
+            <div id="field-fullName" className="scroll-mt-24 rounded-[20px] border border-[var(--arfat-border)] bg-[var(--arfat-surface)] p-4 shadow-[0_8px_24px_rgba(15,23,42,0.045)] transition-[border-color,box-shadow] duration-200 focus-within:border-[#c9a44b]/70 focus-within:shadow-[0_10px_28px_rgba(128,94,22,0.10)] sm:p-5">
               <label
                 htmlFor="booking-full-name"
-                className="mb-2 block text-sm font-semibold text-gold"
+                className="mb-2 block text-sm font-semibold text-[var(--arfat-accent)]"
               >
                 {translate(t, "name", "الاسم")}
               </label>
@@ -883,17 +883,17 @@ function BookingSection() {
                     aria-describedby={isInvalid ? "err-fullName" : undefined}
                     className={[
                       "w-full",
-                      "min-h-[54px] rounded-[16px] bg-[#fffdfa] px-4 py-3.5 text-[15px] shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]",
+                      "min-h-[54px] rounded-[16px] arfat-input px-4 py-3.5 text-[15px] shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]",
                       "border",
                       "outline-none",
                       "transition",
                       "focus:ring-2",
 
                       isInvalid
-                        ? "border-red-500 focus:ring-red-300"
+                        ? "border-[var(--arfat-danger)] focus:ring-[var(--arfat-danger-ring)]"
                         : isValid
-                          ? "border-emerald-500 focus:ring-emerald-300"
-                          : "border-[#d9d3c6] hover:border-[#c8a34d]/55 focus:border-[#c8a34d] focus:ring-[#c8a34d]/25",
+                          ? "border-[var(--arfat-success)] focus:ring-[var(--arfat-success-ring)]"
+                          : "border-[var(--arfat-control-border)] hover:border-[#c8a34d]/55 focus:border-[#c8a34d] focus:ring-[#c8a34d]/25",
                     ].join(" ")}
                   />
                 );
@@ -902,7 +902,7 @@ function BookingSection() {
               {touched.fullName && errors.fullName && (
                 <p
                   id="err-fullName"
-                  className="mt-1 text-xs font-medium text-red-500"
+                  className="mt-1 text-xs font-medium text-[var(--arfat-danger)]"
                 >
                   {translate(
                     t,
@@ -917,10 +917,10 @@ function BookingSection() {
                 الهاتف
                 =========================================== */}
 
-            <div id="field-phoneNumber" className="scroll-mt-24 rounded-[20px] border border-[#e7e0d2] bg-[linear-gradient(180deg,#fffdfa_0%,#ffffff_100%)] p-4 shadow-[0_8px_24px_rgba(15,23,42,0.045)] transition-[border-color,box-shadow] duration-200 focus-within:border-[#c9a44b]/70 focus-within:shadow-[0_10px_28px_rgba(128,94,22,0.10)] sm:p-5">
+            <div id="field-phoneNumber" className="scroll-mt-24 rounded-[20px] border border-[var(--arfat-border)] bg-[var(--arfat-surface)] p-4 shadow-[0_8px_24px_rgba(15,23,42,0.045)] transition-[border-color,box-shadow] duration-200 focus-within:border-[#c9a44b]/70 focus-within:shadow-[0_10px_28px_rgba(128,94,22,0.10)] sm:p-5">
               <label
                 htmlFor="booking-phone"
-                className="mb-2 block text-sm font-semibold text-gold"
+                className="mb-2 block text-sm font-semibold text-[var(--arfat-accent)]"
               >
                 {translate(t, "phone", "رقم الهاتف")}
               </label>
@@ -973,7 +973,7 @@ function BookingSection() {
                 {touched.phoneNumber && !isPhoneValid(form.phoneNumber) && (
                   <p
                     id="err-phone"
-                    className="mt-1 text-xs font-medium text-red-500"
+                    className="mt-1 text-xs font-medium text-[var(--arfat-danger)]"
                   >
                     {translate(
                       t,
@@ -989,8 +989,8 @@ function BookingSection() {
                 التاريخ
                 =========================================== */}
 
-            <div id="field-selectedDate" className="scroll-mt-24 rounded-[20px] border border-[#e7e0d2] bg-[linear-gradient(180deg,#fffdfa_0%,#ffffff_100%)] p-4 shadow-[0_8px_24px_rgba(15,23,42,0.045)] transition-[border-color,box-shadow] duration-200 focus-within:border-[#c9a44b]/70 focus-within:shadow-[0_10px_28px_rgba(128,94,22,0.10)] sm:p-5">
-              <label className="mb-2 block text-sm font-semibold text-gold">
+            <div id="field-selectedDate" className="scroll-mt-24 rounded-[20px] border border-[var(--arfat-border)] bg-[var(--arfat-surface)] p-4 shadow-[0_8px_24px_rgba(15,23,42,0.045)] transition-[border-color,box-shadow] duration-200 focus-within:border-[#c9a44b]/70 focus-within:shadow-[0_10px_28px_rgba(128,94,22,0.10)] sm:p-5">
+              <label className="mb-2 block text-sm font-semibold text-[var(--arfat-accent)]">
                 {translate(t, "choose_date", "اختر التاريخ")}
               </label>
 
@@ -1127,7 +1127,7 @@ function BookingSection() {
               {touched.selectedDate && errors.selectedDate && (
                 <p
                   id="err-date"
-                  className="mt-1 text-xs font-medium text-red-500"
+                  className="mt-1 text-xs font-medium text-[var(--arfat-danger)]"
                 >
                   {translate(t, errors.selectedDate, "اختر تاريخ الحجز.")}
                 </p>
@@ -1138,13 +1138,13 @@ function BookingSection() {
                 الساعة
                 =========================================== */}
 
-            <div id="field-selectedTime" className="scroll-mt-24 rounded-[20px] border border-[#e7e0d2] bg-[linear-gradient(180deg,#fffdfa_0%,#ffffff_100%)] p-4 shadow-[0_8px_24px_rgba(15,23,42,0.045)] transition-[border-color,box-shadow] duration-200 focus-within:border-[#c9a44b]/70 focus-within:shadow-[0_10px_28px_rgba(128,94,22,0.10)] sm:p-5">
-              <label className="mb-3 block text-sm font-semibold text-gold">
+            <div id="field-selectedTime" className="scroll-mt-24 rounded-[20px] border border-[var(--arfat-border)] bg-[var(--arfat-surface)] p-4 shadow-[0_8px_24px_rgba(15,23,42,0.045)] transition-[border-color,box-shadow] duration-200 focus-within:border-[#c9a44b]/70 focus-within:shadow-[0_10px_28px_rgba(128,94,22,0.10)] sm:p-5">
+              <label className="mb-3 block text-sm font-semibold text-[var(--arfat-accent)]">
                 {translate(t, "choose_time", "اختر الساعة")}
               </label>
 
               {!form.selectedDate ? (
-                <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50 p-4 text-center text-sm text-gray-600">
+                <div className="rounded-xl border border-dashed border-[var(--arfat-border)] bg-[var(--arfat-soft)] p-4 text-center text-sm text-[var(--arfat-muted)]">
                   {translate(
                     t,
                     "pick_date_first",
@@ -1153,7 +1153,7 @@ function BookingSection() {
                 </div>
               ) : loadingWeeklyHours || !workingHours ? (
                 <div
-                  className="flex items-center justify-center gap-3 rounded-[16px] border border-[#e5dcc9] bg-gradient-to-r from-[#fffdf8] via-white to-[#faf6ed] px-4 py-4 shadow-[0_6px_18px_rgba(31,24,12,0.05)] sm:py-5"
+                  className="flex items-center justify-center gap-3 rounded-[16px] border arfat-surface px-4 py-4 shadow-[0_6px_18px_rgba(31,24,12,0.05)] sm:py-5"
                   role="status"
                 >
                   <div
@@ -1161,13 +1161,13 @@ function BookingSection() {
                     aria-hidden="true"
                   />
 
-                  <span className="text-sm font-medium text-slate-600">
+                  <span className="text-sm font-medium text-[var(--arfat-muted)]">
                     جاري تحميل ساعات العمل...
                   </span>
                 </div>
               ) : loadingTimes || !timesReady ? (
                 <div
-                  className="flex items-center justify-center gap-3 rounded-[16px] border border-[#e5dcc9] bg-gradient-to-r from-[#fffdf8] via-white to-[#faf6ed] px-4 py-4 shadow-[0_6px_18px_rgba(31,24,12,0.05)] sm:py-5"
+                  className="flex items-center justify-center gap-3 rounded-[16px] border arfat-surface px-4 py-4 shadow-[0_6px_18px_rgba(31,24,12,0.05)] sm:py-5"
                   role="status"
                 >
                   <div
@@ -1175,7 +1175,7 @@ function BookingSection() {
                     aria-hidden="true"
                   />
 
-                  <span className="text-sm font-medium text-slate-600">
+                  <span className="text-sm font-medium text-[var(--arfat-muted)]">
                     {translate(
                       t,
                       "loading_times",
@@ -1185,31 +1185,31 @@ function BookingSection() {
                 </div>
               ) : timesError ? (
                 <div
-                  className="rounded-[16px] border border-red-200/80 bg-gradient-to-b from-red-50 to-[#fff9f7] px-4 py-4 text-center shadow-[0_6px_18px_rgba(127,29,29,0.06)]"
+                  className="rounded-[16px] border border-[var(--arfat-danger-border)] bg-[var(--arfat-danger-soft)] px-4 py-4 text-center shadow-[0_6px_18px_rgba(127,29,29,0.06)]"
                   role="alert"
                 >
-                  <p className="text-sm font-bold text-red-800">
+                  <p className="text-sm font-bold text-[var(--arfat-danger)]">
                     تعذر تحميل المواعيد
                   </p>
 
-                  <p className="mt-1 text-xs leading-5 text-red-700">
+                  <p className="mt-1 text-xs leading-5 text-[var(--arfat-danger)]">
                     لم نعرض ساعات غير مؤكدة. معلوماتك ما زالت محفوظة.
                   </p>
 
                   <button
                     type="button"
                     onClick={refreshTimes}
-                    className="mt-3 min-h-[44px] rounded-xl bg-red-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-red-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200"
+                    className="mt-3 min-h-[44px] rounded-xl bg-[var(--arfat-danger-solid)] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--arfat-danger-hover)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200"
                   >
                     إعادة المحاولة
                   </button>
                 </div>
               ) : isDayBlocked ? (
                 <div
-                  className="rounded-[16px] border border-amber-200/80 bg-gradient-to-b from-amber-50 to-[#fffaf1] px-4 py-4 text-center shadow-[0_6px_18px_rgba(146,104,20,0.05)]"
+                  className="rounded-[16px] border border-[var(--arfat-warning-border)] bg-[var(--arfat-warning-soft)] px-4 py-4 text-center shadow-[0_6px_18px_rgba(146,104,20,0.05)]"
                   role="status"
                 >
-                  <p className="text-sm font-bold text-amber-900">
+                  <p className="text-sm font-bold text-[var(--arfat-warning)]">
                     {translate(
                       t,
                       "no_hours",
@@ -1217,7 +1217,7 @@ function BookingSection() {
                     )}
                   </p>
 
-                  <p className="mt-1 text-xs leading-5 text-amber-800">
+                  <p className="mt-1 text-xs leading-5 text-[var(--arfat-warning)]">
                     {translate(
                       t,
                       "choose_another_day",
@@ -1255,10 +1255,10 @@ function BookingSection() {
 
               {availabilityNotice && (
                 <div
-                  className="mt-3 rounded-[14px] border border-amber-200/80 bg-gradient-to-r from-amber-50 via-[#fffaf0] to-amber-50 px-4 py-3.5 shadow-[0_5px_16px_rgba(146,104,20,0.05)]"
+                  className="mt-3 rounded-[14px] border border-[var(--arfat-warning-border)] bg-[var(--arfat-warning-soft)] px-4 py-3.5 shadow-[0_5px_16px_rgba(146,104,20,0.05)]"
                   role="alert"
                 >
-                  <p className="text-xs font-semibold leading-5 text-amber-900">
+                  <p className="text-xs font-semibold leading-5 text-[var(--arfat-warning)]">
                     {availabilityNotice}
                   </p>
                 </div>
@@ -1271,7 +1271,7 @@ function BookingSection() {
                 !isDayBlocked && (
                   <p
                     id="err-time"
-                    className="mt-2 text-xs font-medium text-red-500"
+                    className="mt-2 text-xs font-medium text-[var(--arfat-danger)]"
                   >
                     {translate(t, errors.selectedTime, "اختر ساعة الحجز.")}
                   </p>
@@ -1282,8 +1282,8 @@ function BookingSection() {
                 الخدمة
                 =========================================== */}
 
-            <div id="field-selectedService" className="scroll-mt-24 rounded-[20px] border border-[#e7e0d2] bg-[linear-gradient(180deg,#fffdfa_0%,#ffffff_100%)] p-4 shadow-[0_8px_24px_rgba(15,23,42,0.045)] transition-[border-color,box-shadow] duration-200 focus-within:border-[#c9a44b]/70 focus-within:shadow-[0_10px_28px_rgba(128,94,22,0.10)] sm:p-5">
-              <label className="mb-3 block text-sm font-semibold text-gold">
+            <div id="field-selectedService" className="scroll-mt-24 rounded-[20px] border border-[var(--arfat-border)] bg-[var(--arfat-surface)] p-4 shadow-[0_8px_24px_rgba(15,23,42,0.045)] transition-[border-color,box-shadow] duration-200 focus-within:border-[#c9a44b]/70 focus-within:shadow-[0_10px_28px_rgba(128,94,22,0.10)] sm:p-5">
+              <label className="mb-3 block text-sm font-semibold text-[var(--arfat-accent)]">
                 {translate(t, "choose_service", "اختر الخدمة")}
               </label>
 
@@ -1309,7 +1309,7 @@ function BookingSection() {
               </div>
 
               {touched.selectedService && errors.selectedService && (
-                <p className="mt-1 text-xs font-medium text-red-500">
+                <p className="mt-1 text-xs font-medium text-[var(--arfat-danger)]">
                   {translate(
                     t,
                     errors.selectedService,
@@ -1359,7 +1359,7 @@ function BookingSection() {
                           type="button"
                           onClick={retrySubmit}
                           disabled={!isOnline}
-                          className="min-h-[44px] rounded-xl bg-red-700 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="min-h-[44px] rounded-xl bg-[var(--arfat-danger-solid)] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[var(--arfat-danger-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {translate(t, "retry", "إعادة المحاولة")}
                         </button>
@@ -1367,7 +1367,7 @@ function BookingSection() {
                         <button
                           type="button"
                           onClick={clearSubmitError}
-                          className="min-h-[44px] rounded-xl border border-current px-4 py-2.5 text-xs font-bold transition hover:bg-white/50"
+                          className="min-h-[44px] rounded-xl border border-current px-4 py-2.5 text-xs font-bold transition hover:bg-[var(--arfat-soft)]"
                         >
                           {translate(t, "close_message", "إغلاق الرسالة")}
                         </button>
@@ -1382,7 +1382,7 @@ function BookingSection() {
                 زر تأكيد الحجز
                 =========================================== */}
 
-            <div className="rounded-[22px] border border-[#eadfca] bg-[linear-gradient(180deg,#fffdf8_0%,#fbf7ee_100%)] p-3 shadow-[0_10px_30px_rgba(128,94,22,0.08)] sm:p-4">
+            <div className="rounded-[22px] border border-[var(--arfat-border)] bg-[var(--arfat-soft)] p-3 shadow-[0_10px_30px_rgba(128,94,22,0.08)] sm:p-4">
               <button
                 type="submit"
                 disabled={bookingSystemUnavailable}
@@ -1396,8 +1396,8 @@ function BookingSection() {
                 "outline-none transition-[filter,box-shadow,border-color] duration-200 focus-visible:ring-4 focus-visible:ring-[#c8a34d]/25",
 
                 bookingSystemUnavailable
-                  ? "cursor-not-allowed border border-[#ddd6c8] bg-[#e9e5dc] text-[#8a857b] shadow-none"
-                  : "border border-[#b98b32]/70 bg-gradient-to-r from-[#b98b32] via-[#e0c36e] to-[#c49b43] text-[#171717] hover:brightness-[1.04] hover:shadow-[0_15px_34px_rgba(128,94,22,0.26)]",
+                  ? "cursor-not-allowed border border-[var(--arfat-border)] bg-[var(--arfat-disabled-bg)] text-[var(--arfat-disabled-text)] shadow-none"
+                  : "border border-[#b98b32]/70 bg-[var(--arfat-gold-fill)] text-[var(--arfat-on-gold)] hover:brightness-[1.04] hover:shadow-[0_15px_34px_rgba(128,94,22,0.26)]",
 
                 hasFormErrors && !bookingSystemUnavailable
                   ? "ring-1 ring-amber-300"
@@ -1417,7 +1417,7 @@ function BookingSection() {
             </button>
 
             {!isSubmitting && hasFormErrors && (
-              <p className="mt-2.5 px-2 text-center text-xs font-medium leading-5 text-slate-500">
+              <p className="mt-2.5 px-2 text-center text-xs font-medium leading-5 text-[var(--arfat-muted)]">
                 {translate(t, "missing_fields_hint", "اضغط تأكيد الحجز وسنوضح لك أي معلومة ناقصة.")}
               </p>
             )}

@@ -16,12 +16,12 @@ const PhoneInput = forwardRef(function PhoneInput(
   ref
 ) {
   const base =
-    "w-full min-h-[54px] rounded-[16px] border bg-[#fffdfa] px-4 py-3.5 text-[15px] shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)] outline-none transition-[border-color,box-shadow,background-color] duration-200 focus:ring-2";
+    "w-full min-h-[54px] rounded-[16px] border arfat-input px-4 py-3.5 text-[15px] shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)] outline-none transition-[border-color,box-shadow,background-color] duration-200 focus:ring-2";
   const state = isInvalid
-    ? "border-red-500 focus:ring-red-300"
+    ? "border-[var(--arfat-danger)] focus:ring-[var(--arfat-danger-ring)]"
     : isValid
-    ? "border-emerald-500 focus:ring-emerald-300"
-    : "border-[#ddd5c5] focus:border-[#c9a44b] focus:ring-[#c9a44b]/25";
+    ? "border-[var(--arfat-success)] focus:ring-[var(--arfat-success-ring)]"
+    : "border-[var(--arfat-control-border)] focus:border-[#c9a44b] focus:ring-[#c9a44b]/25";
 
   return (
     <input

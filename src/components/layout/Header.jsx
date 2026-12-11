@@ -1,6 +1,7 @@
-﻿// ✅ src/components/layout/Header.jsx — Polish بصري (2+3+4+5+6) بدون كسر المنطق
+// ✅ src/components/layout/Header.jsx — Polish بصري (2+3+4+5+6) بدون كسر المنطق
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeSelector from "./ThemeSelector";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import logo from "../../assets/arfatblacklogo.png";
@@ -70,7 +71,7 @@ function Header() {
   return (
     <header
       ref={headerRef}
-      className={`fixed top-0 left-0 w-full z-50 border-b border-[#c7a34f]/20 bg-[#171717] text-light shadow-[0_8px_28px_rgba(0,0,0,0.24)] ${fontClass}`}
+      className={`arfat-header fixed top-0 left-0 w-full z-50 border-b border-[#c7a34f]/20 bg-[#171717] text-light shadow-[0_8px_28px_rgba(0,0,0,0.24)] ${fontClass}`}
       role="banner"
     >
       <a
@@ -125,7 +126,7 @@ function Header() {
         </nav>
 
         {/* يمين سطح المكتب: احجز الآن + اللغات */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3"><ThemeSelector />
           <Link
             to="/?scrollTo=booking"
             className="bg-gold text-primary font-tajawal font-black px-4 py-2 rounded-xl shadow-sm hover:bg-darkText hover:text-light transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gold"
@@ -134,29 +135,29 @@ function Header() {
           </Link>
 
           {/* (5) فاصل خفيف */}
-          <span className="w-px h-7 bg-white/10 mx-1" aria-hidden="true" />
+          <span className="hidden lg:block w-px h-7 bg-white/10 mx-1" aria-hidden="true" />
 
           {/* (2) تهدئة شكل اللغة (Wrapper) */}
-          <div className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors px-2 py-1">
+          <div className="rounded-xl">
             <LanguageSwitcher />
           </div>
         </div>
 
         {/* يمين الموبايل: اللغات + زر القائمة */}
-        <div className="md:hidden flex items-center gap-2">
+        <div className="md:hidden flex items-center gap-1.5"><ThemeSelector />
           {/* (2) تهدئة شكل اللغة (Wrapper) */}
-          <div className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors px-2 py-1">
+          <div className="rounded-xl">
             <LanguageSwitcher compact />
           </div>
 
           {/* (5) فاصل خفيف */}
-          <span className="w-px h-7 bg-white/10 mx-1" aria-hidden="true" />
+          <span className="hidden lg:block w-px h-7 bg-white/10 mx-1" aria-hidden="true" />
 
           {/* (4) Hamburger كزر Modern */}
           <button
             ref={buttonRef}
             onClick={() => setMenuOpen((v) => !v)}
-            className="focus:outline-none rounded-xl w-10 h-10 grid place-items-center bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+            className="focus:outline-none rounded-xl w-11 h-11 grid place-items-center bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
             aria-label={
               menuOpen
                 ? isArabic

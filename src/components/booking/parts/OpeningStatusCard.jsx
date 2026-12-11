@@ -278,20 +278,20 @@ export default function OpeningStatusCard({ status, workingHours = {} }) {
 
   return (
     <section
-      className="overflow-hidden rounded-[20px] border border-[#e6dcc8] bg-gradient-to-b from-[#fffefa] via-white to-[#fdfaf3] shadow-[0_12px_32px_rgba(35,29,20,0.07)] ring-1 ring-white/80"
+      className="overflow-hidden rounded-[20px] border arfat-surface shadow-[0_12px_32px_rgba(35,29,20,0.07)] ring-0"
       dir={isRTL ? "rtl" : "ltr"}
       aria-label={t("working_hours", {
         defaultValue: "ساعات العمل",
       })}
     >
-      <div className="border-b border-[#eee5d3] bg-gradient-to-r from-[#fffaf0] via-[#fffdf8] to-white px-4 py-3.5 sm:px-5 sm:py-4">
+      <div className="border-b border-[var(--arfat-border)] bg-[var(--arfat-soft)] px-4 py-3.5 sm:px-5 sm:py-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] border border-[#e4d2a1] bg-[#f8edcf] text-[#8c681c] shadow-[0_4px_12px_rgba(128,94,22,0.08)]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] border border-[var(--arfat-border)] bg-[var(--arfat-selected)] text-[var(--arfat-accent)] shadow-[0_4px_12px_rgba(128,94,22,0.08)]">
             <FaClock className="h-4 w-4" aria-hidden="true" />
           </div>
 
           <div className="min-w-0 flex-1">
-            <h3 className="text-base font-black text-slate-900">
+            <h3 className="text-base font-black text-[var(--arfat-text)]">
               {t("working_hours", {
                 defaultValue: "ساعات العمل",
               })}
@@ -301,7 +301,7 @@ export default function OpeningStatusCard({ status, workingHours = {} }) {
               <span
                 className={[
                   "h-2.5 w-2.5 shrink-0 rounded-full",
-                  isOpenNow ? "bg-emerald-500" : "bg-red-500",
+                  isOpenNow ? "bg-[var(--arfat-success)]" : "bg-[var(--arfat-danger)]",
                 ].join(" ")}
                 aria-hidden="true"
               />
@@ -309,7 +309,7 @@ export default function OpeningStatusCard({ status, workingHours = {} }) {
               <p
                 className={[
                   "text-sm font-extrabold",
-                  isOpenNow ? "text-emerald-700" : "text-red-600",
+                  isOpenNow ? "text-[var(--arfat-success)]" : "text-[var(--arfat-danger)]",
                 ].join(" ")}
               >
                 {isOpenNow
@@ -322,7 +322,7 @@ export default function OpeningStatusCard({ status, workingHours = {} }) {
               </p>
             </div>
 
-            <p className="mt-1 text-xs font-medium text-slate-500">
+            <p className="mt-1 text-xs font-medium text-[var(--arfat-muted)]">
               {statusDescription}
             </p>
           </div>
@@ -331,8 +331,8 @@ export default function OpeningStatusCard({ status, workingHours = {} }) {
             className={[
               "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
               isOpenNow
-                ? "bg-emerald-50 text-emerald-600"
-                : "bg-red-50 text-red-500",
+                ? "bg-[var(--arfat-success-soft)] text-[var(--arfat-success)]"
+                : "bg-[var(--arfat-danger-soft)] text-[var(--arfat-danger)]",
             ].join(" ")}
             aria-hidden="true"
           >
@@ -356,14 +356,14 @@ export default function OpeningStatusCard({ status, workingHours = {} }) {
               className={[
                 "relative flex min-h-[46px] items-center justify-between gap-3 sm:gap-4",
                 "border-b border-[#eeeae2] px-3 py-2.5 last:border-b-0",
-                isToday ? "rounded-[14px] bg-[#fbf5e7] shadow-[inset_0_0_0_1px_rgba(199,157,63,0.12)]" : "bg-transparent",
+                isToday ? "rounded-[14px] bg-[var(--arfat-selected)] shadow-[inset_0_0_0_1px_rgba(199,157,63,0.12)]" : "bg-transparent",
               ].join(" ")}
               aria-current={isToday ? "date" : undefined}
             >
               {isToday && (
                 <span
                   className={[
-                    "absolute inset-y-2 w-[3px] rounded-full bg-[#c79d3f]",
+                    "absolute inset-y-2 w-[3px] rounded-full bg-[var(--arfat-accent)]",
                     isRTL ? "right-0" : "left-0",
                   ].join(" ")}
                   aria-hidden="true"
@@ -375,15 +375,15 @@ export default function OpeningStatusCard({ status, workingHours = {} }) {
                   className={[
                     "text-sm",
                     isToday
-                      ? "font-black text-slate-900"
-                      : "font-semibold text-slate-600",
+                      ? "font-black text-[var(--arfat-text)]"
+                      : "font-semibold text-[var(--arfat-muted)]",
                   ].join(" ")}
                 >
                   {dayLabels[index]}
                 </span>
 
                 {isToday && (
-                  <span className="rounded-full border border-[#d9bd72]/60 bg-[#f3e5bd] px-2 py-0.5 text-[10px] font-black text-[#72520f]">
+                  <span className="rounded-full border border-[var(--arfat-accent)] bg-[var(--arfat-selected)] px-2 py-0.5 text-[10px] font-black text-[var(--arfat-accent)]">
                     {t("today", {
                       defaultValue:
                         language === "he"
@@ -401,15 +401,15 @@ export default function OpeningStatusCard({ status, workingHours = {} }) {
                   className={[
                     "shrink-0 text-sm tabular-nums",
                     isToday
-                      ? "font-black text-slate-900"
-                      : "font-semibold text-slate-700",
+                      ? "font-black text-[var(--arfat-text)]"
+                      : "font-semibold text-[var(--arfat-text)]",
                   ].join(" ")}
                   dir="ltr"
                 >
                   {formatHours(hours)}
                 </span>
               ) : (
-                <span className="shrink-0 rounded-full border border-red-100 bg-red-50 px-2.5 py-1 text-xs font-bold text-red-600">
+                <span className="shrink-0 rounded-full border border-[var(--arfat-danger-border)] bg-[var(--arfat-danger-soft)] px-2.5 py-1 text-xs font-bold text-[var(--arfat-danger)]">
                   {t("closed_all_day", {
                     defaultValue: "مغلق طوال اليوم",
                   })}

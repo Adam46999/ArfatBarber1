@@ -393,9 +393,9 @@ function DateField({
         .booking-calendar-wrapper {
           width: 100%;
           overflow: hidden;
-          border: 1px solid #e5e7eb;
+          border: 1px solid var(--arfat-border, #e5e7eb);
           border-radius: 18px;
-          background: #ffffff;
+          background: var(--arfat-surface, #ffffff);
           box-shadow:
             0 10px 28px rgba(15, 23, 42, 0.06),
             0 2px 8px rgba(15, 23, 42, 0.04);
@@ -407,7 +407,7 @@ function DateField({
           border-radius: 18px;
           background: transparent;
           font-family: inherit;
-          color: #172033;
+          color: var(--arfat-text, #172033);
         }
 
         .booking-calendar-wrapper .react-datepicker__month-container {
@@ -417,13 +417,9 @@ function DateField({
 
         .booking-calendar-wrapper .react-datepicker__header {
           padding: 16px 12px 10px;
-          border-bottom: 1px solid #f0f1f3;
+          border-bottom: 1px solid var(--arfat-divider, #f0f1f3);
           border-radius: 18px 18px 0 0;
-          background: linear-gradient(
-            180deg,
-            rgba(250, 246, 234, 0.95) 0%,
-            rgba(255, 255, 255, 1) 100%
-          );
+          background: var(--arfat-calendar-header, #faf6ea);
         }
 
         .booking-calendar-wrapper .booking-calendar__custom-header {
@@ -443,10 +439,10 @@ function DateField({
           justify-content: center;
           gap: 3px;
           padding: 0 6px;
-          border: 1px solid #e4dcc8;
+          border: 1px solid var(--arfat-border, #e4dcc8);
           border-radius: 12px;
-          background: #ffffff;
-          color: #785a12;
+          background: var(--arfat-surface, #ffffff);
+          color: var(--arfat-accent, #785a12);
           box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
           font-family: inherit;
           font-size: 9px;
@@ -463,8 +459,8 @@ function DateField({
         .booking-calendar-wrapper
           .booking-calendar__custom-nav:hover:not(:disabled) {
           transform: translateY(-1px);
-          border-color: #caa94d;
-          background: #fff9e9;
+          border-color: var(--arfat-accent, #caa94d);
+          background: var(--arfat-selected, #fff9e9);
           box-shadow: 0 5px 14px rgba(181, 138, 38, 0.12);
         }
 
@@ -494,7 +490,7 @@ function DateField({
         .booking-calendar-wrapper .booking-calendar__month-name {
           max-width: 100%;
           overflow: hidden;
-          color: #172033;
+          color: var(--arfat-text, #172033);
           font-size: 17px;
           font-weight: 900;
           text-overflow: ellipsis;
@@ -502,7 +498,7 @@ function DateField({
         }
 
         .booking-calendar-wrapper .booking-calendar__month-number {
-          color: #987524;
+          color: var(--arfat-accent, #987524);
           font-size: 10px;
           font-weight: 900;
           letter-spacing: 0.04em;
@@ -536,7 +532,7 @@ function DateField({
           align-items: center;
           justify-content: center;
           padding: 0 42px;
-          color: #172033;
+          color: var(--arfat-text, #172033);
           font-size: 16px;
           font-weight: 800;
           line-height: 1.4;
@@ -549,9 +545,9 @@ function DateField({
           display: flex;
           align-items: center;
           justify-content: center;
-          border: 1px solid #e8e4da;
+          border: 1px solid var(--arfat-border, #e8e4da);
           border-radius: 11px;
-          background: #ffffff;
+          background: var(--arfat-surface, #ffffff);
           box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
           transition:
             transform 160ms ease,
@@ -562,8 +558,8 @@ function DateField({
         .booking-calendar-wrapper
           .react-datepicker__navigation:hover {
           transform: scale(1.04);
-          border-color: #caa94d;
-          background: #fffaf0;
+          border-color: var(--arfat-accent, #caa94d);
+          background: var(--arfat-soft, #fffaf0);
         }
 
         .booking-calendar-wrapper
@@ -593,7 +589,7 @@ function DateField({
           top: 10px;
           width: 8px;
           height: 8px;
-          border-color: #8a6b1f;
+          border-color: var(--arfat-accent, #8a6b1f);
           border-width: 2px 2px 0 0;
         }
 
@@ -617,7 +613,7 @@ function DateField({
           align-items: center;
           justify-content: center;
           margin: 0;
-          color: #7a7f89;
+          color: var(--arfat-muted, #7a7f89);
           font-size: 11px;
           font-weight: 800;
           line-height: 1;
@@ -642,7 +638,7 @@ function DateField({
           margin: 0;
           border: 1px solid transparent;
           border-radius: 12px;
-          color: #252b38;
+          color: var(--arfat-text, #252b38);
           font-size: 13px;
           font-weight: 700;
           line-height: 1;
@@ -661,8 +657,8 @@ function DateField({
           ):hover {
           transform: translateY(-1px);
           border-color: rgba(202, 169, 77, 0.5);
-          background: #fff8e8;
-          color: #6f5311;
+          background: var(--arfat-selected, #fff8e8);
+          color: var(--arfat-accent, #6f5311);
         }
 
         .booking-calendar-wrapper
@@ -676,9 +672,9 @@ function DateField({
         .booking-calendar-wrapper .react-datepicker__day--selected,
         .booking-calendar-wrapper
           .react-datepicker__day--selected:hover {
-          border-color: #b58a26;
-          background: linear-gradient(135deg, #d3ad4d, #f0cf72);
-          color: #172033;
+          border-color: var(--arfat-gold-fill, #b58a26);
+          background: var(--arfat-gold-fill, #d3ad4d);
+          color: var(--arfat-on-gold, #191919);
           box-shadow: 0 7px 16px rgba(181, 138, 38, 0.28);
           transform: translateY(-1px);
         }
@@ -687,9 +683,9 @@ function DateField({
             .react-datepicker__day--selected
           ) {
           position: relative;
-          border-color: #caa94d;
-          color: #8a6717;
-          background: #fffaf0;
+          border-color: var(--arfat-accent, #caa94d);
+          color: var(--arfat-accent, #8a6717);
+          background: var(--arfat-soft, #fffaf0);
         }
 
         .booking-calendar-wrapper
@@ -703,7 +699,7 @@ function DateField({
           width: 4px;
           height: 4px;
           border-radius: 999px;
-          background: #b58a26;
+          background: var(--arfat-calendar-limited, #b58a26);
           transform: none;
         }
 
@@ -712,8 +708,8 @@ function DateField({
           .booking-calendar__day--unavailable {
           cursor: not-allowed;
           border-color: transparent;
-          background: #f5f5f5;
-          color: #b8bbc2;
+          background: var(--arfat-disabled-bg, #f5f5f5);
+          color: var(--arfat-disabled-text, #777777);
           text-decoration: line-through;
           box-shadow: none;
           opacity: 0.72;
@@ -777,7 +773,7 @@ function DateField({
           width: 5px;
           height: 5px;
           border-radius: 999px;
-          background: #568560;
+          background: var(--arfat-calendar-available, #568560);
         }
 
         /* توفر متوسط: 25% إلى 50% */
@@ -786,7 +782,7 @@ function DateField({
           width: 10px;
           height: 3px;
           border-radius: 999px;
-          background: #b58a26;
+          background: var(--arfat-calendar-limited, #b58a26);
         }
 
         /* بقي عدد قليل جدًا من المواعيد */
@@ -796,8 +792,8 @@ function DateField({
           height: 11px;
           padding: 0 2px;
           border-radius: 999px;
-          background: #f3e6d9;
-          color: #96572f;
+          background: var(--arfat-warning-soft, #f3e6d9);
+          color: var(--arfat-warning, #96572f);
         }
 
         /* إذا كانت النسبة منخفضة لكن العدد أكبر من 3،
@@ -817,8 +813,8 @@ function DateField({
           min-width: 11px;
           height: 11px;
           border-radius: 999px;
-          background: #ececed;
-          color: #777d86;
+          background: var(--arfat-disabled-bg, #ececed);
+          color: var(--arfat-disabled-text, #777d86);
         }
 
         /* نحافظ على وضوح المؤشر فوق لون اليوم المختار */
@@ -837,15 +833,15 @@ function DateField({
         .booking-calendar-wrapper
           .react-datepicker__day--selected
           .booking-calendar__availability--low {
-          background: rgba(255, 255, 255, 0.72);
-          color: #754326;
+          background: var(--arfat-soft, #ffffff);
+          color: var(--arfat-warning, #754326);
         }
 
         .booking-calendar-wrapper
           .react-datepicker__day--selected
           .booking-calendar__availability--full {
-          background: rgba(255, 255, 255, 0.72);
-          color: #555b64;
+          background: var(--arfat-soft, #ffffff);
+          color: var(--arfat-muted, #555b64);
         }
 
         /* أرقام مباشرة وواضحة لعدد المواعيد المتاحة */
@@ -869,22 +865,22 @@ function DateField({
 
         .booking-calendar-wrapper
           .booking-calendar__availability--available {
-          background: #568560;
+          background: var(--arfat-calendar-available, #568560);
           color: #ffffff;
         }
 
         .booking-calendar-wrapper
           .booking-calendar__availability--low {
-          border: 1px solid #d6a046;
-          background: #f7e7c6;
-          color: #7a4c00;
+          border: 1px solid var(--arfat-warning-border, #d6a046);
+          background: var(--arfat-warning-soft, #f7e7c6);
+          color: var(--arfat-warning, #7a4c00);
         }
 
         .booking-calendar-wrapper
           .booking-calendar__availability--full {
-          border: 1px solid #d4d6da;
-          background: #ececed;
-          color: #666b73;
+          border: 1px solid var(--arfat-border, #d4d6da);
+          background: var(--arfat-disabled-bg, #ececed);
+          color: var(--arfat-muted, #666b73);
         }
 
         .booking-calendar-wrapper .booking-calendar__availability-legend {
@@ -894,7 +890,7 @@ function DateField({
           flex-wrap: wrap;
           gap: 8px 14px;
           padding: 0 12px 13px;
-          color: #747983;
+          color: var(--arfat-muted, #747983);
           font-size: 10px;
           font-weight: 700;
           line-height: 1.2;
@@ -917,7 +913,7 @@ function DateField({
           width: 6px;
           height: 6px;
           border-radius: 999px;
-          background: #568560;
+          background: var(--arfat-calendar-available, #568560);
         }
 
         .booking-calendar-wrapper
@@ -925,7 +921,7 @@ function DateField({
           width: 11px;
           height: 3px;
           border-radius: 999px;
-          background: #b58a26;
+          background: var(--arfat-calendar-limited, #b58a26);
         }
 
         .booking-calendar-wrapper
@@ -936,8 +932,8 @@ function DateField({
           align-items: center;
           justify-content: center;
           border-radius: 999px;
-          background: #f3e6d9;
-          color: #96572f;
+          background: var(--arfat-warning-soft, #f3e6d9);
+          color: var(--arfat-warning, #96572f);
           font-size: 7px;
           font-weight: 900;
           line-height: 1;
@@ -948,21 +944,21 @@ function DateField({
           width: 10px;
           height: 10px;
           border-radius: 999px;
-          border: 1px solid #cfd2d7;
-          background: #ececed;
+          border: 1px solid var(--arfat-border, #cfd2d7);
+          background: var(--arfat-disabled-bg, #ececed);
         }
 
         .booking-calendar-wrapper
           .react-datepicker__day:focus-visible {
           position: relative;
           z-index: 2;
-          outline: 2px solid #8a6b1f;
+          outline: 2px solid var(--arfat-focus-visible, #8a6b1f);
           outline-offset: 2px;
         }
 
         .booking-calendar-wrapper
           .react-datepicker__navigation:focus-visible {
-          outline: 2px solid #8a6b1f;
+          outline: 2px solid var(--arfat-focus-visible, #8a6b1f);
           outline-offset: 2px;
         }
 

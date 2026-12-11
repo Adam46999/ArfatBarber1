@@ -28,7 +28,7 @@ export default function ProgressBar({ step = 1, completed = {}, labels }) {
 
   return (
     <div className="w-full" dir={dir} aria-label="Progress steps">
-      <div className="sticky top-0 z-30 -mx-5 -mt-5 rounded-t-[27px] border-b border-[#eadfca]/80 bg-[#fffdfa]/95 px-4 pb-3 pt-5 shadow-[0_8px_22px_rgba(31,24,12,0.05)] backdrop-blur sm:-mx-8 sm:-mt-8 sm:px-6 sm:pt-6">
+      <div className="sticky top-0 z-30 -mx-5 -mt-5 rounded-t-[27px] border-b border-[var(--arfat-border)] bg-[var(--arfat-surface)] px-4 pb-3 pt-5 shadow-[0_8px_22px_rgba(31,24,12,0.05)] backdrop-blur sm:-mx-8 sm:-mt-8 sm:px-6 sm:pt-6">
         <ol className="flex items-end justify-between gap-1.5 select-none sm:gap-3">
           {Icons.map((Icon, idx) => {
             const idx1 = idx + 1;
@@ -43,8 +43,8 @@ export default function ProgressBar({ step = 1, completed = {}, labels }) {
                     className={`absolute -top-3 h-5 w-5 rounded-full flex items-center justify-center text-[11px]
                     ${
                       isDone
-                        ? "bg-emerald-500 text-white shadow"
-                        : "bg-slate-200 text-slate-400"
+                        ? "bg-[var(--arfat-success-solid)] text-[var(--arfat-on-success)] shadow"
+                        : "bg-[var(--arfat-track)] text-[var(--arfat-muted)]"
                     }`}
                     title={isDone ? "مكتملة" : "غير مكتملة"}
                   >
@@ -55,27 +55,27 @@ export default function ProgressBar({ step = 1, completed = {}, labels }) {
                     className={`h-10 w-10 rounded-full border flex items-center justify-center
                       ${
                         isActive
-                          ? "border-[#c9a44b] bg-[#fff7dc] shadow-[0_0_0_3px_rgba(201,164,75,0.13)]"
+                          ? "border-[var(--arfat-accent)] bg-[var(--arfat-selected)] shadow-[0_0_0_3px_rgba(201,164,75,0.13)]"
                           : isDone
-                            ? "border-[#d9c17a] bg-[#fffaf0]"
-                            : "border-[#ddd8ce] bg-[#f8f7f4]"
+                            ? "border-[var(--arfat-border)] bg-[var(--arfat-soft)]"
+                            : "border-[var(--arfat-border)] bg-[var(--arfat-soft)]"
                       }`}
                     aria-current={isActive ? "step" : undefined}
                   >
                     <Icon
                       className={`${
                         isActive
-                          ? "text-[#6f5518]"
+                          ? "text-[var(--arfat-accent)]"
                           : isDone
-                            ? "text-[#9a7625]"
-                            : "text-slate-500"
+                            ? "text-[var(--arfat-accent)]"
+                            : "text-[var(--arfat-muted)]"
                       } text-lg`}
                       aria-hidden
                     />
                   </div>
 
                   {labels?.[idx] && (
-                    <span className="hidden sm:block text-[11px] text-slate-600 mt-2 truncate max-w-[90px]">
+                    <span className="hidden sm:block text-[11px] text-[var(--arfat-muted)] mt-2 truncate max-w-[90px]">
                       {labels[idx]}
                     </span>
                   )}
@@ -86,7 +86,7 @@ export default function ProgressBar({ step = 1, completed = {}, labels }) {
         </ol>
 
         {labels?.[current - 1] && (
-          <p className="mt-2.5 text-center text-[11px] font-bold text-[#806321] sm:hidden">
+          <p className="mt-2.5 text-center text-[11px] font-bold text-[var(--arfat-accent)] sm:hidden">
             {labels[current - 1]}
           </p>
         )}

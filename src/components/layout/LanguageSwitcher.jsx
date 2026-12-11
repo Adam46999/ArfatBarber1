@@ -36,12 +36,12 @@ function LanguageSwitcher({ compact = false }) {
         className={[
           "h-10 appearance-none rounded-xl",
           "border border-white/[0.10]",
-          "bg-[#f8f7f3] text-[#282828]",
+          "arfat-language",
           "text-sm font-bold",
           "outline-none transition",
-          "shadow-[0_3px_10px_rgba(0,0,0,0.16)]",
+          "shadow-none",
           "focus:border-[#c5a04a] focus:ring-4 focus:ring-[#c8a34e]/20",
-          compact ? "w-[88px] px-3" : "min-w-[118px] py-2 pl-9 pr-4",
+          compact ? "w-[74px] px-2" : "min-w-[118px] py-2 pl-9 pr-4",
         ].join(" ")}
       >
         <option value="ar">عربي</option>
@@ -53,7 +53,7 @@ function LanguageSwitcher({ compact = false }) {
         className={[
           "pointer-events-none absolute top-1/2 -translate-y-1/2",
           "border-x-[4px] border-t-[5px]",
-          "border-x-transparent border-t-[#585858]",
+          "border-x-transparent border-t-[#d4b37b]",
           compact ? "left-3" : "right-3",
         ].join(" ")}
         aria-hidden="true"

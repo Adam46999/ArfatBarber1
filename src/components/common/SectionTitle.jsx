@@ -1,18 +1,18 @@
 // src/components/common/SectionTitle.jsx
 export default function SectionTitle({ children, icon }) {
   return (
-    <div className="text-center mb-10">
+    <div className="text-center mb-7">
       <div className="flex items-center justify-center gap-3">
         {icon && (
-          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gold/10 text-gold">
+          <div className="flex items-center justify-center w-10 h-10 rounded-xl arfat-section-icon">
             {icon}
           </div>
         )}
-        <h2 className="text-3xl md:text-4xl font-extrabold text-gold tracking-wide">
+        <h2 className="arfat-section-title">
           {children}
         </h2>
       </div>
-      <span className="block w-24 h-[3px] bg-gold mx-auto mt-3 rounded-full shadow-sm"></span>
+      <span className="arfat-section-line block mx-auto mt-3 rounded-full"></span>
     </div>
   );
 }
