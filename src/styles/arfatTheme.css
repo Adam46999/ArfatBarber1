@@ -506,3 +506,19 @@ html[data-arfat-theme="dark"] .arfat-public {
   --hero-edge-diagonal-negative: -0.60px;
   --hero-edge-shadow: rgba(0,0,0,.38);
 }
+
+
+/* DESIGNER IDENTITY V15C */
+
+.arfat-public {
+  --hero-signature-color: #D4B583;
+  --hero-signature-font: Georgia, "Times New Roman", serif;
+  --hero-signature-size: clamp(12px, 1.4vw, 16px);
+  --hero-signature-spacing: .48em;
+  --hero-signature-gap: 5px;
+  --hero-eyebrow-color: #E2D7C5;
+  --hero-eyebrow-size: clamp(12px, 1.3vw, 14px);
+  --hero-eyebrow-shadow:
+    0 1px 3px rgba(0,0,0,.95),
+    0 2px 9px rgba(0,0,0,.65);
+}

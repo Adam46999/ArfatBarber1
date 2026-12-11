@@ -823,3 +823,103 @@ position: absolute;
     drop-shadow(0 var(--hero-edge-negative) 0 var(--hero-edge-color))
     drop-shadow(0 3px 5px var(--hero-edge-shadow));
 }
+
+
+/* DESIGNER IDENTITY V15C */
+
+.arfat-public .hero-eyebrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hero-signature-gap);
+
+  max-width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  color: var(--hero-eyebrow-color);
+  font-family: inherit;
+  font-size: var(--hero-eyebrow-size);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: center;
+  text-shadow: var(--hero-eyebrow-shadow);
+  overflow-wrap: break-word;
+  cursor: default;
+}
+
+.arfat-public .hero-eyebrow::before {
+  content: "ARFAT";
+  display: block;
+  position: static;
+  transform: none;
+
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  padding-left: var(--hero-signature-spacing);
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--hero-signature-font);
+  font-size: var(--hero-signature-size);
+  font-weight: 400;
+  letter-spacing: var(--hero-signature-spacing);
+  line-height: 1.25;
+
+  color: var(--hero-signature-color);
+  text-shadow: var(--hero-eyebrow-shadow);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 420px) {
+  .arfat-public .hero-eyebrow {
+    --hero-signature-gap: 4px;
+    --hero-signature-spacing: .42em;
+  }
+}
+
+@media (forced-colors: active) {
+  .arfat-public .hero-eyebrow,
+  .arfat-public .hero-eyebrow::before {
+    color: CanvasText;
+    text-shadow: none;
+  }
+}
+
+
+/* PREMIUM SPACING V15D */
+
+.arfat-public .hero-eyebrow {
+  --hero-signature-size: clamp(13.2px, 1.54vw, 17.6px);
+  --hero-signature-gap: 5px;
+  --hero-signature-lift: 12px;
+
+  transform: translateY(
+    calc(-1 * var(--hero-signature-lift))
+  );
+}
+
+.arfat-public .hero-eyebrow::before {
+  line-height: 1.13636;
+}
+
+@media (max-width: 360px) {
+  .arfat-public .hero-eyebrow {
+    --hero-signature-lift: 8px;
+  }
+}
