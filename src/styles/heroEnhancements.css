@@ -739,3 +739,59 @@ position: absolute;
     transition: none;
   }
 }
+
+/* ================================================
+   HERO TYPOGRAPHY REFINEMENT V14A
+   Geometry of the section is preserved.
+   ================================================ */
+
+.arfat-public .hero-title {
+  font-family: var(--hero-title-font);
+  font-size: var(--hero-title-size);
+  font-weight: var(--hero-title-weight);
+  line-height: var(--hero-title-line-height);
+  letter-spacing: 0;
+  word-spacing: var(--hero-title-word-spacing);
+  max-width: var(--hero-title-max-width);
+  margin-inline: auto;
+  text-wrap: balance;
+  text-shadow: var(--hero-title-shadow);
+}
+
+.arfat-public .hero-subtitle {
+  font-family: var(--hero-subtitle-font);
+  font-size: var(--hero-subtitle-size);
+  font-weight: var(--hero-subtitle-weight);
+  line-height: var(--hero-subtitle-line-height);
+  max-width: var(--hero-subtitle-max-width);
+  margin-top: 14px;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+@media (max-width: 480px) {
+  .arfat-public .hero-title {
+    font-size: clamp(2.75rem, 12vw, 4.1rem);
+    line-height: 0.98;
+    max-width: 7.8em;
+  }
+
+  .arfat-public .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 28ch;
+  }
+}
+
+/* FINAL HERO FONT V14C.1 */
+
+html[lang^="ar"] .arfat-public .hero-title,
+.arfat-public .hero-title:lang(ar) {
+  font-family: var(--hero-arabic-display-font);
+  font-weight: var(--hero-arabic-display-weight);
+  line-height: 1.24;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-shadow: var(--hero-arabic-display-shadow);
+  text-wrap: balance;
+}
