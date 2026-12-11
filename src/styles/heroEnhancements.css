@@ -785,13 +785,24 @@ position: absolute;
 
 /* FINAL HERO FONT V14C.1 */
 
-html[lang^="ar"] .arfat-public .hero-title,
-.arfat-public .hero-title:lang(ar) {
+
+.arfat-public .hero-title[data-hero-arabic="true"] {
   font-family: var(--hero-arabic-display-font);
   font-weight: var(--hero-arabic-display-weight);
   line-height: 1.24;
   letter-spacing: normal;
   word-spacing: normal;
   text-shadow: var(--hero-arabic-display-shadow);
+  text-wrap: balance;
+}
+
+/* V14D: match the approved Font Studio rendering. */
+
+.arfat-public .hero-title[data-hero-arabic="true"] {
+  font-family: "Reem Kufi", sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1.24;
   text-wrap: balance;
 }

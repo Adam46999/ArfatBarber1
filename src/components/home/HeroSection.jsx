@@ -44,7 +44,11 @@ function SearchIcon() {
 }
 
 function HeroSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const isArabicHero = (
+    i18n.resolvedLanguage || i18n.language || ""
+  ).toLowerCase().split("-")[0] === "ar";
 
   const [heroNote, setHeroNote] = useState(null);
   const [noteClosed, setNoteClosed] = useState(false);
@@ -149,7 +153,14 @@ function HeroSection() {
               })}{" "}
             </p>
 
-            <h1 className="hero-title">
+            <h1
+              className="hero-title"
+              data-hero-arabic={isArabicHero ? "true" : undefined}
+              style={isArabicHero ? {
+                fontFamily: '"Reem Kufi", sans-serif',
+                fontWeight: 600
+              } : undefined}
+            >
               {t("hero_title") || "أسلوب يليق بك، بكل بساطة"}
             </h1>
 
