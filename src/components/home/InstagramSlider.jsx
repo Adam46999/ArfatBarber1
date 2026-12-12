@@ -58,6 +58,84 @@ function InstagramSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [openedImage, setOpenedImage] = useState(null);
 
+  // V17D_GALLERY_BALANCE
+  const portfolioSectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = portfolioSectionRef.current;
+    if (!section) return;
+
+    const media = window.matchMedia("(max-width: 767px)");
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+
+      const slider = section.querySelector(
+        ".arfat-portfolio-slider"
+      );
+
+      const pagination = section.querySelector(
+        ".arfat-portfolio-pagination"
+      );
+
+      if (!slider) return;
+
+      const imageRect = slider.getBoundingClientRect();
+      const progressRect =
+        pagination?.getBoundingClientRect();
+
+      const viewportHeight = window.innerHeight;
+
+      const controlsTop = viewportHeight - 144;
+      const controlsBottom = viewportHeight;
+
+      const overlaps =
+        imageRect.top < controlsBottom &&
+        (progressRect?.bottom ?? imageRect.bottom) >
+          controlsTop;
+
+      document.documentElement.toggleAttribute(
+        "data-arfat-gallery-active",
+        media.matches && overlaps
+      );
+    };
+
+    const schedule = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", schedule, {
+      passive: true
+    });
+
+    window.addEventListener("resize", schedule);
+
+    const observer = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(schedule)
+      : null;
+
+    observer?.observe(section);
+
+    schedule();
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+
+      observer?.disconnect();
+
+      document.documentElement.removeAttribute(
+        "data-arfat-gallery-active"
+      );
+    };
+  }, []);
+
+
   // V16B: synchronize gallery without remounting.
   const galleryLanguage = (
     i18n.resolvedLanguage || i18n.language || "ar"
@@ -218,7 +296,7 @@ function InstagramSlider() {
 
   return (
     <>
-      <section className="arfat-portfolio relative overflow-hidden bg-[var(--arfat-page)] text-[var(--arfat-text)] px-3 py-10 text-center sm:px-5 md:px-10 md:py-16">
+      <section ref={portfolioSectionRef} className="arfat-portfolio relative overflow-hidden bg-[var(--arfat-page)] text-[var(--arfat-text)] px-3 py-10 text-center sm:px-5 md:px-10 md:py-16">
 
 
         <div
@@ -228,7 +306,7 @@ function InstagramSlider() {
           <div className="relative z-10 mx-auto mb-5 max-w-2xl px-2 md:mb-7">
             <span className="arfat-portfolio-signature" aria-hidden="true" dir="ltr">ARFAT PORTFOLIO</span>
 
-            <h2 className="arfat-portfolio-heading font-heading text-[1.65rem] font-bold leading-tight text-[var(--arfat-text)] sm:text-3xl md:text-[2.15rem]">
+            <h2 className="arfat-portfolio-heading font-heading text-[1.8rem] font-bold leading-tight text-[var(--arfat-text)] sm:text-3xl md:text-[2.15rem]">
               <span className="relative inline-block">
                 {t("slider_title") || "????? ?? ???????"}
 
@@ -283,7 +361,7 @@ function InstagramSlider() {
               longSwipesMs={220}
               watchSlidesProgress
               spaceBetween={10}
-              slidesPerView={1.08}
+              slidesPerView={1}
               centeredSlides
               breakpoints={{
                 640: {
@@ -292,7 +370,7 @@ function InstagramSlider() {
                   spaceBetween: 0,
                 },
               }}
-              className="overflow-visible"
+              className="arfat-portfolio-slider"
             >
               {images.map((image, index) => (
                 <SwiperSlide key={image}>
@@ -339,7 +417,7 @@ function InstagramSlider() {
               ))}
             </Swiper>
 
-            <div className="mt-3 flex items-center gap-3 px-2 md:mt-4">
+            <div className="arfat-portfolio-pagination mt-3 flex items-center gap-3 px-2 md:mt-4">
               <div className="h-1 flex-1 overflow-hidden rounded-full bg-[var(--arfat-track)]">
                 <div
                   className="h-full rounded-full bg-[var(--arfat-gold-fill)] transition-[width] duration-300 ease-out"
@@ -349,7 +427,7 @@ function InstagramSlider() {
                 />
               </div>
 
-              <span dir="ltr" className="min-w-[3.8rem] text-center text-xs font-semibold tabular-nums text-[var(--arfat-muted)]">
+              <span dir="ltr" className="arfat-portfolio-counter text-center text-sm font-semibold tabular-nums text-[var(--arfat-muted)]">
                 {activeIndex + 1} / {images.length}
               </span>
             </div>

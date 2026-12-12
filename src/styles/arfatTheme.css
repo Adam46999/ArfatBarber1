@@ -569,3 +569,57 @@ html[data-arfat-theme="dark"] .arfat-public {
   width: 19px;
   height: 19px;
 }
+
+
+/* ARFAT GALLERY VISUAL BALANCE V17D */
+
+.arfat-public {
+  --portfolio-expand-size: 40px;
+  --portfolio-expand-bg: rgba(12,12,12,.80);
+  --portfolio-pagination-gap: 12px;
+  --portfolio-counter-width: 55px;
+}
+
+.arfat-public .arfat-portfolio-slider {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.arfat-public .arfat-portfolio-pagination {
+  gap: var(--portfolio-pagination-gap);
+  min-height: 28px;
+}
+
+.arfat-public .arfat-portfolio-counter {
+  min-width: var(--portfolio-counter-width);
+  flex-shrink: 0;
+  white-space: nowrap;
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+
+.arfat-public .arfat-portfolio-expand {
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+.arfat-public .arfat-portfolio-expand svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 767px) {
+  html[data-arfat-gallery-active]
+    .arfat-public a.fixed[href^="https://wa.me/"],
+
+  html[data-arfat-gallery-active]
+    .arfat-public button.fixed.bottom-20.right-5[title] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arfat-public .arfat-portfolio-expand {
+    transition: none;
+  }
+}
