@@ -473,17 +473,12 @@ function InstagramSlider() {
 
     document.body.style.overflow = "hidden";
 
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setOpenedImage(null);
-      }
-    };
 
-    window.addEventListener("keydown", handleKeyDown);
+
 
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
+
     };
   }, [openedImage]);
 
@@ -509,21 +504,7 @@ function InstagramSlider() {
     };
   }, [openedImage, viewerSwiper]);
 
-  useEffect(() => {
-    if (openedImage === null) {
-      return;
-    }
-
-    const neighbours = [
-      (openedImage - 1 + images.length) % images.length,
-      (openedImage + 1) % images.length,
-    ];
-
-    neighbours.forEach((index) => {
-      const preload = new Image();
-      preload.src = images[index];
-    });
-  }, [openedImage]);
+  // Original images are upgraded on demand by PortfolioImage.
 
   const handleMainSlideChange = (swiper) => {
     setActiveIndex(swiper.realIndex);
@@ -558,6 +539,120 @@ function InstagramSlider() {
 
   const validThumbsSwiper =
     thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null;
+
+  // V17H2_ACCESSIBILITY
+  const viewerDialogRef = useRef(null);
+  const closeActionRef = useRef(null);
+  const returnFocusRef = useRef(false);
+  const viewerIsOpen = openedImage !== null;
+
+  useLayoutEffect(() => {
+    closeActionRef.current = closeFullscreen;
+  });
+
+  useEffect(() => {
+    if (!viewerIsOpen) return;
+
+    returnFocusRef.current = true;
+
+    const dialog = viewerDialogRef.current;
+
+    if (!dialog) return;
+
+    const getFocusable = () =>
+      Array.from(dialog.querySelectorAll(
+        'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter((element) =>
+        element.getClientRects().length > 0 &&
+        getComputedStyle(element).visibility !== "hidden"
+      );
+
+    const initialFrame = requestAnimationFrame(() => {
+      const closeButton = dialog.querySelector(
+        'button[class*="z-[10000]"]'
+      );
+
+      (closeButton || dialog).focus({
+        preventScroll: true,
+      });
+    });
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        closeActionRef.current?.();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const items = getFocusable();
+
+      if (!items.length) {
+        event.preventDefault();
+        dialog.focus({ preventScroll: true });
+        return;
+      }
+
+      const first = items[0];
+      const last = items[items.length - 1];
+      const current = document.activeElement;
+
+      if (!dialog.contains(current)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus({
+          preventScroll: true,
+        });
+      } else if (event.shiftKey && current === first) {
+        event.preventDefault();
+        last.focus({ preventScroll: true });
+      } else if (!event.shiftKey && current === last) {
+        event.preventDefault();
+        first.focus({ preventScroll: true });
+      }
+    };
+
+    document.addEventListener(
+      "keydown", onKeyDown, true
+    );
+
+    return () => {
+      cancelAnimationFrame(initialFrame);
+
+      document.removeEventListener(
+        "keydown", onKeyDown, true
+      );
+    };
+  }, [viewerIsOpen]);
+
+  useLayoutEffect(() => {
+    if (viewerIsOpen || !returnFocusRef.current) return;
+
+    const restore = () => {
+      const section = portfolioSectionRef.current;
+
+      const button = section?.querySelector(
+        ".arfat-portfolio-slider .swiper-slide-active button"
+      );
+
+      button?.focus({ preventScroll: true });
+    };
+
+    restore();
+
+    const firstFrame = requestAnimationFrame(restore);
+
+    const secondFrame = window.setTimeout(() => {
+      restore();
+      returnFocusRef.current = false;
+    }, 120);
+
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      window.clearTimeout(secondFrame);
+    };
+  }, [viewerIsOpen]);
 
   return (
     <>
@@ -771,6 +866,8 @@ function InstagramSlider() {
       {openedImage !== null && (
         <div
           className="arfat-native-viewer fixed inset-0 z-[9999] overflow-hidden"
+          ref={viewerDialogRef}
+          tabIndex={-1}
           style={{
             backgroundColor: `rgba(8, 8, 8, ${Math.max(
               0.25,
