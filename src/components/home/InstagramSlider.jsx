@@ -58,7 +58,7 @@ function InstagramSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [openedImage, setOpenedImage] = useState(null);
 
-  // V17F_NATIVE_GESTURE
+  // V17F_NATIVE_GESTURE - V17F.2 DOM WRAPPER FIX
   const gestureRef = useRef(null);
   const gestureSurfaceRef = useRef(null);
   const gestureBlockedRef = useRef(false);
@@ -150,7 +150,7 @@ function InstagramSlider() {
         return;
       }
 
-      if (dy > 0 && dy > Math.abs(dx) * 1.45) {
+      if (dy > 0 && dy > Math.abs(dx) * 1.25) {
         gesture.axis = "dismiss";
 
         if (gesture.swiper && !gesture.swiper.destroyed) {
@@ -208,7 +208,7 @@ function InstagramSlider() {
 
     const threshold = Math.min(
       150,
-      Math.max(100, window.innerHeight * 0.18)
+      Math.max(85, window.innerHeight * 0.15)
     );
 
     const recentVelocity =
@@ -741,7 +741,20 @@ function InstagramSlider() {
             <CloseIcon />
           </button>
 
-          <Swiper
+          <div
+            className="arfat-native-gesture-surface h-[100svh] w-full select-none"
+            ref={gestureSurfaceRef}
+            onTouchStartCapture={handleDismissTouchStart}
+            onTouchMoveCapture={handleDismissTouchMove}
+            onTouchEndCapture={handleDismissTouchEnd}
+            onTouchCancelCapture={handleDismissTouchCancel}
+            style={{
+              transform: `translate3d(0, ${dismissDrag}px, 0)`,
+              transition: gestureDragging ? "none" : undefined,
+              touchAction: "none",
+            }}
+          >
+            <Swiper
             modules={[Zoom]}
             onSwiper={setViewerSwiper}
             initialSlide={openedImage}
@@ -765,18 +778,7 @@ function InstagramSlider() {
             noSwiping
             noSwipingSelector="button, [data-swiper-no-swiping]"
             touchStartPreventDefault={false}
-            className="arfat-native-gesture-surface h-[100svh] w-full select-none"
-            ref={gestureSurfaceRef}
-            onTouchStartCapture={handleDismissTouchStart}
-            onTouchMoveCapture={handleDismissTouchMove}
-            onTouchEndCapture={handleDismissTouchEnd}
-            onTouchCancelCapture={handleDismissTouchCancel}
-            style={{
-              transform: `translate3d(0, ${dismissDrag}px, 0)`,
-              transition: gestureDragging
-                ? "none"
-                : undefined,
-            }}
+            className="h-full w-full select-none"
           >
             {images.map((image, index) => (
               <SwiperSlide
@@ -799,6 +801,7 @@ function InstagramSlider() {
               </SwiperSlide>
             ))}
           </Swiper>
+          </div>
 
           <button
             type="button"
