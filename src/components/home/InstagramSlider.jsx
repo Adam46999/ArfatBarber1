@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Thumbs, Zoom } from "swiper/modules";
@@ -48,7 +48,7 @@ function CloseIcon() {
 }
 
 function InstagramSlider() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
   const [mainSwiper, setMainSwiper] = useState(null);
@@ -57,6 +57,56 @@ function InstagramSlider() {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [openedImage, setOpenedImage] = useState(null);
+
+  // V16B: synchronize gallery without remounting.
+  const galleryLanguage = (
+    i18n.resolvedLanguage || i18n.language || "ar"
+  ).toLowerCase().split("-")[0];
+
+  const galleryDirection =
+    galleryLanguage === "en" ? "ltr" : "rtl";
+
+  useLayoutEffect(() => {
+    const syncSwiper = (swiper, preserveIndex = true) => {
+      if (!swiper || swiper.destroyed || !swiper.el) return;
+
+      const previousIndex = swiper.realIndex;
+      const currentDirection = swiper.rtl ? "rtl" : "ltr";
+
+      if (currentDirection !== galleryDirection) {
+        swiper.changeLanguageDirection(galleryDirection);
+      }
+
+      if (swiper.el.clientWidth === 0) return;
+
+      swiper.update();
+
+      if (
+        preserveIndex &&
+        Number.isInteger(previousIndex) &&
+        swiper.realIndex !== previousIndex
+      ) {
+        if (swiper.params.loop) {
+          swiper.slideToLoop(previousIndex, 0, false);
+        } else {
+          swiper.slideTo(previousIndex, 0, false);
+        }
+      }
+    };
+
+    syncSwiper(thumbsSwiper, false);
+    syncSwiper(mainSwiper);
+    syncSwiper(viewerSwiper);
+
+    AOS.refresh();
+  }, [
+    galleryLanguage,
+    galleryDirection,
+    thumbsSwiper,
+    mainSwiper,
+    viewerSwiper,
+  ]);
+
 
   useEffect(() => {
     if (openedImage !== null) {

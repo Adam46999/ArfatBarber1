@@ -9,15 +9,11 @@ function LanguageSwitcher({ compact = false }) {
   const currentLanguage = i18n.resolvedLanguage || i18n.language || "ar";
 
   const changeLanguage = (language) => {
-    i18n.changeLanguage(language);
-
-    const isRTL = language === "ar" || language === "he";
-
-    document.documentElement.dir = isRTL ? "rtl" : "ltr";
-
-    document.documentElement.lang = language;
-
-    localStorage.setItem("lang", language);
+    if (["ar", "he", "en"].includes(language)) {
+      i18n.changeLanguage(language).catch((error) => {
+        console.warn("Language change failed:", error);
+      });
+    }
   };
 
   return (
