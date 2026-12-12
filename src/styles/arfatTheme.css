@@ -623,3 +623,22 @@ html[data-arfat-theme="dark"] .arfat-public {
     transition: none;
   }
 }
+
+
+/* ARFAT V17F NATIVE GESTURE EXPERIENCE */
+
+.arfat-native-viewer {
+  overscroll-behavior: contain;
+}
+
+.arfat-native-gesture-surface {
+  touch-action: none;
+  overscroll-behavior: contain;
+  transition: transform 240ms cubic-bezier(.2,.8,.2,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arfat-native-gesture-surface {
+    transition: none;
+  }
+}

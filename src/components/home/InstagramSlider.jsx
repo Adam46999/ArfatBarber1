@@ -58,6 +58,191 @@ function InstagramSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [openedImage, setOpenedImage] = useState(null);
 
+  // V17F_NATIVE_GESTURE
+  const gestureRef = useRef(null);
+  const gestureSurfaceRef = useRef(null);
+  const gestureBlockedRef = useRef(false);
+
+  const [dismissDrag, setDismissDrag] = useState(0);
+  const [gestureDragging, setGestureDragging] = useState(false);
+
+  const restoreViewerSwipe = () => {
+    const gesture = gestureRef.current;
+
+    if (
+      gesture?.swiper &&
+      !gesture.swiper.destroyed &&
+      gesture.previousAllowTouchMove !== undefined
+    ) {
+      gesture.swiper.allowTouchMove =
+        gesture.previousAllowTouchMove;
+    }
+  };
+
+  const resetDismissGesture = () => {
+    restoreViewerSwipe();
+    gestureRef.current = null;
+    setGestureDragging(false);
+    setDismissDrag(0);
+  };
+
+  const isViewerZoomed = () => {
+    return Number(viewerSwiper?.zoom?.scale || 1) > 1.015;
+  };
+
+  const handleDismissTouchStart = (event) => {
+    if (viewerClosingRef.current) return;
+
+    if (
+      event.touches.length !== 1 ||
+      isViewerZoomed()
+    ) {
+      gestureBlockedRef.current = true;
+      resetDismissGesture();
+      return;
+    }
+
+    if (gestureBlockedRef.current) return;
+
+    if (event.target.closest(
+      "button, a, input, [data-swiper-no-swiping]"
+    )) {
+      return;
+    }
+
+    const touch = event.touches[0];
+
+    gestureRef.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+      time: performance.now(),
+      lastY: touch.clientY,
+      lastTime: performance.now(),
+      velocity: 0,
+      axis: null,
+      swiper: viewerSwiper,
+      previousAllowTouchMove:
+        viewerSwiper?.allowTouchMove,
+    };
+  };
+
+  const handleDismissTouchMove = (event) => {
+    const gesture = gestureRef.current;
+
+    if (
+      event.touches.length !== 1 ||
+      isViewerZoomed()
+    ) {
+      gestureBlockedRef.current = true;
+      resetDismissGesture();
+      return;
+    }
+
+    if (!gesture || gestureBlockedRef.current) return;
+
+    const touch = event.touches[0];
+
+    const dx = touch.clientX - gesture.x;
+    const dy = touch.clientY - gesture.y;
+
+    if (!gesture.axis) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 12) {
+        return;
+      }
+
+      if (dy > 0 && dy > Math.abs(dx) * 1.45) {
+        gesture.axis = "dismiss";
+
+        if (gesture.swiper && !gesture.swiper.destroyed) {
+          gesture.swiper.allowTouchMove = false;
+        }
+
+        setGestureDragging(true);
+      } else {
+        gesture.axis = "other";
+        return;
+      }
+    }
+
+    if (gesture.axis !== "dismiss") return;
+
+    const now = performance.now();
+    const elapsed = now - gesture.lastTime;
+
+    if (elapsed > 0) {
+      gesture.velocity =
+        (touch.clientY - gesture.lastY) / elapsed;
+    }
+
+    gesture.lastY = touch.clientY;
+    gesture.lastTime = now;
+
+    setDismissDrag(Math.max(
+      0,
+      Math.min(dy, window.innerHeight * 0.7)
+    ));
+  };
+
+  const handleDismissTouchEnd = (event) => {
+    if (event.touches.length > 0) return;
+
+    const gesture = gestureRef.current;
+    const blocked = gestureBlockedRef.current;
+
+    gestureBlockedRef.current = false;
+
+    if (
+      !gesture ||
+      blocked ||
+      gesture.axis !== "dismiss" ||
+      isViewerZoomed()
+    ) {
+      resetDismissGesture();
+      return;
+    }
+
+    const touch = event.changedTouches[0];
+    const distance = touch
+      ? Math.max(0, touch.clientY - gesture.y)
+      : 0;
+
+    const threshold = Math.min(
+      150,
+      Math.max(100, window.innerHeight * 0.18)
+    );
+
+    const recentVelocity =
+      performance.now() - gesture.lastTime < 100
+        ? gesture.velocity
+        : 0;
+
+    const shouldDismiss =
+      distance >= threshold ||
+      (distance >= 65 && recentVelocity > 0.85);
+
+    resetDismissGesture();
+
+    if (shouldDismiss) {
+      closeFullscreen();
+    }
+  };
+
+  const handleDismissTouchCancel = () => {
+    gestureBlockedRef.current = false;
+    resetDismissGesture();
+  };
+
+  useEffect(() => {
+    if (openedImage === null) {
+      restoreViewerSwipe();
+      gestureRef.current = null;
+      gestureBlockedRef.current = false;
+      setDismissDrag(0);
+      setGestureDragging(false);
+    }
+  }, [openedImage]);
+
+
   // V17D_GALLERY_BALANCE
   const portfolioSectionRef = useRef(null);
 
@@ -502,7 +687,13 @@ function InstagramSlider() {
 
       {openedImage !== null && (
         <div
-          className="fixed inset-0 z-[9999] overflow-hidden bg-[#080706]/95 backdrop-blur-xl"
+          className="arfat-native-viewer fixed inset-0 z-[9999] overflow-hidden"
+          style={{
+            backgroundColor: `rgba(8, 8, 8, ${Math.max(
+              0.25,
+              0.98 - dismissDrag / 500
+            )})`,
+          }}
           role="dialog"
           aria-modal="true"
           aria-label={t("image_preview") || "??? ????? ?????? ??????"}
@@ -574,7 +765,18 @@ function InstagramSlider() {
             noSwiping
             noSwipingSelector="button, [data-swiper-no-swiping]"
             touchStartPreventDefault={false}
-            className="h-[100svh] w-full select-none"
+            className="arfat-native-gesture-surface h-[100svh] w-full select-none"
+            ref={gestureSurfaceRef}
+            onTouchStartCapture={handleDismissTouchStart}
+            onTouchMoveCapture={handleDismissTouchMove}
+            onTouchEndCapture={handleDismissTouchEnd}
+            onTouchCancelCapture={handleDismissTouchCancel}
+            style={{
+              transform: `translate3d(0, ${dismissDrag}px, 0)`,
+              transition: gestureDragging
+                ? "none"
+                : undefined,
+            }}
           >
             {images.map((image, index) => (
               <SwiperSlide
@@ -583,11 +785,6 @@ function InstagramSlider() {
               >
                 <div
                   className="flex h-full w-full items-center justify-center px-2 pb-24 pt-20 sm:px-20 sm:pb-14 sm:pt-14"
-                  onMouseDown={(event) => {
-                    if (event.target === event.currentTarget) {
-                      closeFullscreen();
-                    }
-                  }}
                 >
                   <div className="swiper-zoom-container !flex h-full w-full !items-center !justify-center">
                     <img
