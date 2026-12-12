@@ -513,12 +513,12 @@ function InstagramSlider() {
           />
 
           <div
-            className="pointer-events-none absolute left-1/2 top-4 z-40 -translate-x-1/2 sm:top-6"
+            className="pointer-events-none absolute left-1/2 top-4 z-40 hidden -translate-x-1/2 sm:block sm:top-6"
             style={{
               top: "max(1rem, env(safe-area-inset-top))",
             }}
           >
-            <div className="rounded-full border border-white/15 bg-black/45 px-3.5 py-1.5 text-xs font-bold tabular-nums tracking-[0.08em] text-white shadow-lg backdrop-blur-xl">
+            <div dir="ltr" className="rounded-full border border-white/15 bg-black/45 px-3.5 py-1.5 text-xs font-bold tabular-nums text-white shadow-lg backdrop-blur-xl">
               {openedImage + 1} / {images.length}
             </div>
           </div>
@@ -539,7 +539,7 @@ function InstagramSlider() {
               event.stopPropagation();
               closeFullscreen();
             }}
-            className="swiper-no-swiping pointer-events-auto absolute z-[10000] flex h-12 w-12 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/75 text-white shadow-[0_8px_28px_rgba(0,0,0,0.55)] backdrop-blur-xl transition duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
+            className="swiper-no-swiping pointer-events-auto absolute z-[10000] flex h-12 w-12 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-[#171717]/95 text-white transition duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             style={{
               top: "max(0.75rem, env(safe-area-inset-top))",
               right: "max(0.75rem, env(safe-area-inset-right))",
@@ -643,7 +643,7 @@ function InstagramSlider() {
             </svg>
           </button>
 
-          <div className="pointer-events-none absolute bottom-[5.8rem] left-1/2 z-40 w-28 -translate-x-1/2 sm:bottom-7">
+          <div className="pointer-events-none absolute bottom-7 left-1/2 z-40 hidden w-28 -translate-x-1/2 sm:block">
             <div className="h-1 overflow-hidden rounded-full bg-white/20 backdrop-blur">
               <div
                 className="h-full rounded-full bg-white transition-[width] duration-300 ease-out"
@@ -654,95 +654,113 @@ function InstagramSlider() {
             </div>
           </div>
 
+          {/* V17E_MINIMAL_NATIVE */}
           <div
-            className="absolute bottom-0 left-0 right-0 z-[90] px-3 sm:hidden"
+            className="absolute inset-x-0 bottom-0 z-[90] px-3 sm:hidden"
             style={{
               paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
             }}
           >
-            <div className="mx-auto flex max-w-sm items-center justify-between gap-3 rounded-[22px] border border-white/15 bg-black/70 px-3 py-2.5 shadow-[0_-8px_32px_rgba(0,0,0,0.24)] backdrop-blur-2xl">
-              <span className="min-w-[3.4rem] text-start text-xs font-bold tabular-nums tracking-[0.08em] text-white/75">
-                {openedImage + 1} / {images.length}
-              </span>
+            <div
+              dir="ltr"
+              className="mx-auto grid max-w-sm grid-cols-[48px_minmax(0,1fr)_48px] items-center gap-3"
+            >
+              <button
+                type="button"
+                data-swiper-no-swiping
+                onPointerDown={(event) => event.stopPropagation()}
+                onTouchStart={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  if (!viewerSwiper || viewerSwiper.destroyed) return;
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  data-swiper-no-swiping
-                  onPointerDown={(event) => event.stopPropagation()}
-                  onTouchStart={(event) => event.stopPropagation()}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    viewerSwiper?.slidePrev();
-                  }}
-                  className="swiper-no-swiping flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-white/15 bg-white/10 text-white active:scale-90"
-                  aria-label={t("previous_image") || "Previous"}
+                  if (galleryDirection === "rtl") {
+                    viewerSwiper.slideNext();
+                  } else {
+                    viewerSwiper.slidePrev();
+                  }
+                }}
+                className="swiper-no-swiping grid h-12 w-12 touch-manipulation place-items-center rounded-full border border-white/15 bg-[#1b1b1b] text-white transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                aria-label={
+                  galleryDirection === "rtl"
+                    ? t("next_image") || "Next image"
+                    : t("previous_image") || "Previous image"
+                }
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-5 w-5"
-                    aria-hidden="true"
-                  >
-                    <path d="m15 18-6-6 6-6" />
-                  </svg>
-                </button>
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
 
-                <button
-                  type="button"
-                  data-swiper-no-swiping
-                  onPointerDown={(event) => {
-                    event.stopPropagation();
-                  }}
-                  onPointerUp={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    closeFullscreen();
-                  }}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    closeFullscreen();
-                  }}
-                  className="swiper-no-swiping pointer-events-auto flex h-11 min-w-[5.4rem] touch-manipulation items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-extrabold text-black shadow-lg active:scale-95"
-                  aria-label={t("close") || "Close"}
-                >
-                  <CloseIcon />
-                  <span>{t("close") || "Close"}</span>
-                </button>
+              <div
+                dir="ltr"
+                className="flex min-h-[54px] min-w-0 flex-col items-center justify-center gap-2 rounded-full border border-white/10 bg-[#171717] px-4 py-2"
+              >
+                <span className="whitespace-nowrap text-sm font-medium tabular-nums text-[#eee8dd]">
+                  {String(openedImage + 1).padStart(2, "0")} / {images.length}
+                </span>
 
-                <button
-                  type="button"
-                  data-swiper-no-swiping
-                  onPointerDown={(event) => event.stopPropagation()}
-                  onTouchStart={(event) => event.stopPropagation()}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    viewerSwiper?.slideNext();
-                  }}
-                  className="swiper-no-swiping flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-white/15 bg-white/10 text-white active:scale-90"
-                  aria-label={t("next_image") || "Next"}
+                <div
+                  role="progressbar"
+                  aria-label={t("slider_title")}
+                  aria-valuemin={1}
+                  aria-valuemax={images.length}
+                  aria-valuenow={openedImage + 1}
+                  className="h-[3px] w-full max-w-[120px] overflow-hidden rounded-full bg-white/20"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-5 w-5"
-                    aria-hidden="true"
-                  >
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
-                </button>
+                  <div
+                    className="h-full rounded-full bg-[#D4B583] transition-[width] duration-200 motion-reduce:transition-none"
+                    style={{
+                      width: `${((openedImage + 1) / images.length) * 100}%`,
+                    }}
+                  />
+                </div>
               </div>
+
+              <button
+                type="button"
+                data-swiper-no-swiping
+                onPointerDown={(event) => event.stopPropagation()}
+                onTouchStart={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  if (!viewerSwiper || viewerSwiper.destroyed) return;
+
+                  if (galleryDirection === "rtl") {
+                    viewerSwiper.slidePrev();
+                  } else {
+                    viewerSwiper.slideNext();
+                  }
+                }}
+                className="swiper-no-swiping grid h-12 w-12 touch-manipulation place-items-center rounded-full border border-white/15 bg-[#1b1b1b] text-white transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                aria-label={
+                  galleryDirection === "rtl"
+                    ? t("previous_image") || "Previous image"
+                    : t("next_image") || "Next image"
+                }
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
             </div>
           </div>
         </div>
