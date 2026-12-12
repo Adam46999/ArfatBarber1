@@ -58,6 +58,7 @@ function InstagramSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [openedImage, setOpenedImage] = useState(null);
 
+  // V17G_OPTIMIZED_ASSETS
   // V17F_NATIVE_GESTURE - V17F.2 DOM WRAPPER FIX
   const gestureRef = useRef(null);
   const gestureSurfaceRef = useRef(null);
@@ -569,7 +570,7 @@ function InstagramSlider() {
                   >
                     <div className="relative isolate flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-[var(--arfat-night)] sm:aspect-[16/11] md:aspect-[16/10]">
                       <img
-                        src={image}
+                        src={image.replace("/cuts/", "/cuts/optimized/thumb/")}
                         alt=""
                         aria-hidden="true"
                         className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl saturate-75"
@@ -583,7 +584,7 @@ function InstagramSlider() {
                       />
 
                       <img
-                        src={image}
+                        src={image.replace("/cuts/", "/cuts/optimized/gallery/")}
                         alt={`${t("slider_title")} ${index + 1}`}
                         className="relative z-[2] h-full w-full object-contain"
                         loading={index === 0 ? "eager" : "lazy"}
@@ -662,7 +663,7 @@ function InstagramSlider() {
                         aria-current={isActive ? "true" : undefined}
                       >
                         <img
-                          src={image}
+                          src={image.replace("/cuts/", "/cuts/optimized/thumb/")}
                           alt=""
                           className="h-full w-full object-contain"
                           loading="lazy"
