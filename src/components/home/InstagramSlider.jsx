@@ -545,6 +545,97 @@ function InstagramSlider() {
   const closeActionRef = useRef(null);
   const returnFocusRef = useRef(false);
   const viewerIsOpen = openedImage !== null;
+  // V17H4_HISTORY
+  const viewerHistoryRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (!viewerIsOpen) return;
+
+    const history = window.history;
+    const marker = "__arfatGalleryViewer";
+
+    const token =
+      Date.now().toString(36) +
+      Math.random().toString(36).slice(2);
+
+    const session = {
+      token,
+      marker,
+      url: window.location.href,
+      popped: false,
+      added: false,
+    };
+
+    viewerHistoryRef.current = session;
+
+    const previousState = history.state;
+
+    try {
+      history.pushState(
+        {
+          ...(previousState || {}),
+          [marker]: token,
+        },
+        "",
+        session.url
+      );
+
+      session.added = true;
+    } catch {
+      session.added = false;
+    }
+
+    const onPopState = () => {
+      if (
+        !session.added ||
+        viewerHistoryRef.current !== session
+      ) {
+        return;
+      }
+
+      if (history.state?.[marker] === token) {
+        return;
+      }
+
+      session.popped = true;
+
+      if (window.location.href === session.url) {
+        closeActionRef.current?.();
+      }
+    };
+
+    window.addEventListener(
+      "popstate",
+      onPopState
+    );
+
+    return () => {
+      window.removeEventListener(
+        "popstate",
+        onPopState
+      );
+    };
+  }, [viewerIsOpen]);
+
+  useLayoutEffect(() => {
+    if (viewerIsOpen) return;
+
+    const session = viewerHistoryRef.current;
+
+    if (!session) return;
+
+    viewerHistoryRef.current = null;
+
+    if (
+      session.added &&
+      !session.popped &&
+      window.location.href === session.url &&
+      window.history.state?.[session.marker] === session.token
+    ) {
+      window.history.back();
+    }
+  }, [viewerIsOpen]);
+
 
   useLayoutEffect(() => {
     closeActionRef.current = closeFullscreen;

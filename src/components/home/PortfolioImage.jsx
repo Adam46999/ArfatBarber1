@@ -189,6 +189,26 @@ export default function PortfolioImage({
           <span>{text.failed}</span>
           <span
             className="arfat-image-retry"
+            role="button"
+            tabIndex={0}
+            aria-label={text.retry}
+            onKeyDown={(event) => {
+              if (
+                event.key === "Enter" ||
+                event.key === " "
+              ) {
+                retry(event);
+              }
+            }}
+            onKeyUp={(event) => {
+              if (
+                event.key === "Enter" ||
+                event.key === " "
+              ) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+            }}
             data-swiper-no-swiping
             onPointerDown={(event) => event.stopPropagation()}
             onTouchStart={(event) => event.stopPropagation()}
