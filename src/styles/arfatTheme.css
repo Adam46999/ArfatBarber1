@@ -642,3 +642,62 @@ html[data-arfat-theme="dark"] .arfat-public {
     transition: none;
   }
 }
+
+
+/* ARFAT V17G.2 SMART IMAGE LOADING */
+
+.arfat-image-loading,
+.arfat-image-error {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.arfat-image-spinner {
+  width: 29px;
+  height: 29px;
+  border: 2px solid rgba(255,255,255,.24);
+  border-top-color: #d4b583;
+  border-radius: 50%;
+  animation: arfat-image-spin .85s linear infinite;
+}
+
+.arfat-image-error {
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(12,12,12,.88);
+  color: #fff8ec;
+  text-align: center;
+  font-size: 13px;
+}
+
+.arfat-image-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 18px;
+  border: 1px solid rgba(212,181,131,.6);
+  border-radius: 12px;
+  background: #24201b;
+  color: #fff8ec;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+@keyframes arfat-image-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arfat-image-spinner {
+    animation: none;
+    border-color: #d4b583;
+  }
+}

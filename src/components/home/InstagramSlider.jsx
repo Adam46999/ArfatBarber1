@@ -1,3 +1,4 @@
+import PortfolioImage from "./PortfolioImage";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -246,6 +247,84 @@ function InstagramSlider() {
 
   // V17D_GALLERY_BALANCE
   const portfolioSectionRef = useRef(null);
+
+  // V17G2_SMART_PRELOAD
+  useEffect(() => {
+    const section = portfolioSectionRef.current;
+    if (!section) return;
+
+    const connection =
+      navigator.connection ||
+      navigator.mozConnection ||
+      navigator.webkitConnection;
+
+    if (
+      connection?.saveData ||
+      ["slow-2g", "2g"].includes(connection?.effectiveType)
+    ) {
+      return;
+    }
+
+    let observer;
+    let cancelled = false;
+    let timer;
+    const pending = [];
+
+    const preload = () => {
+      if (cancelled || timer) return;
+
+      timer = window.setTimeout(() => {
+        if (cancelled) return;
+
+        const index = openedImage ?? activeIndex;
+        const total = images.length;
+
+        const neighbors = [
+          (index + 1) % total,
+          (index - 1 + total) % total,
+        ];
+
+        neighbors.forEach((position) => {
+          const image = new Image();
+          image.decoding = "async";
+          image.fetchPriority = "low";
+          image.src = images[position].replace(
+            "/cuts/",
+            "/cuts/optimized/gallery/"
+          );
+
+          pending.push(image);
+        });
+      }, 180);
+    };
+
+    if (
+      openedImage !== null ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      preload();
+    } else {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            preload();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: "180px" }
+      );
+
+      observer.observe(section);
+    }
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      window.clearTimeout(timer);
+      pending.length = 0;
+    };
+  }, [activeIndex, openedImage]);
+
 
   useEffect(() => {
     const section = portfolioSectionRef.current;
@@ -583,11 +662,14 @@ function InstagramSlider() {
                         aria-hidden="true"
                       />
 
-                      <img
+                      <PortfolioImage
+                        fallbackSrc={image}
+                        active={index === activeIndex}
+                        fetchPriority={index === activeIndex ? "high" : "low"}
                         src={image.replace("/cuts/", "/cuts/optimized/gallery/")}
                         alt={`${t("slider_title")} ${index + 1}`}
                         className="relative z-[2] h-full w-full object-contain"
-                        loading={index === 0 ? "eager" : "lazy"}
+                        loading={index === activeIndex ? "eager" : "lazy"}
                         draggable="false"
                       />
 
@@ -790,8 +872,12 @@ function InstagramSlider() {
                   className="flex h-full w-full items-center justify-center px-2 pb-24 pt-20 sm:px-20 sm:pb-14 sm:pt-14"
                 >
                   <div className="swiper-zoom-container !flex h-full w-full !items-center !justify-center">
-                    <img
-                      src={image}
+                    <PortfolioImage
+                        fallbackSrc={image}
+                        upgradeSrc={image}
+                        active={index === openedImage}
+                        fetchPriority={index === openedImage ? "high" : "low"}
+                      src={image.replace("/cuts/", "/cuts/optimized/gallery/")}
                       alt={`${t("slider_title")} ${index + 1}`}
                       className="max-h-[78svh] max-w-full rounded-[14px] object-contain shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:max-h-[88vh] sm:rounded-[22px]"
                       loading={index === openedImage ? "eager" : "lazy"}
