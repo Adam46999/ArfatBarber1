@@ -218,69 +218,33 @@ function InstagramSlider() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[var(--arfat-page)] text-[var(--arfat-text)] px-3 py-12 text-center sm:px-5 md:px-10 md:py-20">
-        <div
-          className="pointer-events-none absolute inset-0"
-          aria-hidden="true"
-        >
-          <div className="absolute -left-28 -top-28 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
-          <div className="absolute -bottom-28 -right-28 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
-          <div className="absolute left-1/2 top-4 h-40 w-[72%] -translate-x-1/2 rounded-full bg-[var(--arfat-glow)] blur-3xl" />
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/35 to-transparent" />
-        </div>
+      <section className="arfat-portfolio relative overflow-hidden bg-[var(--arfat-page)] text-[var(--arfat-text)] px-3 py-10 text-center sm:px-5 md:px-10 md:py-16">
+
 
         <div
-          className="relative isolate mx-auto max-w-5xl overflow-hidden rounded-[32px] border arfat-surface px-3 py-6 shadow-none ring-0 backdrop-blur-xl sm:px-5 sm:py-8 md:rounded-[38px] md:px-7 md:py-10"
+          className="relative isolate mx-auto max-w-5xl px-0 py-2 sm:px-2 md:px-5 md:py-4"
           data-aos="fade-up"
         >
-          <div className="relative z-10 mx-auto mb-6 max-w-2xl px-2 md:mb-9">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--arfat-border)] bg-[var(--arfat-selected)] px-3 py-1.5 shadow-[0_6px_18px_rgba(159,119,31,0.10)] backdrop-blur">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#c79a36]/12 text-[var(--arfat-accent)]">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-4 w-4"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="5" width="18" height="14" rx="3" />
-                  <circle cx="9" cy="10" r="2" />
-                  <path d="m21 15-4.5-4.5L8 19" />
-                </svg>
-              </span>
+          <div className="relative z-10 mx-auto mb-5 max-w-2xl px-2 md:mb-7">
+            <span className="arfat-portfolio-signature" aria-hidden="true" dir="ltr">ARFAT PORTFOLIO</span>
 
-              <span className="text-[11px] font-extrabold tabular-nums tracking-[0.18em] text-[var(--arfat-accent)]">
-                {images.length}
-              </span>
-
-              <span className="h-1 w-1 rounded-full bg-[#c79a36]/70" />
-
-              <span className="h-1.5 w-1.5 rounded-full bg-[#c79a36] shadow-[0_0_0_4px_rgba(199,154,54,0.10)]" />
-            </div>
-
-            <h2 className="font-heading text-[2rem] font-black leading-tight tracking-[-0.025em] text-[var(--arfat-text)] sm:text-4xl md:text-[2.65rem]">
+            <h2 className="arfat-portfolio-heading font-heading text-[1.65rem] font-bold leading-tight text-[var(--arfat-text)] sm:text-3xl md:text-[2.15rem]">
               <span className="relative inline-block">
                 {t("slider_title") || "????? ?? ???????"}
 
-                <span
-                  className="absolute -bottom-2 left-1/2 h-[3px] w-[72%] -translate-x-1/2 rounded-full bg-gradient-to-r from-transparent via-[#c79a36] to-transparent shadow-[0_2px_10px_rgba(199,154,54,0.35)]"
-                  aria-hidden="true"
-                />
+
               </span>
             </h2>
 
             <div
-              className="mt-5 flex items-center justify-center md:hidden"
+              className="mt-3 flex items-center justify-center md:hidden"
               aria-hidden="true"
             >
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--arfat-border)] bg-[var(--arfat-surface)] px-3 py-1.5 shadow-sm backdrop-blur">
+              <div className="inline-flex items-center gap-2 px-1">
                 <svg
                   viewBox="0 0 32 16"
                   fill="none"
-                  className="h-4 w-8 text-[var(--arfat-muted)] motion-safe:animate-pulse"
+                  className="h-4 w-8 text-[var(--arfat-muted)]"
                 >
                   <path
                     d="M2 8h28M6 4 2 8l4 4M26 4l4 4-4 4"
@@ -291,20 +255,16 @@ function InstagramSlider() {
                   />
                 </svg>
 
-                <span className="flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#c79a36]/35" />
-                  <span className="h-1.5 w-3.5 rounded-full bg-[#c79a36]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#c79a36]/35" />
-                </span>
+
               </div>
             </div>
           </div>
 
-          <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[28px] border border-[var(--arfat-border)] bg-[var(--arfat-soft)] p-1.5 shadow-none ring-0 sm:p-2 md:rounded-[34px]">
-            <div className="pointer-events-none absolute inset-x-8 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[var(--arfat-divider)] to-transparent" aria-hidden="true" />
+          <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[20px] md:rounded-[26px]">
 
-            <div className="pointer-events-none absolute left-3 top-3 z-20 h-7 w-7 rounded-tl-xl border-l border-t border-[var(--arfat-border)]" aria-hidden="true" />
-            <div className="pointer-events-none absolute right-3 top-3 z-20 h-7 w-7 rounded-tr-xl border-r border-t border-[var(--arfat-border)]" aria-hidden="true" />
+
+
+
             <Swiper
               modules={[Thumbs]}
               onSwiper={setMainSwiper}
@@ -339,7 +299,7 @@ function InstagramSlider() {
                   <button
                     type="button"
                     onClick={() => setOpenedImage(index)}
-                    className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[26px] border border-[var(--arfat-border)] bg-[var(--arfat-night)] text-left shadow-[0_18px_44px_rgba(31,23,8,0.22)] outline-none transition duration-300 active:scale-[0.995] focus-visible:ring-4 focus-visible:ring-gold/40 md:rounded-[32px]"
+                    className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[18px] bg-[var(--arfat-night)] text-left outline-none transition duration-200 active:scale-[0.995] focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-gold/40 md:rounded-[24px]"
                     aria-label={`${t("open_image") || "فتح الصورة"} ${
                       index + 1
                     }`}
@@ -367,17 +327,20 @@ function InstagramSlider() {
                         draggable="false"
                       />
 
-                      <span className="absolute bottom-3 end-3 z-[3] rounded-full border border-white/20 bg-black/55 px-3 py-1.5 text-xs font-bold tabular-nums text-white shadow-lg backdrop-blur-md sm:bottom-4 sm:end-4">
-                        {index + 1} / {images.length}
-                      </span>
+                      <span className="arfat-portfolio-expand" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/>
+  </svg>
+</span>
                     </div>
                   </button>
                 </SwiperSlide>
               ))}
             </Swiper>
 
-            <div className="mt-4 flex items-center gap-3 px-1 md:mt-5">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--arfat-track)]">
+            <div className="mt-3 flex items-center gap-3 px-2 md:mt-4">
+              <div className="h-1 flex-1 overflow-hidden rounded-full bg-[var(--arfat-track)]">
                 <div
                   className="h-full rounded-full bg-[var(--arfat-gold-fill)] transition-[width] duration-300 ease-out"
                   style={{
@@ -386,7 +349,7 @@ function InstagramSlider() {
                 />
               </div>
 
-              <span className="min-w-[3.8rem] text-end text-xs font-bold tabular-nums tracking-wide text-[var(--arfat-muted)]">
+              <span dir="ltr" className="min-w-[3.8rem] text-center text-xs font-semibold tabular-nums text-[var(--arfat-muted)]">
                 {activeIndex + 1} / {images.length}
               </span>
             </div>

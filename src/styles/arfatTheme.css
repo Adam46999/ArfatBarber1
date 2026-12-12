@@ -522,3 +522,50 @@ html[data-arfat-theme="dark"] .arfat-public {
     0 1px 3px rgba(0,0,0,.95),
     0 2px 9px rgba(0,0,0,.65);
 }
+
+
+/* ARFAT PREMIUM PORTFOLIO V17C.2 */
+
+.arfat-public {
+  --portfolio-signature-color: var(--arfat-accent);
+  --portfolio-signature-size: 11px;
+  --portfolio-signature-tracking: .24em;
+  --portfolio-expand-size: 38px;
+  --portfolio-expand-bg: rgba(18,18,18,.78);
+  --portfolio-expand-color: #fff9ef;
+}
+
+.arfat-public .arfat-portfolio-signature {
+  display: block;
+  margin-block-end: 9px;
+  color: var(--portfolio-signature-color);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--portfolio-signature-size);
+  letter-spacing: var(--portfolio-signature-tracking);
+  line-height: 1.5;
+}
+
+.arfat-public .arfat-portfolio-heading {
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+.arfat-public .arfat-portfolio-expand {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 12px;
+  inset-inline-end: 12px;
+  display: grid;
+  place-items: center;
+  width: var(--portfolio-expand-size);
+  height: var(--portfolio-expand-size);
+  border-radius: 11px;
+  background: var(--portfolio-expand-bg);
+  color: var(--portfolio-expand-color);
+  pointer-events: none;
+}
+
+.arfat-public .arfat-portfolio-expand svg {
+  width: 19px;
+  height: 19px;
+}
