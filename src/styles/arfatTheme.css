@@ -701,3 +701,1219 @@ html[data-arfat-theme="dark"] .arfat-public {
     border-color: #d4b583;
   }
 }
+
+/* ARFAT V18E LIVE BOOKING */
+/* ARFAT V18B - BOOKING VISUAL ONLY */
+/* No geometry, layout or interaction properties. */
+
+.arfat-public #booking-form-start + div {
+  --arfat-surface: #fffdf8;
+  --arfat-soft: #f2ede4;
+  --arfat-input: #f9f6f0;
+  --arfat-border: #d8cdbc;
+  --arfat-control-border: #9c8d78;
+  --arfat-text: #29241d;
+  --arfat-muted: #63594c;
+  --arfat-accent: #78552b;
+  --arfat-selected: #ecddc1;
+  --arfat-gold-fill: #d4b583;
+  --arfat-on-gold: #201a12;
+  --arfat-track: #ded5c8;
+  --arfat-focus: #8b6533;
+  --arfat-focus-ring: rgba(139,101,51,.22);
+
+  background: #f7f3eb;
+  border-color: #cfc2ad;
+  box-shadow: 0 12px 35px rgba(52,39,20,.055);
+}
+
+html[data-arfat-theme="dark"]
+.arfat-public #booking-form-start + div {
+  --arfat-surface: #232321;
+  --arfat-soft: #2c2a26;
+  --arfat-input: #191917;
+  --arfat-border: #4b453b;
+  --arfat-control-border: #827969;
+  --arfat-text: #f5f0e7;
+  --arfat-muted: #bfb6a9;
+  --arfat-accent: #dfc394;
+  --arfat-selected: #3d3325;
+  --arfat-gold-fill: #d4b583;
+  --arfat-on-gold: #201a12;
+  --arfat-track: #3e3931;
+  --arfat-focus: #dfc394;
+  --arfat-focus-ring: rgba(223,195,148,.24);
+
+  background: #1c1c1a;
+  border-color: #4b453b;
+  box-shadow: 0 12px 35px rgba(0,0,0,.12);
+}
+
+/* Existing five field surfaces. */
+
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+) {
+  background-color: var(--arfat-surface);
+  border-color: var(--arfat-border);
+  box-shadow: 0 2px 8px rgba(35,27,15,.025);
+}
+
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+):focus-within {
+  border-color: var(--arfat-focus);
+  box-shadow: 0 3px 12px var(--arfat-state-glow);
+}
+
+/* Existing field inputs. */
+
+.arfat-public #booking-form-start + div
+:is(#booking-full-name, #booking-phone) {
+  background-color: var(--arfat-input);
+  color: var(--arfat-text);
+  box-shadow: none;
+}
+
+.arfat-public #booking-form-start + div
+:is(#booking-full-name, #booking-phone)::placeholder {
+  color: var(--arfat-muted);
+  opacity: 1;
+}
+
+/* Preserve existing validation semantics. */
+
+.arfat-public #booking-form-start + div
+input[aria-invalid="true"] {
+  border-color: var(--arfat-danger);
+}
+
+/* Existing progress component. */
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"] .sticky {
+  background-color: var(--arfat-surface);
+  border-color: var(--arfat-border);
+  box-shadow: 0 5px 16px rgba(35,27,15,.035);
+}
+
+/* Existing time-slot states. */
+
+.arfat-public #field-selectedTime
+button[role="radio"][aria-checked="false"] {
+  background-color: var(--arfat-surface);
+  border-color: var(--arfat-control-border);
+  color: var(--arfat-text);
+  box-shadow: none;
+}
+
+.arfat-public #field-selectedTime
+button[role="radio"][aria-checked="true"] {
+  background: linear-gradient(
+    145deg,
+    #e4c99e,
+    #d4b583
+  );
+  border-color: #a78754;
+  color: var(--arfat-on-gold);
+  box-shadow: 0 3px 10px rgba(128,94,22,.12);
+}
+
+/* Existing confirm booking button. */
+
+.arfat-public #booking-form-start + div
+form button[type="submit"]:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #e4c99e,
+    #d4b583 65%,
+    #c9a675
+  );
+  color: #201a12;
+  border-color: #a78754;
+  box-shadow:
+    0 5px 16px rgba(128,94,22,.14),
+    inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+/* Existing controls retain all dimensions. */
+
+.arfat-public #booking-form-start + div
+form button:focus-visible {
+  outline-color: var(--arfat-focus);
+}
+
+/* ================================================
+   ARFAT V18C - PREMIUM BOOKING VISUAL REFINEMENT
+   Appearance only. No layout or geometry changes.
+   ================================================ */
+
+.arfat-public #booking-form-start + div {
+  --arfat-surface: #fffdf9;
+  --arfat-soft: #eee9e0;
+  --arfat-input: #f8f5ef;
+  --arfat-border: #d8cfc1;
+  --arfat-control-border: #9b9080;
+  --arfat-text: #28241e;
+  --arfat-muted: #60584e;
+  --arfat-accent: #76542d;
+  --arfat-selected: #ede0c9;
+  --arfat-track: #e5dfd5;
+  --arfat-focus-visible: #8b6533;
+  --arfat-state-glow: rgba(126,95,46,.06);
+  --arfat-calendar-header: #eee8dd;
+  --arfat-calendar-available: #356849;
+  --arfat-calendar-on-available: #ffffff;
+  --arfat-calendar-limited: #896421;
+
+  --booking-card-shadow:
+    0 2px 5px rgba(44,33,18,.025);
+
+  --booking-selected-shadow:
+    0 2px 8px rgba(114,83,35,.10);
+
+  --booking-cta-border: #977443;
+  --booking-cta-shadow:
+    0 4px 12px rgba(114,83,35,.12);
+
+  background-color: #f3efe8;
+  border-color: #d4cabb;
+  box-shadow: none;
+}
+
+html[data-arfat-theme="dark"]
+.arfat-public #booking-form-start + div {
+  --arfat-surface: #232323;
+  --arfat-soft: #2c2b29;
+  --arfat-input: #191919;
+  --arfat-border: #48433c;
+  --arfat-control-border: #83796c;
+  --arfat-text: #f3eee5;
+  --arfat-muted: #bfb8ad;
+  --arfat-accent: #dfc394;
+  --arfat-selected: #3a3023;
+  --arfat-track: #363431;
+  --arfat-focus-visible: #dfc394;
+  --arfat-state-glow: rgba(218,187,139,.07);
+  --arfat-calendar-header: #2b2926;
+  --arfat-calendar-available: #356849;
+  --arfat-calendar-on-available: #ffffff;
+  --arfat-calendar-limited: #d2b178;
+
+  --booking-card-shadow:
+    0 2px 5px rgba(0,0,0,.08);
+
+  --booking-selected-shadow:
+    0 2px 8px rgba(0,0,0,.12);
+
+  --booking-cta-border: #bd9b66;
+  --booking-cta-shadow:
+    0 4px 12px rgba(0,0,0,.18);
+
+  background-color: #191919;
+  border-color: #45413b;
+  box-shadow: none;
+}
+
+/* Existing field cards */
+
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+) {
+  background-color: var(--arfat-surface);
+  border-color: var(--arfat-border);
+  box-shadow: var(--booking-card-shadow);
+}
+
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+):focus-within {
+  border-color: var(--arfat-accent);
+  box-shadow: var(--booking-card-shadow);
+}
+
+/* Existing progress indicator */
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"] .sticky {
+  background-color: var(--arfat-surface);
+  border-color: var(--arfat-border);
+  box-shadow: var(--booking-card-shadow);
+}
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"]
+[aria-current="step"] {
+  background-color: var(--arfat-selected);
+  border-color: var(--arfat-accent);
+  color: var(--arfat-accent);
+  box-shadow:
+    0 0 0 2px var(--arfat-state-glow);
+}
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"]
+[title="غير مكتملة"] {
+  background-color: var(--arfat-track);
+  color: var(--arfat-muted);
+  box-shadow: none;
+}
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"]
+[title="مكتملة"] {
+  background-color: var(--arfat-success-solid);
+  color: var(--arfat-on-success);
+  box-shadow: none;
+}
+
+/* Existing name and telephone inputs */
+
+.arfat-public #booking-form-start + div
+:is(#booking-full-name, #booking-phone) {
+  background-color: var(--arfat-input);
+  color: var(--arfat-text);
+}
+
+.arfat-public #booking-form-start + div
+:is(#booking-full-name, #booking-phone):not([aria-invalid="true"]) {
+  caret-color: var(--arfat-accent);
+}
+
+/* Calendar uses its existing semantic state tokens.
+   No replacement of date-state logic or geometry. */
+
+/* Existing selected service cards */
+
+.arfat-public #field-selectedService
+[class*="!bg-[var(--arfat-selected)]"] {
+  --arfat-state-glow:
+    rgba(181,145,88,.10);
+  box-shadow:
+    var(--booking-selected-shadow) !important;
+}
+
+.arfat-public #field-selectedService
+[class*="!bg-[var(--arfat-surface)]"] {
+  box-shadow:
+    var(--booking-card-shadow) !important;
+}
+
+/* Existing time slots */
+
+.arfat-public #field-selectedTime
+button[role="radio"][aria-checked="false"]:not(:disabled) {
+  background-color: var(--arfat-surface);
+  color: var(--arfat-text);
+  border-color: var(--arfat-control-border);
+  box-shadow: none;
+}
+
+.arfat-public #field-selectedTime
+button[role="radio"][aria-checked="true"]:not(:disabled) {
+  background: var(--arfat-selected);
+  color: var(--arfat-accent);
+  border-color: var(--arfat-accent);
+  box-shadow: var(--booking-selected-shadow);
+}
+
+/* Restore original disabled/error state styling
+   if the shared slot selector reaches those states. */
+
+.arfat-public #field-selectedTime
+button[role="radio"]:disabled {
+  background: var(--arfat-disabled-bg);
+  color: var(--arfat-disabled-text);
+  box-shadow: none;
+}
+
+/* Existing primary confirmation action */
+
+.arfat-public #booking-form-start + div
+form button[type="submit"]:not(:disabled) {
+  background: linear-gradient(
+    120deg,
+    #ead2ac 0%,
+    #d9ba89 48%,
+    #c7a16c 100%
+  );
+
+  color: #21190f;
+  border-color: var(--booking-cta-border);
+  box-shadow:
+    var(--booking-cta-shadow),
+    inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+/* No new animation, transform, spacing,
+   visibility, pointer or layout declarations. */
+
+
+/* =================================================
+   ARFAT V18D - SINGLE SURFACE / PREMIUM CALENDAR
+
+   Cosmetic refinement only.
+   Existing DOM, geometry and interactions preserved.
+   ================================================= */
+
+.arfat-public #booking-form-start + div {
+  --arfat-surface: #fffdf9;
+  --arfat-soft: #f2eee6;
+  --arfat-input: #f7f4ee;
+  --arfat-border: #ded6c8;
+  --arfat-control-border: #9e9280;
+  --arfat-text: #27231d;
+  --arfat-muted: #645d52;
+  --arfat-accent: #76562e;
+  --arfat-selected: #ebdfcb;
+  --arfat-track: #eee9e1;
+  --arfat-calendar-header: #fffdf9;
+
+  --booking-divider: #e6dfd3;
+  --booking-day-bg: #eff5ee;
+  --booking-day-border: #e1ebdf;
+  --booking-day-number: #24372a;
+  --booking-count-bg: #e1eee2;
+  --booking-count-text: #285b39;
+  --booking-closed-text: #827c72;
+  --booking-gold: #d4b583;
+  --booking-gold-text: #251b0e;
+  --booking-hover: #e8decb;
+  --booking-secondary: #f5f1e9;
+
+  background: var(--arfat-surface);
+  border-color: #d4cabb;
+  box-shadow: none;
+}
+
+html[data-arfat-theme="dark"]
+.arfat-public #booking-form-start + div {
+  --arfat-surface: #191919;
+  --arfat-soft: #242321;
+  --arfat-input: #242321;
+  --arfat-border: #3c3934;
+  --arfat-control-border: #82796a;
+  --arfat-text: #f2eee6;
+  --arfat-muted: #c2baae;
+  --arfat-accent: #dfc394;
+  --arfat-selected: #383023;
+  --arfat-track: #292826;
+  --arfat-calendar-header: #191919;
+
+  --booking-divider: #36332e;
+  --booking-day-bg: #232c25;
+  --booking-day-border: #303d32;
+  --booking-day-number: #edf3ea;
+  --booking-count-bg: #2d4233;
+  --booking-count-text: #b1dfbb;
+  --booking-closed-text: #96928b;
+  --booking-gold: #d4b583;
+  --booking-gold-text: #251b0e;
+  --booking-hover: #373025;
+  --booking-secondary: #232220;
+
+  background: var(--arfat-surface);
+  border-color: #3d3932;
+  box-shadow: none;
+}
+
+/* ================================================
+   1. Remove the nested-box visual appearance.
+
+   Keep original border widths and dimensions.
+   Only change their paint.
+   ================================================ */
+
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+),
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+):focus-within {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--booking-divider);
+  box-shadow: none;
+}
+
+/* Keep input controls clearly interactive. */
+
+.arfat-public #booking-form-start + div
+:is(#booking-full-name, #booking-phone) {
+  background-color: var(--arfat-input);
+  color: var(--arfat-text);
+  box-shadow: none;
+}
+
+/* Existing field headings: clear neutral hierarchy. */
+
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+) > label {
+  color: var(--arfat-text);
+}
+
+/* ================================================
+   2. Progress: calm inactive / clear active.
+   ================================================ */
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"] .sticky {
+  background-color: var(--arfat-surface);
+  border-color: var(--booking-divider);
+  box-shadow: none;
+}
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"]
+[aria-current="step"] {
+  background-color: var(--booking-gold);
+  border-color: var(--booking-gold);
+  box-shadow: 0 0 0 2px var(--arfat-state-glow);
+}
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"]
+[aria-current="step"] svg {
+  color: var(--booking-gold-text);
+}
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"]
+[title="غير مكتملة"] {
+  background: var(--arfat-track);
+  color: var(--arfat-muted);
+  box-shadow: none;
+}
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"]
+[title="مكتملة"] {
+  background: var(--arfat-success-solid);
+  color: var(--arfat-on-success);
+  box-shadow: none;
+}
+
+/* ================================================
+   3. Calendar: single integrated surface.
+   ================================================ */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__header {
+  background: transparent;
+  border-bottom-color: var(--booking-divider);
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar__month-name {
+  color: var(--arfat-text);
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar__month-number {
+  color: var(--arfat-muted);
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__day-name {
+  color: var(--arfat-muted);
+}
+
+/* Existing month navigation */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.booking-calendar__custom-nav:not(:disabled) {
+  background: var(--booking-secondary);
+  border-color: var(--arfat-control-border);
+  color: var(--arfat-accent);
+  box-shadow: none;
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.booking-calendar__custom-nav:disabled {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ================================================
+   4. Available dates.
+
+   Existing availability elements determine color.
+   No availability calculation is changed.
+   ================================================ */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__day:not(
+  .react-datepicker__day--disabled
+):not(
+  .booking-calendar__day--unavailable
+):not(
+  .react-datepicker__day--outside-month
+):not(
+  .react-datepicker__day--selected
+):not(
+  [aria-selected="true"]
+):has(
+  .booking-calendar__availability--available
+) {
+  background-color: var(--booking-day-bg);
+  border-color: var(--booking-day-border);
+  color: var(--booking-day-number);
+  box-shadow: none;
+}
+
+/* Availability numbers: keep their existing geometry. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.booking-calendar__availability--available {
+  background-color: var(--booking-count-bg);
+  color: var(--booking-count-text);
+  box-shadow: none;
+}
+
+/* Limited availability: preserve warning semantics. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.booking-calendar__availability--low {
+  background: var(--arfat-warning-soft);
+  color: var(--arfat-warning);
+  border-color: var(--arfat-warning-border);
+}
+
+/* Closed / unavailable dates: no heavy gray blocks.
+   Keep strike-through and original disabled behavior. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+:is(
+  .react-datepicker__day--disabled,
+  .booking-calendar__day--unavailable
+) {
+  background-color: transparent;
+  color: var(--booking-closed-text);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Today retains its existing outline and dot. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.booking-calendar__day--today:not(
+  .react-datepicker__day--selected
+):not(
+  [aria-selected="true"]
+) {
+  border-color: var(--arfat-accent);
+}
+
+/* Selected date: unmistakable gold state. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__day--selected:not(
+  .react-datepicker__day--disabled
+),
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__day[aria-selected="true"]:not(
+  .react-datepicker__day--disabled
+) {
+  background: var(--booking-gold);
+  color: var(--booking-gold-text);
+  border-color: var(--booking-gold);
+  box-shadow: none;
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__day--selected
+.booking-calendar__availability--available {
+  background-color: #e7efdd;
+  color: #285b39;
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar__availability-legend {
+  color: var(--arfat-muted);
+  border-top-color: var(--booking-divider);
+}
+
+/* ================================================
+   5. Service options.
+
+   Keep original card controls and radio indicators.
+   ================================================ */
+
+.arfat-public #field-selectedService
+[class*="!bg-[var(--arfat-surface)]"] {
+  background: var(--booking-secondary) !important;
+  box-shadow: none !important;
+}
+
+.arfat-public #field-selectedService
+[class*="!bg-[var(--arfat-selected)]"] {
+  background: var(--arfat-selected) !important;
+  box-shadow: none !important;
+}
+
+.arfat-public #field-selectedService
+[class*="h-11"][class*="w-11"] {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* ================================================
+   6. Confirm booking: primary visual emphasis.
+   ================================================ */
+
+.arfat-public #booking-form-start + div
+form button[type="submit"]:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #ead0a5,
+    #d4b583 50%,
+    #c6a16d
+  );
+  color: #251b0e;
+  border-color: #ad8a55;
+  box-shadow: 0 4px 12px rgba(111,80,37,.10);
+}
+
+/* No new geometry, movement or behavioral rules. */
+
+/* ================================================
+   ARFAT V18F CLEAN CALENDAR
+
+   Visual refinement only.
+   No changes to layout, dimensions or interactions.
+   ================================================ */
+
+.arfat-public #booking-form-start + div {
+  --booking-divider: #e5dfd5;
+  --booking-label: #40382e;
+  --booking-clean-input: #f7f4ee;
+  --booking-clean-input-border: #9e9485;
+  --booking-clean-day: #292720;
+  --booking-clean-day-bg: #fffdf9;
+  --booking-clean-day-border: #ebe6dc;
+  --booking-clean-count-bg: #e1eee2;
+  --booking-clean-count-text: #285b39;
+  --booking-clean-selected: #d4b583;
+  --booking-clean-selected-text: #251b0e;
+  --booking-clean-selected-border: #967040;
+  --booking-clean-nav: #f1ece3;
+  --booking-clean-nav-text: #76542d;
+  --booking-clean-limited-bg: #f4e7cc;
+  --booking-clean-limited-text: #805b20;
+  --booking-clean-closed: #827c72;
+  --booking-clean-focus: #8b6533;
+}
+
+html[data-arfat-theme="dark"]
+.arfat-public #booking-form-start + div {
+  --booking-divider: #36332e;
+  --booking-label: #ece5d9;
+  --booking-clean-input: #242321;
+  --booking-clean-input-border: #82796a;
+  --booking-clean-day: #f2eee6;
+  --booking-clean-day-bg: #191919;
+  --booking-clean-day-border: #36332e;
+  --booking-clean-count-bg: #293d30;
+  --booking-clean-count-text: #b1dfbb;
+  --booking-clean-selected: #d4b583;
+  --booking-clean-selected-text: #251b0e;
+  --booking-clean-selected-border: #e1c79e;
+  --booking-clean-nav: #292722;
+  --booking-clean-nav-text: #dfc394;
+  --booking-clean-limited-bg: #48371e;
+  --booking-clean-limited-text: #e5c17f;
+  --booking-clean-closed: #96928b;
+  --booking-clean-focus: #dfc394;
+}
+
+/* 1. Field groups: remove residual curved dividers
+   without changing border widths or spacing. */
+
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+),
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+):focus-within {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+) > label {
+  color: var(--booking-label);
+}
+
+/* 2. Form controls: preserve validation states. */
+
+.arfat-public #booking-form-start + div
+:is(#booking-full-name, #booking-phone):not(:disabled) {
+  background-color: var(--booking-clean-input);
+  color: var(--arfat-text);
+}
+
+.arfat-public #booking-form-start + div
+:is(#booking-full-name, #booking-phone):focus-visible {
+  outline-color: var(--booking-clean-focus);
+}
+
+/* 3. Calendar header and navigation. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__header {
+  background: transparent;
+  border-bottom-color: var(--booking-divider);
+  box-shadow: none;
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar__month-name {
+  color: var(--arfat-text);
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar__month-number {
+  color: var(--arfat-muted);
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.booking-calendar__custom-nav:not(:disabled) {
+  background: var(--booking-clean-nav);
+  color: var(--booking-clean-nav-text);
+  border-color: var(--arfat-control-border);
+  box-shadow: none;
+}
+
+/* 4. Available dates: neutral surface.
+   The green accent belongs to the availability count. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__day:not(
+  .react-datepicker__day--disabled
+):not(
+  .booking-calendar__day--unavailable
+):not(
+  .react-datepicker__day--outside-month
+):not(
+  .react-datepicker__day--selected
+):not(
+  [aria-selected="true"]
+):has(
+  .booking-calendar__availability--available
+) {
+  background-color: var(--booking-clean-day-bg);
+  border-color: var(--booking-clean-day-border);
+  color: var(--booking-clean-day);
+  box-shadow: none;
+}
+
+/* 5. Available appointment count. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.booking-calendar__availability--available {
+  background-color: var(--booking-clean-count-bg);
+  color: var(--booking-clean-count-text);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Existing low-availability state, where present. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.booking-calendar__availability--low {
+  background-color: var(--booking-clean-limited-bg);
+  color: var(--booking-clean-limited-text);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* 6. Disabled dates retain existing markings. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+:is(
+  .react-datepicker__day--disabled,
+  .booking-calendar__day--unavailable
+) {
+  background-color: transparent;
+  color: var(--booking-clean-closed);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* 7. Today: outline, independent from selection. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.booking-calendar__day--today:not(
+  .react-datepicker__day--selected
+):not(
+  [aria-selected="true"]
+) {
+  border-color: var(--arfat-accent);
+}
+
+/* 8. Selected date: strongest visual emphasis. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__day--selected:not(
+  .react-datepicker__day--disabled
+),
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__day[aria-selected="true"]:not(
+  .react-datepicker__day--disabled
+) {
+  background: var(--booking-clean-selected);
+  border-color: var(--booking-clean-selected-border);
+  color: var(--booking-clean-selected-text);
+  box-shadow: none;
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+:is(
+  .react-datepicker__day--selected,
+  .react-datepicker__day[aria-selected="true"]
+)
+.booking-calendar__availability--available {
+  background-color: #e1eee2;
+  color: #285b39;
+  border-color: transparent;
+}
+
+/* 9. Clear focus feedback without resizing cells. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__day:focus-visible {
+  outline-color: var(--booking-clean-focus);
+}
+
+/* 10. Calendar legend. */
+
+.arfat-public #field-selectedDate
+.booking-calendar__availability-legend {
+  color: var(--arfat-muted);
+  border-color: var(--booking-divider);
+}
+
+/* 11. Progress active state contrast. */
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"]
+[aria-current="step"] {
+  background-color: var(--booking-clean-selected);
+  color: var(--booking-clean-selected-text);
+}
+
+.arfat-public #booking-form-start + div
+[aria-label="Progress steps"]
+[aria-current="step"] svg {
+  color: var(--booking-clean-selected-text);
+}
+
+/* No changes to font sizes, spacing, grid,
+   position, visibility, pointer events or motion. */
+
+/* ================================================
+   ARFAT V18G LUXURY ATMOSPHERE
+   Strictly decorative CSS.
+   Existing V18F geometry preserved.
+   ================================================ */
+
+.arfat-public #booking-form-start + div {
+  --booking-luxury-wash: rgba(190,151,94,.085);
+  --booking-luxury-wash-soft: rgba(190,151,94,.035);
+  --booking-luxury-line: rgba(164,126,74,.28);
+  --booking-luxury-header: rgba(197,166,116,.09);
+  --booking-luxury-depth: rgba(102,75,38,.045);
+
+  background-image:
+    radial-gradient(
+      ellipse at 100% 8%,
+      var(--booking-luxury-wash),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 0% 38%,
+      var(--booking-luxury-wash),
+      transparent 28%
+    ),
+    radial-gradient(
+      ellipse at 100% 72%,
+      var(--booking-luxury-wash-soft),
+      transparent 32%
+    ),
+    linear-gradient(
+      155deg,
+      #faf5ec 0%,
+      #fffdf9 32%,
+      #fcf8f1 67%,
+      #f7f1e7 100%
+    );
+
+  box-shadow:
+    inset 0 0 50px rgba(172,137,87,.035);
+}
+
+html[data-arfat-theme="dark"]
+.arfat-public #booking-form-start + div {
+  --booking-luxury-wash: rgba(212,181,131,.065);
+  --booking-luxury-wash-soft: rgba(212,181,131,.025);
+  --booking-luxury-line: rgba(212,181,131,.20);
+  --booking-luxury-header: rgba(212,181,131,.055);
+  --booking-luxury-depth: rgba(0,0,0,.12);
+
+  background-image:
+    radial-gradient(
+      ellipse at 100% 8%,
+      var(--booking-luxury-wash),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 0% 38%,
+      var(--booking-luxury-wash),
+      transparent 28%
+    ),
+    radial-gradient(
+      ellipse at 100% 72%,
+      var(--booking-luxury-wash-soft),
+      transparent 32%
+    ),
+    linear-gradient(
+      155deg,
+      #23201b 0%,
+      #191919 32%,
+      #1d1c1a 67%,
+      #242019 100%
+    );
+
+  box-shadow:
+    inset 0 0 50px rgba(0,0,0,.08);
+}
+
+/* Soft section accents without boxes or new elements. */
+
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+) {
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 8%,
+      var(--booking-luxury-line) 50%,
+      transparent 92%
+    );
+
+  background-size: 100% 1px;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.arfat-public #booking-form-start + div
+:is(
+  #field-fullName,
+  #field-phoneNumber,
+  #field-selectedDate,
+  #field-selectedTime,
+  #field-selectedService
+):focus-within {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Existing calendar surface: subtle ambient depth. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper {
+  background-image:
+    radial-gradient(
+      ellipse at 50% 0%,
+      var(--booking-luxury-header),
+      transparent 58%
+    );
+
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* Elegant calendar heading, same size and position. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__header {
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent,
+      var(--booking-luxury-header),
+      transparent
+    );
+
+  border-bottom-color: var(--booking-luxury-line);
+  box-shadow: none;
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar__month-name {
+  color: var(--arfat-text);
+  text-shadow: 0 1px 2px var(--booking-luxury-depth);
+}
+
+.arfat-public #field-selectedDate
+.booking-calendar__month-number {
+  color: var(--arfat-accent);
+}
+
+/* Selected day: soft champagne finish. */
+
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__day--selected:not(
+  .react-datepicker__day--disabled
+),
+.arfat-public #field-selectedDate
+.booking-calendar-wrapper
+.react-datepicker__day[aria-selected="true"]:not(
+  .react-datepicker__day--disabled
+) {
+  background-image:
+    linear-gradient(
+      145deg,
+      #ead2ac,
+      #d4b583 55%,
+      #c9a674
+    );
+
+  color: #251b0e;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    0 2px 6px rgba(120,86,38,.09);
+}
+
+/* Gentle legend accent in the existing empty area. */
+
+.arfat-public #field-selectedDate
+.booking-calendar__availability-legend {
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--booking-luxury-header),
+      transparent
+    );
+}
+
+/* Refined input surfaces without changing state logic. */
+
+.arfat-public #booking-form-start + div
+:is(#booking-full-name, #booking-phone):not(:disabled) {
+  box-shadow:
+    inset 0 1px 4px var(--booking-luxury-depth);
+}
+
+/* Existing service icon surfaces: subtle gold tint. */
+
+.arfat-public #field-selectedService
+[class*="h-11"][class*="w-11"] {
+  background-image:
+    radial-gradient(
+      circle,
+      var(--booking-luxury-header),
+      transparent 75%
+    );
+}
+
+/* Keep the existing confirmation button unchanged. */
+
+/* No layout, spacing, size, typography, animation,
+   visibility, pointer-event or positioning changes. */
