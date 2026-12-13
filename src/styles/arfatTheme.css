@@ -1917,3 +1917,620 @@ html[data-arfat-theme="dark"]
 
 /* No layout, spacing, size, typography, animation,
    visibility, pointer-event or positioning changes. */
+
+/* ==================================================
+   ARFAT V19A EDITORIAL TRACKER
+
+   Scope: initial booking lookup interface.
+   Preserve existing position, dimensions and behavior.
+   ================================================== */
+
+.arfat-public #check-booking {
+  --tracker-heading: #403020;
+  --tracker-gold: #89683c;
+  --tracker-line: rgba(153,119,69,.34);
+  --tracker-input-bg: #fffdf9;
+  --tracker-input-border: #b7aa96;
+  --tracker-placeholder: #746c60;
+  --tracker-button-bg: rgba(188,151,94,.065);
+  --tracker-button-hover: rgba(188,151,94,.13);
+  --tracker-button-border: #ab8a58;
+  --tracker-button-text: #76542d;
+  --tracker-focus: #89683c;
+  --tracker-focus-glow: rgba(153,119,69,.20);
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(190,153,99,.12),
+      transparent 65%
+    ),
+    linear-gradient(
+      155deg,
+      #f4ede2,
+      #faf7f0 55%,
+      #f0e9dd
+    );
+}
+
+html[data-arfat-theme="dark"]
+.arfat-public #check-booking {
+  --tracker-heading: #f1e5d3;
+  --tracker-gold: #d4b583;
+  --tracker-line: rgba(212,181,131,.25);
+  --tracker-input-bg: #201f1c;
+  --tracker-input-border: #817360;
+  --tracker-placeholder: #b5ada0;
+  --tracker-button-bg: rgba(212,181,131,.06);
+  --tracker-button-hover: rgba(212,181,131,.12);
+  --tracker-button-border: #b99a6b;
+  --tracker-button-text: #e6cba2;
+  --tracker-focus: #dfc394;
+  --tracker-focus-glow: rgba(212,181,131,.20);
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(212,181,131,.09),
+      transparent 65%
+    ),
+    linear-gradient(
+      155deg,
+      #24211c,
+      #191919 55%,
+      #211e19
+    );
+}
+
+/* Existing heading and icon. */
+
+.arfat-public #check-booking
+:is(h2,h3):not(article *) {
+  color: var(--tracker-heading);
+}
+
+.arfat-public #check-booking
+:not(article *) > svg.lucide-calendar-check {
+  color: var(--tracker-gold);
+  filter: none;
+}
+
+/* Remove visual nesting from the lookup surface.
+   Existing geometry remains intact. */
+
+.arfat-public #check-booking
+div.arfat-surface:has(> form):not(article *) {
+  background-color: transparent;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 5%,
+      var(--tracker-line) 50%,
+      transparent 95%
+    );
+
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Lookup phone field only. */
+
+.arfat-public #check-booking
+form:has(input[type="tel"]):not(article *)
+input[type="tel"]:not(:disabled) {
+  background-color: var(--tracker-input-bg);
+  color: var(--arfat-text);
+
+  box-shadow:
+    inset 0 1px 3px rgba(0,0,0,.025);
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.arfat-public #check-booking
+form:has(input[type="tel"]):not(article *)
+input[type="tel"]:not(:disabled):not(
+  [aria-invalid="true"]
+):not(
+  [class*="danger"]
+):not(
+  [class*="border-red"]
+) {
+  border-color: var(--tracker-input-border);
+}
+
+.arfat-public #check-booking
+form:has(input[type="tel"]):not(article *)
+input[type="tel"]::placeholder {
+  color: var(--tracker-placeholder);
+  opacity: 1;
+}
+
+.arfat-public #check-booking
+form:has(input[type="tel"]):not(article *)
+input[type="tel"]:focus-visible {
+  outline-color: var(--tracker-focus);
+  box-shadow:
+    0 0 0 3px var(--tracker-focus-glow);
+}
+
+/* A refined secondary action rather than
+   a competing primary gold button. */
+
+.arfat-public #check-booking
+form:has(input[type="tel"]):not(article *)
+button[type="submit"]:not(:disabled) {
+  background: var(--tracker-button-bg);
+  color: var(--tracker-button-text);
+  border-color: var(--tracker-button-border);
+  box-shadow:
+    inset 0 0 0 1px var(--tracker-button-border);
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (hover: hover) {
+  .arfat-public #check-booking
+  form:has(input[type="tel"]):not(article *)
+  button[type="submit"]:not(:disabled):hover {
+    background: var(--tracker-button-hover);
+    color: var(--tracker-button-text);
+  }
+}
+
+.arfat-public #check-booking
+form:has(input[type="tel"]):not(article *)
+button[type="submit"]:not(:disabled):active {
+  background: var(--tracker-button-hover);
+  box-shadow:
+    inset 0 0 0 1px var(--tracker-button-border),
+    inset 0 2px 5px rgba(0,0,0,.06);
+}
+
+.arfat-public #check-booking
+form:has(input[type="tel"]):not(article *)
+button[type="submit"]:focus-visible {
+  outline: 2px solid var(--tracker-focus);
+  outline-offset: 3px;
+}
+
+/* Respect reduced-motion preferences. */
+
+@media (prefers-reduced-motion: reduce) {
+  .arfat-public #check-booking
+  form:has(input[type="tel"]):not(article *)
+  :is(input[type="tel"], button[type="submit"]) {
+    transition: none;
+  }
+}
+
+/* No new elements, layout changes, or booking logic. */
+
+/* ==================================================
+   ARFAT V19B APPOINTMENT PASS
+   Booking tracker result cards only.
+   Owner-approved code and action layout refinement.
+   ================================================== */
+
+.arfat-public #check-booking {
+  --pass-surface: #fffdf8;
+  --pass-header: #f4ecdf;
+  --pass-header-end: #faf6ed;
+  --pass-border: #d8cbb7;
+  --pass-line: #e6ddce;
+  --pass-text: #30271e;
+  --pass-secondary: #716453;
+  --pass-accent: #89683c;
+  --pass-icon-bg: #eee2ce;
+  --pass-detail-bg: #f8f3e9;
+  --pass-value: #49351f;
+  --pass-input: #faf7f0;
+  --pass-input-border: #ad9c82;
+  --pass-success-bg: #e5efe5;
+  --pass-success-text: #326344;
+  --pass-success-border: #c6d9c8;
+  --pass-disabled-bg: #eeebe5;
+  --pass-disabled-text: #746c60;
+  --pass-danger-bg: #f9eeec;
+  --pass-danger-hover: #f4dfdc;
+  --pass-danger-text: #a13740;
+  --pass-danger-border: #d7aaa9;
+  --pass-action-bg: #d4b583;
+  --pass-action-hover: #c7a774;
+  --pass-action-text: #302113;
+  --pass-focus: #89683c;
+  --pass-shadow: rgba(65,45,20,.065);
+}
+
+html[data-arfat-theme="dark"]
+.arfat-public #check-booking {
+  --pass-surface: #201f1c;
+  --pass-header: #30291f;
+  --pass-header-end: #27241f;
+  --pass-border: #514638;
+  --pass-line: #40392f;
+  --pass-text: #f2ece2;
+  --pass-secondary: #c5b9a7;
+  --pass-accent: #d4b583;
+  --pass-icon-bg: #3b3124;
+  --pass-detail-bg: #29251f;
+  --pass-value: #efdab8;
+  --pass-input: #191917;
+  --pass-input-border: #817057;
+  --pass-success-bg: #24392c;
+  --pass-success-text: #b1dfbb;
+  --pass-success-border: #47634e;
+  --pass-disabled-bg: #2d2b27;
+  --pass-disabled-text: #aaa192;
+  --pass-danger-bg: #382529;
+  --pass-danger-hover: #493034;
+  --pass-danger-text: #f0a8ac;
+  --pass-danger-border: #805057;
+  --pass-action-bg: #d4b583;
+  --pass-action-hover: #e0c394;
+  --pass-action-text: #302113;
+  --pass-focus: #dfc394;
+  --pass-shadow: rgba(0,0,0,.16);
+}
+
+/* Main appointment card. */
+
+.arfat-public #check-booking
+article.arfat-surface:has(input[id^="cancel-code-"]) {
+  background: var(--pass-surface);
+  border-color: var(--pass-border);
+  box-shadow: 0 8px 24px var(--pass-shadow);
+  border-radius: 22px;
+}
+
+/* Existing identity header. */
+
+.arfat-public #check-booking
+article.arfat-surface:has(input[id^="cancel-code-"])
+> header {
+  background:
+    linear-gradient(
+      135deg,
+      var(--pass-header),
+      var(--pass-header-end)
+    );
+
+  border-bottom-color: var(--pass-line);
+  box-shadow: none;
+}
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+> header h3 {
+  color: var(--pass-text);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+> header [class*="h-11"][class*="w-11"] {
+  background: var(--pass-icon-bg);
+  color: var(--pass-accent);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+> header span:has(> svg.lucide-shield-check) {
+  background: var(--pass-success-bg);
+  color: var(--pass-success-text);
+  border-color: var(--pass-success-border);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+/* Date and time: information, not decoration. */
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+div.rounded-2xl:has(svg.lucide-calendar-days),
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+div.rounded-2xl:has(svg.lucide-clock-3) {
+  background: var(--pass-detail-bg);
+  border-color: transparent;
+  box-shadow: none;
+  min-width: 0;
+}
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+div.rounded-2xl:has(svg.lucide-calendar-days)
+> div:first-child,
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+div.rounded-2xl:has(svg.lucide-clock-3)
+> div:first-child {
+  color: var(--pass-secondary);
+}
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+div.rounded-2xl:has(svg.lucide-calendar-days)
+> p:last-child {
+  color: var(--pass-value);
+  font-size: clamp(.875rem, 3.5vw, 1rem);
+  line-height: 1.5;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+div.rounded-2xl:has(svg.lucide-clock-3)
+> p:last-child {
+  color: var(--pass-value);
+  font-size: 1.35rem;
+  line-height: 1.4;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Existing detail icons. */
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+div.rounded-2xl
+span:has(> :is(
+  svg.lucide-calendar-days,
+  svg.lucide-clock-3,
+  svg.lucide-scissors
+)) {
+  background: transparent;
+  color: var(--pass-accent);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Service: lighter than the appointment time. */
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+div.rounded-2xl.col-span-2:has(svg.lucide-scissors) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.arfat-public #check-booking
+article:has(input[id^="cancel-code-"])
+div.rounded-2xl.col-span-2:has(svg.lucide-scissors)
+> p:last-child {
+  color: var(--pass-text);
+  font-weight: 700;
+}
+
+/* Management area: remove nested-card appearance. */
+
+.arfat-public #check-booking
+article
+div.arfat-surface:has(input[id^="cancel-code-"]) {
+  background: transparent;
+  border-color: transparent;
+  border-top: 1px dashed var(--pass-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.arfat-public #check-booking
+article
+div.arfat-surface:has(input[id^="cancel-code-"])
+h4 {
+  color: var(--pass-text);
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.arfat-public #check-booking
+article
+div.arfat-surface:has(input[id^="cancel-code-"])
+h4 + p {
+  color: var(--pass-secondary);
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+
+.arfat-public #check-booking
+article
+div.arfat-surface:has(input[id^="cancel-code-"])
+div:has(> svg.lucide-key-round):not(:has(input)) {
+  background: var(--pass-icon-bg);
+  color: var(--pass-accent);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Approved responsive arrangement:
+   full-width code field, actions on the next row. */
+
+.arfat-public #check-booking
+article
+div:has(> div > input[id^="cancel-code-"]):has(> button) {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.arfat-public #check-booking
+article
+div:has(> div > input[id^="cancel-code-"]):has(> button)
+> div:has(> input[id^="cancel-code-"]) {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.arfat-public #check-booking
+article input[id^="cancel-code-"]:not(:disabled) {
+  background: var(--pass-input);
+  color: var(--pass-text);
+  box-shadow: none;
+}
+
+.arfat-public #check-booking
+article input[id^="cancel-code-"]:not(:disabled):not(
+  [class*="danger"]
+):not(
+  [class*="border-red"]
+):not(
+  [aria-invalid="true"]
+) {
+  border-color: var(--pass-input-border);
+}
+
+.arfat-public #check-booking
+article input[id^="cancel-code-"]::placeholder {
+  color: var(--pass-secondary);
+  opacity: 1;
+}
+
+.arfat-public #check-booking
+article input[id^="cancel-code-"]:focus-visible {
+  outline: 2px solid var(--pass-focus);
+  outline-offset: 2px;
+}
+
+/* Action sizing: preserve comfortable touch targets. */
+
+.arfat-public #check-booking
+article
+div:has(> div > input[id^="cancel-code-"])
+> button {
+  min-width: 0;
+  width: 100%;
+  min-height: 54px;
+  padding-inline: 8px;
+  font-size: .875rem;
+  line-height: 1.45;
+  border-radius: 13px;
+  white-space: normal;
+  box-shadow: none;
+
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.arfat-public #check-booking
+article
+div:has(> div > input[id^="cancel-code-"])
+> button > svg {
+  flex-shrink: 0;
+}
+
+/* Reschedule: primary action within management. */
+
+.arfat-public #check-booking
+article
+div:has(> div > input[id^="cancel-code-"])
+> button:has(svg.lucide-calendar-days):not(:disabled) {
+  background: var(--pass-action-bg);
+  color: var(--pass-action-text);
+  border-color: var(--pass-border);
+}
+
+/* Cancel: destructive action with clear red semantics. */
+
+.arfat-public #check-booking
+article
+div:has(> div > input[id^="cancel-code-"])
+> button:has(svg.lucide-trash-2):not(:disabled) {
+  background: var(--pass-danger-bg);
+  color: var(--pass-danger-text);
+  box-shadow: inset 0 0 0 1px var(--pass-danger-border);
+}
+
+/* Both disabled actions remain readable. */
+
+.arfat-public #check-booking
+article
+div:has(> div > input[id^="cancel-code-"])
+> button:disabled {
+  background: var(--pass-disabled-bg);
+  color: var(--pass-disabled-text);
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .arfat-public #check-booking
+  article
+  div:has(> div > input[id^="cancel-code-"])
+  > button:has(svg.lucide-calendar-days):not(:disabled):hover {
+    background: var(--pass-action-hover);
+  }
+
+  .arfat-public #check-booking
+  article
+  div:has(> div > input[id^="cancel-code-"])
+  > button:has(svg.lucide-trash-2):not(:disabled):hover {
+    background: var(--pass-danger-hover);
+  }
+}
+
+.arfat-public #check-booking
+article
+div:has(> div > input[id^="cancel-code-"])
+> button:focus-visible {
+  outline: 2px solid var(--pass-focus);
+  outline-offset: 2px;
+}
+
+.arfat-public #check-booking
+article
+div:has(> div > input[id^="cancel-code-"])
+> button:not(:disabled):active {
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.12);
+}
+
+/* Narrow viewport protection. */
+
+@media (max-width: 359px) {
+  .arfat-public #check-booking
+  article
+  div:has(> div > input[id^="cancel-code-"]):has(> button) {
+    gap: 8px;
+  }
+
+  .arfat-public #check-booking
+  article
+  div:has(> div > input[id^="cancel-code-"])
+  > button {
+    padding-inline: 6px;
+    gap: 5px;
+    font-size: .8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arfat-public #check-booking
+  article
+  div:has(> div > input[id^="cancel-code-"])
+  > button {
+    transition: none;
+  }
+}
+
+/* END ARFAT V19B APPOINTMENT PASS */
