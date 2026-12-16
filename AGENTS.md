@@ -93,3 +93,71 @@ user changes.
 Every newly discovered regression should become a
 documented quality requirement or test where appropriate.
 <!-- ARFAT_QUALITY_WORKFLOW_END -->
+
+<!-- ARFAT_VISUAL_FREEZE_START -->
+## Current visual redesign: functional freeze
+
+Before any visual redesign work, read:
+
+- docs/quality/VISUAL_REDESIGN_CONTRACT.md
+- docs/quality/THEME_STANDARD.md
+
+The owner authorizes visual changes only.
+
+Preserve the existing homepage structure, booking workflow,
+availability presentation, booking tracker location,
+navigation, business logic and barber administration.
+
+Theme selection and persistence are the only authorized
+new functional capability.
+
+The 50 specialized theme rules supplement the 160
+general quality rules.
+
+Do not reinterpret visual redesign as workflow redesign.
+
+When instructions appear to conflict, preserve the
+functional freeze and report out-of-scope improvements
+as proposals only.
+<!-- ARFAT_VISUAL_FREEZE_END -->
+
+
+## Mandatory gallery quality standard
+
+Before changing gallery presentation or behavior,
+read and apply docs/quality/GALLERY_STANDARD.md.
+
+Its 60 specialized criteria supplement the existing
+UI/UX and theme standards.
+
+Do not accept gallery changes based on build success alone.
+Require baseline comparison, runtime evidence and
+real-device acceptance. Preserve unrelated functionality.
+
+<!-- ARFAT_PRODUCTS_STANDARD_START -->
+## Mandatory products quality standard
+
+Before analyzing, proposing or modifying product workflows, read:
+docs/quality/PRODUCTS_STANDARD.md
+
+Apply all 100 specialized product rules alongside existing standards.
+Preserve the active visual redesign contract.
+Require isolated browser evidence and relevant regression checks.
+Report out-of-scope functional improvements as proposals only.
+<!-- ARFAT_PRODUCTS_STANDARD_END -->
+
+
+<!-- ARFAT_PRODUCT_DARK_STANDARD_START -->
+Product dark mode changes must comply with docs/quality/PRODUCT_DARK_THEME_STANDARD.md.
+<!-- ARFAT_PRODUCT_DARK_STANDARD_END -->
+
+
+Product category changes must comply with docs/quality/PRODUCT_CATEGORY_STANDARD.md.
+
+<!-- ARFAT_RESEARCH_DESIGN_START -->
+## Mandatory research-driven design workflow
+Before substantial product design changes, read and apply docs/quality/RESEARCH_DRIVEN_DESIGN.md alongside all existing quality and safety contracts.
+<!-- ARFAT_RESEARCH_DESIGN_END -->
+
+## Mandatory Authentication and Storage Security
+Read and enforce docs/quality/AUTH_STORAGE_SECURITY_STANDARD.md before modifying authentication, authorization, product image storage, Firebase rules or related services. Require isolated security tests and explicit owner approval before deployment.

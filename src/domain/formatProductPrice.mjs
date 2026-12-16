@@ -1,0 +1,1 @@
+export function formatProductPrice(v){const n=Number(v);if(v==null||v===""||!Number.isFinite(n)||n<0)return "\u2014";return "\u20aa\u00a0"+n.toLocaleString("en-US",{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});}

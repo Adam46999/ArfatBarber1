@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getPublicProducts } from "../services/productsService";
 
 const DEV_DEMO_PRODUCTS = [
@@ -172,49 +172,59 @@ const DEV_DEMO_PRODUCTS = [
   },
 ];
 
-export default function useProducts({ allowDemoFallback = false } = {}) {
-  const [products, setProducts] = useState([]);
-  const [status, setStatus] = useState("loading");
-  const [error, setError] = useState(null);
+let requestVersion = 0;
+let pending = null;
+let snapshot = { products: [], status: "loading", error: null };
+const listeners = new Set();
 
-  const loadProducts = useCallback(async () => {
-    setStatus("loading");
-    setError(null);
-
-    try {
-      const data = await getPublicProducts();
-
-      const finalProducts =
-        data.length === 0 && (import.meta.env.DEV || allowDemoFallback)
-          ? DEV_DEMO_PRODUCTS
-          : data;
-
-      setProducts(finalProducts);
-      setStatus("success");
-    } catch (err) {
-      console.error("Products load failed:", err);
-
-      if (import.meta.env.DEV || allowDemoFallback) {
-        setProducts(DEV_DEMO_PRODUCTS);
-        setStatus("success");
-        return;
-      }
-
-      setProducts([]);
-      setError(err);
-      setStatus("error");
-    }
-  }, [allowDemoFallback]);
-
-  useEffect(() => {
-    loadProducts();
-  }, [loadProducts]);
-
-  return {
-    products,
-    status,
-    error,
-    reloadProducts: loadProducts,
-  };
+function publish(next) {
+  snapshot = next;
+  listeners.forEach(listener => listener(snapshot));
 }
 
+function refreshCatalog(force = false) {
+  if (pending && !force) return pending;
+  const version = ++requestVersion;
+  publish({ ...snapshot, status: "loading", error: null });
+  const task = Promise.resolve().then(getPublicProducts).then(data => {
+    if (version !== requestVersion) return;
+    publish({ products: data.filter(p => p.active !== false), status: "success", error: null });
+  }).catch(error => {
+    if (version !== requestVersion) return;
+    publish({ products: [], status: "error", error });
+  }).finally(() => {
+    if (version === requestVersion) pending = null;
+  });
+  pending = task;
+  return task;
+}
+
+export default function useProducts({ allowDemoFallback = false } = {}) {
+  const [state, setState] = useState(snapshot);
+
+  useEffect(() => {
+    const first = listeners.size === 0;
+    listeners.add(setState);
+    setState(snapshot);
+    if (first) refreshCatalog();
+    return () => {
+      listeners.delete(setState);
+      if (!listeners.size) {
+        requestVersion++;
+        pending = null;
+        snapshot = { products: [], status: "loading", error: null };
+      }
+    };
+  }, []);
+
+  const reloadProducts = useCallback(() => refreshCatalog(true), []);
+  const demo = (import.meta.env.DEV || allowDemoFallback) &&
+    (state.status === "error" || (state.status === "success" && state.products.length === 0));
+
+  return {
+    products: demo ? DEV_DEMO_PRODUCTS : state.products,
+    status: demo ? "success" : state.status,
+    error: demo ? null : state.error,
+    reloadProducts,
+  };
+}

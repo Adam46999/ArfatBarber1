@@ -1,0 +1,397 @@
+.arfat-products {
+  color-scheme: light;
+  --product-page: #f1ede5;
+  --product-section: #eae4d9;
+  --product-surface: #faf7f0;
+  --product-soft: #e7e0d4;
+  --product-input: #f5f1e9;
+  --product-text: #28241e;
+  --product-muted: #675e51;
+  --product-border: #cfc3b0;
+  --product-accent: #795629;
+  --product-selected: #e9d9bc;
+  --product-action: #332a20;
+  --product-on-action: #fff8ec;
+  --product-brand: #d4b37b;
+  --product-night: #191919;
+  --product-night-text: #f5eee1;
+  --product-focus: #936b35;
+  --product-shadow: 0 10px 28px rgba(44,33,17,.07);
+}
+html[data-arfat-theme="dark"] .arfat-products {
+  color-scheme: dark;
+  --product-page: #121212;
+  --product-section: #181818;
+  --product-surface: #222222;
+  --product-soft: #292929;
+  --product-input: #1b1b1b;
+  --product-text: #f3f0ea;
+  --product-muted: #b6b3ad;
+  --product-border: #424242;
+  --product-accent: #d6b681;
+  --product-selected: #393126;
+  --product-action: #d4b37b;
+  --product-on-action: #221b11;
+  --product-brand: #d4b37b;
+  --product-night: #151515;
+  --product-night-text: #f5eee1;
+  --product-focus: #dfbd85;
+  --product-shadow: 0 10px 28px rgba(0,0,0,.14);
+}
+
+/* PRODUCTS_V22_START */
+main.arfat-products { background:var(--product-page); color:var(--product-text); }
+.arfat-products section[class*="bg-[#101110]"] { background:var(--product-section); border-color:var(--product-border); }
+.arfat-products section[class*="bg-[#f4f2ee]"] { background:var(--product-page); color:var(--product-text); }
+.arfat-products button[class*="bg-[#191a18]"] { background:var(--product-surface); border-color:var(--product-border); color:var(--product-text); }
+.arfat-products button[class*="bg-[#191a18]"]:hover { background:var(--product-soft); border-color:var(--product-accent); }
+.arfat-products button[class*="from-[#f2dca8]"], .arfat-products button[class*="bg-[#efd38f]"] { background:var(--product-selected); color:var(--product-text); border-color:var(--product-accent); box-shadow:none; }
+.arfat-products section[class*="bg-[#101110]"] svg { color:var(--product-accent); }
+.arfat-products input[class*="bg-[#1a1b19]"] { background:var(--product-input); border-color:var(--product-border); color:var(--product-text); box-shadow:none; }
+.arfat-products input[class*="bg-[#1a1b19]"]::placeholder { color:var(--product-muted); opacity:1; }
+.arfat-products input[class*="bg-[#1a1b19]"]:focus { background:var(--product-input); border-color:var(--product-focus); }
+.arfat-products article.group { background:var(--product-surface); border-color:var(--product-border); box-shadow:var(--product-shadow); }
+.arfat-products article.group h3, .arfat-products article.group span[class*="text-[#111]"] { color:var(--product-text); }
+.arfat-products article.group p[class*="text-black/45"] { color:var(--product-muted); }
+.arfat-products article.group div[class*="bg-[#0d0e0e]"] { background:var(--product-action); }
+.arfat-products article.group button[class*="text-[#e6c579]"], .arfat-products article.group button[class*="text-white"][class*="h-[32px]"] { color:var(--product-on-action); }
+.arfat-products article.group div[class*="bg-black/8"] { background:var(--product-soft); color:var(--product-muted); }
+.arfat-products nav[class*="bg-[#0a0b0b]"] { background:var(--product-surface); border-color:var(--product-border); }
+.arfat-products nav[class*="bg-[#0a0b0b]"] a { color:var(--product-muted); }
+.arfat-products nav[class*="bg-[#0a0b0b]"] a[class*="text-[#dfc181]"] { color:var(--product-accent); }
+.arfat-products section[class*="bg-[#f4f2ee]"] div[class*="animate-pulse"] { background:var(--product-soft); }
+.arfat-products section[class*="bg-[#f4f2ee]"] p[class*="text-black/45"] { color:var(--product-muted); }
+.arfat-products section[class*="bg-[#f4f2ee]"] svg[class*="text-black/20"] { color:var(--product-muted); }
+.arfat-products :is(button,a,input):focus-visible { outline:2px solid var(--product-focus); outline-offset:2px; }
+/* PRODUCTS_V22_END */
+
+/* PRODUCTS_V31_START */
+.arfat-products > section:first-of-type { border-bottom-color:rgba(214,177,94,.18); }
+.arfat-products > section:first-of-type > div[class*="max-w-7xl"] { padding-inline:clamp(16px,4vw,40px); padding-block:24px; }
+.arfat-products > section:first-of-type p[class*="tracking-[0.34em]"] { font-size:10px; letter-spacing:.22em; line-height:1.5; padding:4px 12px; margin-bottom:10px; }
+.arfat-products > section:first-of-type h1 { font-size:clamp(25px,6.7vw,48px); line-height:1.25; letter-spacing:normal; text-wrap:balance; overflow-wrap:anywhere; margin:0; color:#f5dda7; }
+.arfat-products > section:first-of-type p[class*="max-w-[320px]"] { font-size:clamp(13px,3.4vw,15px); line-height:1.7; max-width:38rem; color:#f3eee5; margin-top:10px; text-wrap:pretty; }
+.arfat-products > section:first-of-type div[class*="via-black/10"] { background:linear-gradient(to top,rgba(11,12,12,.96),rgba(11,12,12,.62) 60%,rgba(11,12,12,.25)); }
+@media (max-width:359px) { .arfat-products > section:first-of-type > div[class*="max-w-7xl"] { padding-inline:12px; padding-block:20px; } .arfat-products > section:first-of-type h1 { font-size:25px; } }
+@media (min-width:768px) { .arfat-products > section:first-of-type > div[class*="max-w-7xl"] { padding-block:32px; } .arfat-products > section:first-of-type p[class*="tracking-[0.34em]"] { font-size:11px; } }
+/* PRODUCTS_V31_END */
+
+/* PRODUCTS_V33_START */
+.arfat-products article.group { min-width:0; border-radius:16px; }
+.arfat-products article.group > button:first-child { background:var(--product-soft); }
+.arfat-products article.group > div[class*="p-2.5"] { padding:10px; min-width:0; }
+.arfat-products article.group h3 { font-size:14px; line-height:1.5; font-weight:700; white-space:normal; overflow-wrap:anywhere; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; min-height:3em; overflow:hidden; }
+.arfat-products article.group p[class*="text-black/45"] { font-size:11px; line-height:1.5; font-weight:500; color:var(--product-muted); }
+.arfat-products article.group div[class*="min-h-[34px]"] { min-height:44px; gap:5px; align-items:center; flex-wrap:wrap; margin-top:10px; padding-top:9px; border-top:1px solid var(--product-border); }
+.arfat-products article.group span[class*="shrink-0 text-[14px]"] { font-size:17px; font-weight:800; line-height:1.25; color:var(--product-text); direction:ltr; max-width:100%; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.arfat-products article.group div[class*="bg-[#0d0e0e]"] { background:var(--product-action); border-radius:10px; box-shadow:none; }
+.arfat-products article.group button[class*="h-[32px]"] { width:44px; height:44px; min-width:44px; min-height:44px; color:var(--product-on-action); }
+.arfat-products article.group button[class*="h-[32px]"] svg { width:18px; height:18px; }
+.arfat-products article.group button[class*="h-[32px]"]:focus-visible { outline-offset:-3px; }
+.arfat-products article.group div[class*="bg-white/15"] { background:currentColor; color:var(--product-on-action); opacity:.25; }
+.arfat-products article.group span[class*="bg-[#f0d69a]"] { font-size:10px; line-height:1.4; padding:4px 8px; font-weight:700; max-width:calc(100% - 16px); }
+.arfat-products article.group span[class*="bg-black/70"] { font-size:10px; line-height:1.4; max-width:calc(100% - 16px); }
+.arfat-products article.group > button:first-child > span + span { top:36px; }
+.arfat-products article.group div[class*="bg-black/8"] { min-height:44px; max-width:100%; display:flex; align-items:center; font-size:11px; line-height:1.4; }
+@media (max-width:359px) { .arfat-products article.group > div[class*="p-2.5"] { padding:8px; } .arfat-products article.group h3 { font-size:13px; } .arfat-products article.group span[class*="shrink-0 text-[14px]"] { font-size:16px; } }
+@media (min-width:768px) { .arfat-products article.group h3 { font-size:16px; } .arfat-products article.group span[class*="shrink-0 text-[14px]"] { font-size:20px; } .arfat-products article.group > div[class*="p-2.5"] { padding:14px; } }
+@media (prefers-reduced-motion:reduce) { .arfat-products article.group, .arfat-products article.group img, .arfat-products article.group button { transition:none; } .arfat-products article.group:hover img { transform:none; } }
+/* PRODUCTS_V33_END */
+
+/* PRODUCTS_V362_START */
+html[data-arfat-theme="dark"] .arfat-products {
+  --product-page: #252321;
+  --product-section: #2d2a27;
+  --product-surface: #35312d;
+  --product-soft: #423c34;
+  --product-input: #302d29;
+  --product-text: #f5efe6;
+  --product-muted: #c5bdb1;
+  --product-border: #575048;
+  --product-accent: #e2c28b;
+  --product-selected: #514438;
+  --product-action: #e2c28b;
+  --product-on-action: #252019;
+  --product-brand: #e2c28b;
+  --product-focus: #f0d5a4;
+  --product-shadow: 0 5px 18px rgba(0,0,0,.12);
+}
+html[data-arfat-theme="dark"] .arfat-products > section:first-of-type { background-color:#302b25; border-bottom-color:#575048; }
+html[data-arfat-theme="dark"] .arfat-products > section:first-of-type div[class*="via-black/10"] { background:linear-gradient(to top,rgba(35,31,26,.94),rgba(35,31,26,.58) 60%,rgba(35,31,26,.18)); }
+html[data-arfat-theme="dark"] .arfat-products > section:first-of-type h1 { color:#f0d5a4; }
+html[data-arfat-theme="dark"] .arfat-products article.group > button:first-child { background:#423c34; }
+html[data-arfat-theme="dark"] .arfat-products article.group > button:first-child > div[class*="from-[#29251f]"] { background:radial-gradient(ellipse at 50% 25%,#51483b,#332e28 80%); }
+html[data-arfat-theme="dark"] .arfat-products article.group > button:first-child div[class*="text-white/50"] { color:#c5bdb1; }
+html[data-arfat-theme="dark"] .arfat-products article.group div[class*="bg-black/8"] { background:#423c34; color:#e0d8cc; }
+html[data-arfat-theme="dark"] .arfat-products article.group span[class*="bg-black/70"] { background:#332e28; color:#f5efe6; }
+html[data-arfat-theme="dark"] .arfat-products nav[class*="bg-[#0a0b0b]"] { background:#35312d; border-color:#575048; }
+/* PRODUCTS_V362_END */
+
+/* PRODUCTS_V471_START */
+.arfat-products section[class*="bg-[#101110]"]{padding:12px;border-color:var(--product-border);}
+.arfat-products section[class*="bg-[#101110]"] > div[class*="snap-x"]{display:flex;gap:6px;scrollbar-width:none;}
+.arfat-products section[class*="bg-[#101110]"] button{min-height:44px;min-width:0;flex-direction:row;font-size:12px;padding:8px 12px;border-radius:10px;box-shadow:none;}
+.arfat-products section[class*="bg-[#101110]"] button svg{display:none;}
+.arfat-products section[class*="bg-[#101110]"] button[aria-pressed="true"]{background:var(--product-action);color:var(--product-on-action);border-color:var(--product-accent);}
+.arfat-products section[class*="bg-[#101110]"] button[hidden]{display:none!important;}
+.arfat-products section[class*="bg-[#101110]"] input{box-shadow:none;min-height:48px;font-size:14px;}
+.arfat-products-admin .arfat-admin-toolbar{background:var(--product-surface);color:var(--product-text);border-color:var(--product-border);padding:12px;box-shadow:none;}
+.arfat-products-admin .arfat-admin-toolbar p:first-child{color:var(--product-text);font-size:19px;letter-spacing:normal;font-weight:700;}
+.arfat-products-admin .arfat-admin-toolbar p:nth-child(2){color:var(--product-muted);font-size:12px;font-weight:500;}
+.arfat-products-admin .arfat-admin-toolbar button{background:var(--product-soft);color:var(--product-text);border-color:var(--product-border);box-shadow:none;}
+.arfat-products-admin .arfat-admin-toolbar button:last-child{background:var(--product-action);color:var(--product-on-action);}
+@media(max-width:359px){.arfat-products section[class*="bg-[#101110]"] button{padding-inline:8px;font-size:11px;}}
+/* PRODUCTS_V471_END */
+
+/* MODERN_PRO_V481_START */
+html main.arfat-products,html .mp-product-dialog-root{--product-page:#eeeae2;--product-section:#e7e0d5;--product-surface:#faf8f3;--product-soft:#e5dfd3;--product-input:#faf8f3;--product-text:#302c25;--product-muted:#696155;--product-border:#d6cfc2;--product-accent:#524638;--product-selected:#524638;--product-action:#524638;--product-on-action:#ffffff;--product-brand:#524638;--product-focus:#705739;--product-shadow:none;--mp-image:#e2dbcf;--mp-image-text:#554c40;--mp-success:#267347;--mp-danger:#a63b43;--mp-gold:#72552d;--mp-control-border:#84796b;background:var(--product-page);color:var(--product-text);}
+html[data-arfat-theme="dark"] main.arfat-products,html[data-arfat-theme="dark"] .mp-product-dialog-root{--product-page:#302e2b;--product-section:#403c36;--product-surface:#45413c;--product-soft:#332f2a;--product-input:#45413c;--product-text:#f5f1e9;--product-muted:#c5bdb0;--product-border:#625b51;--product-accent:#dfc69f;--product-selected:#dfc69f;--product-action:#dfc69f;--product-on-action:#302b24;--product-brand:#dfc69f;--product-focus:#f2d5a6;--product-shadow:none;--mp-image:#d5cfc4;--mp-image-text:#51493f;--mp-success:#a0d1ad;--mp-danger:#f1a5a8;--mp-gold:#dfc69f;--mp-control-border:#a09586;}
+html main.arfat-products > section:first-of-type{min-height:0!important;background:var(--product-surface)!important;border-color:var(--product-border)!important;box-shadow:none!important;}
+html main.arfat-products > section:first-of-type > div.absolute{background:none!important;}
+html main.arfat-products > section:first-of-type > img{opacity:.07!important;filter:grayscale(1)!important;}
+html main.arfat-products > section:first-of-type > div.relative{min-height:0!important;padding:28px 16px!important;justify-content:center!important;}
+html main.arfat-products > section:first-of-type h1{color:var(--product-text)!important;text-shadow:none!important;font-size:clamp(24px,4.5vw,40px)!important;font-weight:750!important;line-height:1.3!important;}
+html main.arfat-products > section:first-of-type p{color:var(--product-muted)!important;text-shadow:none!important;}
+html main.arfat-products > section:first-of-type p:first-child{background:transparent!important;border:0!important;color:var(--mp-gold)!important;font-size:10px!important;letter-spacing:.18em!important;padding:0!important;}
+html main.arfat-products > section:first-of-type div[class*="h-[2px]"]{display:none!important;}
+html main.arfat-products section[class*="bg-[#101110]"]{background:var(--product-page);border-color:var(--product-border);padding:12px 16px;}
+html main.arfat-products section[class*="bg-[#101110]"] > div.absolute{display:none;}
+html main.arfat-products section[class*="bg-[#101110]"] button:not([hidden]){background:var(--product-surface);color:var(--product-text);border:1px solid var(--product-border);min-height:44px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:none;}
+html main.arfat-products section[class*="bg-[#101110]"] button[aria-pressed="true"]{background:var(--product-action);color:var(--product-on-action);border-color:var(--product-action);}
+html main.arfat-products section[class*="bg-[#101110]"] input{background:var(--product-input);border-color:var(--product-border);color:var(--product-text);font-size:14px;border-radius:12px;box-shadow:none;}
+html main.arfat-products section[class*="bg-[#101110]"] input::placeholder{color:var(--product-muted);opacity:1;}
+html main.arfat-products section[class*="bg-[#101110]"] input:focus{border-color:var(--product-focus);background:var(--product-input);}
+html main.arfat-products section[class*="bg-[#101110]"] .relative > svg{color:var(--product-muted);}
+html main.arfat-products section[class*="bg-[#f4f2ee]"]{background:var(--product-page);color:var(--product-text);border-radius:0;padding:16px;}
+html main.arfat-products article.group{background:var(--product-surface);border:1px solid var(--product-border);border-radius:14px;box-shadow:var(--product-shadow);}
+html main.arfat-products article.group > button:first-child{background:var(--mp-image)!important;}
+html main.arfat-products article.group > button:first-child > div{background:var(--mp-image)!important;}
+html main.arfat-products article.group > button:first-child div[class*="tracking-[0.18em]"]{color:var(--product-muted)!important;font-size:14px!important;letter-spacing:.14em;}
+html main.arfat-products article.group > button:first-child div[class*="tracking-[0.3em]"]{color:var(--product-muted)!important;}
+html main.arfat-products article.group h3{font-weight:650;font-size:14px;line-height:1.5;color:var(--product-text);}
+html main.arfat-products article.group p[class*="text-black/45"]{color:var(--product-muted);font-size:11px;}
+html main.arfat-products article.group span[class*="text-[#111]"]{color:var(--product-text);font-size:18px;font-weight:750;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;}
+html main.arfat-products article.group div[class*="min-h-[34px]"]{border-color:var(--product-border);}
+html main.arfat-products article.group div[class*="bg-[#0d0e0e]"]{background:var(--product-action);border-radius:10px;box-shadow:none;}
+html main.arfat-products article.group div[class*="bg-[#0d0e0e]"] button{color:var(--product-on-action);min-height:44px;min-width:44px;}
+html main.arfat-products article.group div[class*="bg-[#0d0e0e]"] button svg{width:15px;height:15px;}
+html main.arfat-products article.group div[class*="bg-black/8"]{background:var(--product-soft);color:var(--product-muted);}
+html main.arfat-products .modern-pro-customer-grid{gap:12px;}
+html main.arfat-products .modern-pro-customer-grid article.group > button:first-child{aspect-ratio:1.35/1;}
+html main.arfat-products .modern-pro-customer-grid article.group > div[class*="p-2.5"]{padding:12px;}
+html main.arfat-products-admin .arfat-admin-toolbar{background:var(--product-surface);color:var(--product-text);border-color:var(--product-border);padding:12px 16px;box-shadow:none;}
+html main.arfat-products-admin .modern-pro-admin-title{color:var(--product-text);font-size:21px;line-height:1.4;font-weight:750;}
+html main.arfat-products-admin .arfat-admin-toolbar p{color:var(--product-muted);}
+html main.arfat-products-admin .arfat-admin-toolbar button{background:var(--product-soft);color:var(--product-text);border:1px solid var(--product-border);box-shadow:none;}
+html main.arfat-products-admin .arfat-admin-toolbar button:last-child{background:var(--product-action);color:var(--product-on-action);border-color:var(--product-action);}
+html main.arfat-products-admin .modern-pro-admin-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;}
+html main.arfat-products-admin .modern-pro-admin-grid article.group{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;padding:12px;gap:10px;}
+html main.arfat-products-admin article.group > button:first-child{width:72px;height:72px;aspect-ratio:1;border-radius:10px;}
+html main.arfat-products-admin article.group > button:first-child > span{display:none;}
+html main.arfat-products-admin article.group > button:first-child div[class*="tracking-[0.18em]"]{font-size:10px!important;letter-spacing:.04em;}
+html main.arfat-products-admin article.group > div[class*="p-2.5"]{padding:0;min-width:0;}
+html main.arfat-products-admin article.group h3{min-height:0;font-size:15px;}
+html main.arfat-products-admin article.group div[class*="min-h-[34px]"]{margin-top:4px;border:0;padding:0;}
+html main.arfat-products-admin article.group > div[class*="bg-[#faf8f4]"]{grid-column:1/-1;background:transparent;border-color:var(--product-border);padding:8px 0 0;}
+html main.arfat-products-admin article.group > div[class*="bg-[#faf8f4]"] button{background:var(--product-soft);color:var(--product-text);min-width:44px;min-height:44px;border:1px solid transparent;box-shadow:none;}
+html main.arfat-products-admin article.group button[class*="bg-emerald-50"]{color:var(--mp-success);}
+html main.arfat-products-admin article.group button[class*="bg-red-50"]{color:var(--mp-danger);}
+html main.arfat-products-admin article.group button[class*="bg-[#f1d99d]"]{color:var(--mp-gold);border-color:var(--mp-gold);}
+html main.arfat-products :is(button,input,a):focus-visible{outline:2px solid var(--product-focus);outline-offset:2px;}
+@media(max-width:359px){html main.arfat-products section[class*="bg-[#f4f2ee]"]{padding:8px;}html main.arfat-products .modern-pro-customer-grid{gap:8px;}html main.arfat-products .modern-pro-customer-grid article.group > div[class*="p-2.5"]{padding:8px;}html main.arfat-products .modern-pro-customer-grid article.group div[class*="min-h-[34px]"]{flex-wrap:wrap;}html main.arfat-products-admin .modern-pro-admin-grid article.group{grid-template-columns:54px minmax(0,1fr);padding:8px;}html main.arfat-products-admin article.group > button:first-child{width:54px;height:54px;}html main.arfat-products section[class*="bg-[#101110]"]{padding:10px 8px;}html main.arfat-products section[class*="bg-[#101110]"] button:not([hidden]){padding-inline:9px;font-size:11px;}}
+@media(min-width:1024px){html main.arfat-products-admin .modern-pro-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(prefers-reduced-motion:reduce){html main.arfat-products article.group,html main.arfat-products article.group img{transition:none!important;}}
+/* MODERN_PRO_V481_END */
+
+/* MODERN_PRO_V482_START */
+.arfat-products .mp-admin-card{min-width:0;background:var(--product-surface);color:var(--product-text);border:1px solid var(--product-border);border-radius:16px;padding:12px;}
+.arfat-products .mp-admin-row{display:flex;align-items:center;gap:12px;min-width:0;}
+.arfat-products .mp-admin-image{width:56px;height:56px;flex:none;border-radius:12px;overflow:hidden;background:var(--mp-image);color:var(--product-muted);display:grid;place-items:center;font-weight:650;letter-spacing:.08em;}
+.arfat-products .mp-admin-image img{width:100%;height:100%;object-fit:contain;}
+.arfat-products .mp-admin-info{flex:1;min-width:0;display:grid;gap:4px;}
+.arfat-products .mp-admin-info h3{font-size:15px;font-weight:650;line-height:1.5;overflow-wrap:anywhere;}
+.arfat-products .mp-admin-info p{font-size:12px;color:var(--product-muted);overflow-wrap:anywhere;}
+.arfat-products .mp-admin-info strong{font-size:18px;font-weight:750;justify-self:start;font-variant-numeric:tabular-nums;}
+.arfat-products .mp-featured-icon{color:var(--mp-gold);width:15px;flex:none;}
+.arfat-products .mp-admin-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:8px;border-top:1px solid var(--product-border);}
+.arfat-products .mp-admin-footer button{min-height:44px;font-size:13px;font-weight:550;}
+.arfat-products .mp-stock{color:var(--mp-danger);margin-inline-end:auto;}
+.arfat-products .mp-stock[data-available="true"]{color:var(--mp-success);}
+.arfat-products .mp-stock::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-inline-end:6px;}
+.arfat-products .mp-edit{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--product-soft);border-radius:10px;padding-inline:14px;color:var(--product-text);}
+.arfat-products .mp-actions summary{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--product-soft);color:var(--product-text);font-size:23px;cursor:pointer;list-style:none;}
+.arfat-products .mp-actions summary::-webkit-details-marker{display:none;}
+.arfat-products .mp-actions[open]{width:100%;flex-basis:100%;border-top:1px solid var(--product-border);padding-top:8px;}
+.arfat-products .mp-action-list{display:grid;gap:6px;margin-top:8px;}
+.arfat-products .mp-action-list button{text-align:start;background:var(--product-soft);color:var(--product-text);padding:8px 12px;border-radius:8px;}
+.arfat-products .mp-action-list .mp-danger{color:var(--mp-danger);}
+.arfat-products .mp-admin-card button:disabled{opacity:.5;cursor:not-allowed;}
+.arfat-products .mp-actions summary:focus-visible{outline:2px solid var(--product-focus);outline-offset:2px;}
+html main.arfat-products .modern-pro-customer-grid article.group div[class*="min-h-[34px]"]{display:flex;flex-direction:column;align-items:stretch;gap:10px;}
+html main.arfat-products .modern-pro-customer-grid article.group div[class*="bg-[#0d0e0e]"]{display:flex;width:100%;min-width:0;background:var(--product-action);}
+html main.arfat-products .modern-pro-customer-grid article.group div[class*="bg-[#0d0e0e]"] button:last-child{display:flex;flex:1;gap:6px;align-items:center;justify-content:center;width:auto;padding:6px;font-size:12px;min-width:0;height:auto;white-space:normal;}
+.arfat-products .mp-order-label{font-size:12px;line-height:1.4;font-weight:650;overflow-wrap:anywhere;}
+html main.arfat-products .modern-pro-customer-grid article.group span[class*="text-[#111]"]{font-size:20px;align-self:start;}
+html main.arfat-products .modern-pro-customer-grid article.group h3{font-size:14px;font-weight:650;line-height:1.5;}
+@media(max-width:359px){.arfat-products .mp-admin-image{width:52px;height:52px;}.arfat-products .mp-admin-card{padding:10px;}.arfat-products .mp-admin-row{gap:8px;}.arfat-products .mp-edit{padding-inline:10px;}.arfat-products .mp-order-label{font-size:11px;}}
+/* MODERN_PRO_V482_END */
+
+/* MODERN_PRO_V483_START */
+html main.arfat-products{--mp-content-width:1120px;--mp-space:16px;--mp-radius:12px;}
+html main.arfat-products > section:first-of-type{border-bottom:0!important;background:var(--product-page)!important;}
+html main.arfat-products > section:first-of-type > div.relative{max-width:var(--mp-content-width);padding:22px 16px!important;gap:4px;}
+html main.arfat-products > section:first-of-type h1{font-size:clamp(24px,3.8vw,36px)!important;letter-spacing:-.025em!important;font-weight:700!important;}
+html main.arfat-products > section:first-of-type p{margin-top:5px!important;font-size:clamp(12px,1.5vw,14px)!important;line-height:1.7!important;}
+html main.arfat-products > section:first-of-type p:first-child{margin-bottom:4px!important;}
+html main.arfat-products section[class*="bg-[#101110]"]{border:0;padding:8px var(--mp-space) 12px;}
+html main.arfat-products section[class*="bg-[#101110]"] > div[class*="max-w-7xl"]{max-width:var(--mp-content-width);}
+html main.arfat-products section[class*="bg-[#101110]"] > div[class*="snap-x"]{gap:7px;scroll-snap-type:none;padding-bottom:4px;}
+html main.arfat-products section[class*="bg-[#101110]"] button:not([hidden]){min-height:44px;padding:8px 14px;font-size:13px;font-weight:600;border-radius:999px;}
+html main.arfat-products section[class*="bg-[#101110]"] button[aria-pressed="true"]{font-weight:700;}
+html main.arfat-products section[class*="bg-[#101110]"] input{min-height:48px;border-radius:12px;font-size:16px;}
+html main.arfat-products section[class*="bg-[#101110]"] input:focus-visible{outline:2px solid var(--product-focus);outline-offset:1px;}
+html main.arfat-products section[class*="bg-[#f4f2ee]"]{padding:8px var(--mp-space) 24px;}
+html main.arfat-products section[class*="bg-[#f4f2ee]"] > div{max-width:var(--mp-content-width);}
+html main.arfat-products .modern-pro-customer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;}
+html main.arfat-products .modern-pro-customer-grid article.group{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:16px;}
+html main.arfat-products .modern-pro-customer-grid article.group > button:first-child{aspect-ratio:1.5/1;flex-shrink:0;}
+html main.arfat-products .modern-pro-customer-grid article.group > div[class*="p-2.5"]{display:flex;flex-direction:column;flex:1;padding:10px;gap:6px;}
+html main.arfat-products .modern-pro-customer-grid article.group h3{font-size:15px;font-weight:650;line-height:1.5;min-height:3em;}
+html main.arfat-products .modern-pro-customer-grid article.group div[class*="min-h-[34px]"]{margin-top:auto;padding-top:6px;gap:8px;}
+html main.arfat-products .modern-pro-customer-grid article.group span[class*="text-[#111]"]{font-size:clamp(18px,2.4vw,22px);font-weight:700;letter-spacing:-.025em;}
+html main.arfat-products-admin .arfat-admin-toolbar{border:0;background:var(--product-page);padding:12px var(--mp-space);}
+html main.arfat-products-admin .arfat-admin-toolbar > div{max-width:var(--mp-content-width);}
+html main.arfat-products-admin .modern-pro-admin-grid{gap:10px;}
+html main.arfat-products-admin .mp-admin-card{border-radius:14px;padding:10px;box-shadow:none;}
+html main.arfat-products-admin .mp-admin-footer{margin-top:6px;padding-top:4px;}
+html main.arfat-products-admin .mp-admin-info h3{font-weight:650;}
+html main.arfat-products-admin .mp-stock{padding-inline:8px;min-width:44px;}
+html main.arfat-products section[class*="bg-[#f4f2ee]"] div[class*="py-20"]{padding:48px 16px;color:var(--product-muted);}
+html main.arfat-products section[class*="bg-[#f4f2ee]"] div[class*="py-20"] p[class*="text-black/45"],html main.arfat-products section[class*="bg-[#f4f2ee]"] div[class*="py-20"] svg{color:var(--product-muted);}
+html main.arfat-products :is(.modern-pro-admin-grid,.modern-pro-customer-grid) > div[class*="bg-white"]{background:var(--product-surface);border:1px solid var(--product-border);border-radius:14px;}
+html main.arfat-products :is(.modern-pro-admin-grid,.modern-pro-customer-grid) [class*="animate-pulse"]{background:var(--product-soft);}
+@media(min-width:768px){html main.arfat-products{--mp-space:24px;}html main.arfat-products .modern-pro-customer-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}}
+@media(min-width:1200px){html main.arfat-products .modern-pro-customer-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}}
+@media(max-width:359px){html main.arfat-products{--mp-space:10px;}html main.arfat-products .modern-pro-customer-grid{gap:8px;}html main.arfat-products .modern-pro-customer-grid article.group > div[class*="p-2.5"]{padding:9px;}html main.arfat-products .modern-pro-customer-grid article.group h3{font-size:13px;}html main.arfat-products section[class*="bg-[#101110]"] button:not([hidden]){padding-inline:10px;font-size:11px;}}
+@media(prefers-reduced-motion:reduce){html main.arfat-products [class*="animate-pulse"]{animation:none!important;}}
+/* MODERN_PRO_V483_END */
+
+/* MODERN_PRO_V484A_START */
+:is(.mp-details-dialog,.mp-editor-dialog,.mp-hidden-dialog,.mp-image-library){background:var(--product-surface)!important;color:var(--product-text)!important;border-color:var(--product-border)!important;border-radius:20px;box-shadow:0 16px 56px rgba(0,0,0,.24);}
+:is(.mp-details-dialog,.mp-editor-dialog,.mp-hidden-dialog,.mp-image-library) :is(h2,h3){color:var(--product-text)!important;font-weight:700;line-height:1.45;overflow-wrap:anywhere;}
+:is(.mp-details-dialog,.mp-editor-dialog,.mp-hidden-dialog,.mp-image-library) :is(p,label,span)[class*="text-black/"]{color:var(--product-muted)!important;}
+:is(.mp-details-dialog,.mp-editor-dialog,.mp-hidden-dialog) [class*="text-[#171717]"],.mp-details-dialog [class*="text-[#111]"]{color:var(--product-text)!important;}
+:is(.mp-dialog-header,.mp-dialog-footer,.mp-details-dialog > div.sticky){background:var(--product-surface)!important;border-color:var(--product-border)!important;backdrop-filter:none;}
+:is(.mp-editor-dialog,.mp-image-library,.mp-hidden-dialog) [class*="tracking-[0.1"]{color:var(--product-muted)!important;letter-spacing:.08em;}
+:is(.mp-editor-dialog,.mp-image-library,.mp-hidden-dialog) [class*="h-1 w-10"]{display:none;}
+.mp-details-dialog > div.sticky{display:none;}
+.mp-details-image{margin:12px;border-radius:14px;background:var(--mp-image)!important;}
+.mp-details-image > div:first-child{aspect-ratio:1.5/1;max-height:250px;}
+.mp-details-image [class*="bg-[radial-gradient"]{background:var(--mp-image)!important;}
+.mp-details-image p{color:var(--product-muted)!important;}
+.mp-details-image img{object-fit:contain;}
+.mp-details-content{padding:16px 16px calc(16px + env(safe-area-inset-bottom));}
+.mp-details-content h2{font-size:clamp(18px,4.8vw,24px);font-weight:700;}
+.mp-dialog-price{font-size:24px!important;font-weight:750!important;unicode-bidi:isolate;font-variant-numeric:tabular-nums;}
+.mp-details-content [class*="text-[#a77d29]"]{color:var(--product-muted)!important;}
+.mp-details-content [class*="bg-emerald-50"]{background:var(--product-soft)!important;color:var(--mp-success)!important;border-color:var(--product-border)!important;}
+.mp-details-content [class*="bg-emerald-50"] svg{color:var(--mp-success)!important;}
+.mp-details-content [class*="bg-black/5"]{background:var(--product-soft)!important;color:var(--product-muted)!important;border-color:var(--product-border)!important;}
+:is(.mp-details-dialog,.mp-editor-dialog,.mp-hidden-dialog) .mp-dialog-primary{background:var(--product-action)!important;color:var(--product-on-action)!important;box-shadow:none;font-weight:650;}
+:is(.mp-details-dialog,.mp-editor-dialog,.mp-hidden-dialog) .mp-dialog-primary:disabled{background:var(--product-soft)!important;color:var(--product-muted)!important;opacity:.8;cursor:not-allowed;}
+.mp-dialog-close,:is(.mp-editor-dialog,.mp-image-library,.mp-hidden-dialog) button[class*="rounded-full"][class*="place-items-center"]{min-width:44px;min-height:44px;background:var(--product-surface)!important;color:var(--product-text)!important;border:1px solid var(--product-border)!important;}
+.mp-editor-dialog{max-width:510px;}
+.mp-dialog-header{padding:14px 16px;}
+.mp-dialog-header h2{font-size:21px;}
+.mp-editor-content{padding:16px;min-height:0;}
+.mp-editor-dialog :is(input,select,textarea){background:var(--product-input)!important;color:var(--product-text)!important;border:1px solid var(--product-border)!important;border-radius:12px;font-size:16px!important;font-weight:500;min-width:0;box-shadow:none;}
+.mp-editor-dialog :is(input,select,textarea)::placeholder{color:var(--product-muted)!important;opacity:1;}
+.mp-editor-dialog :is(input,select){min-height:50px;}
+.mp-editor-dialog input[type="number"]{direction:ltr;text-align:start;font-variant-numeric:tabular-nums;}
+.mp-editor-dialog label,.mp-editor-dialog label > span,.mp-editor-dialog [class*="text-[#5b5245]"]{color:var(--product-text)!important;font-weight:600;font-size:13px;}
+.mp-editor-dialog button[class*="bg-white"],.mp-editor-dialog div[class*="bg-white"]{background:var(--product-soft)!important;color:var(--product-text)!important;border-color:var(--product-border)!important;box-shadow:none;}
+.mp-editor-dialog [class*="bg-[#efede8]"]{background:var(--mp-image)!important;color:var(--product-muted);}
+.mp-editor-dialog button[class*="bg-[#eeeae2]"]{background:var(--product-soft)!important;color:var(--product-muted)!important;border-color:var(--product-border)!important;}
+.mp-editor-dialog button[class*="bg-emerald-50"]{background:var(--product-soft)!important;color:var(--mp-success)!important;border-color:var(--mp-success)!important;}
+.mp-editor-dialog button[class*="bg-[#f3dfad]"],.mp-editor-dialog button[class*="bg-[#f7edcf]"]{background:var(--product-soft)!important;color:var(--mp-gold)!important;border-color:var(--mp-gold)!important;}
+.mp-editor-dialog button[class*="bg-[#171717]"]{background:var(--product-action)!important;color:var(--product-on-action)!important;}
+.mp-editor-dialog button[class*="bg-black/5"]{background:var(--product-soft)!important;color:var(--product-muted)!important;}
+.mp-editor-dialog [class*="text-[#a47a2c]"],.mp-editor-dialog [class*="text-emerald-700"]{color:var(--product-muted)!important;}
+.mp-editor-dialog button[class*="text-red-500"]{color:var(--mp-danger)!important;min-height:44px;}
+.mp-editor-dialog button[class*="min-h-[42px]"]{min-height:44px;}
+.mp-dialog-footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+.mp-image-library button[class*="ring-2"]{border-color:var(--product-focus)!important;outline:2px solid var(--product-focus);}
+.mp-hidden-dialog article,.mp-hidden-dialog div[class*="bg-white"]{background:var(--product-soft)!important;border-color:var(--product-border)!important;box-shadow:none;}
+.mp-hidden-dialog [class*="bg-black/5"],.mp-hidden-dialog [class*="bg-black/8"]{background:var(--mp-image)!important;}
+.mp-hidden-dialog [class*="text-[#8c6927]"]{color:var(--product-text)!important;direction:ltr;unicode-bidi:isolate;}
+:is(.mp-details-dialog,.mp-editor-dialog,.mp-hidden-dialog,.mp-image-library) :is(button,input,textarea,select):focus-visible{outline:2px solid var(--product-focus)!important;outline-offset:2px;}
+html[data-arfat-theme="dark"] :is(.mp-details-dialog,.mp-editor-dialog,.mp-hidden-dialog,.mp-image-library){color-scheme:dark;}
+html[data-arfat-theme="light"] :is(.mp-details-dialog,.mp-editor-dialog,.mp-hidden-dialog,.mp-image-library){color-scheme:light;}
+@media(max-width:359px){.mp-editor-content{padding:12px;}.mp-details-content{padding-inline:12px;}.mp-dialog-price{font-size:20px!important;}.mp-details-content > div:first-child{gap:8px;}.mp-editor-dialog select{font-size:14px!important;}}
+@media(max-width:639px){.mp-details-dialog,.mp-hidden-dialog,.mp-image-library{border-radius:20px 20px 0 0;}}
+@media(prefers-reduced-motion:reduce){:is(.mp-details-dialog,.mp-editor-dialog,.mp-hidden-dialog,.mp-image-library),:is(.mp-details-dialog,.mp-editor-dialog,.mp-hidden-dialog,.mp-image-library) *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
+/* MODERN_PRO_V484A_END */
+
+/* MODERN_PRO_V484B_START */
+.mp-details-dialog{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--product-border) transparent;}
+.mp-details-image{position:relative;}
+.mp-details-content > div:first-child{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;}
+.mp-details-content > div:first-child > div:first-child{flex:1 1 160px;min-width:0;}
+.mp-details-content h2{overflow-wrap:anywhere;}
+.mp-details-content > p{font-size:15px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;}
+.mp-details-content .mp-dialog-primary{min-height:54px;font-size:15px;border-radius:12px;}
+.mp-details-content .mp-dialog-primary:disabled{opacity:.85;}
+.mp-dialog-close{width:44px;height:44px;}
+.mp-details-dialog:focus{outline:none;}
+@media(max-width:359px){.mp-details-content > div:first-child{gap:8px;}.mp-details-content > div:first-child > div:first-child{flex-basis:120px;}.mp-details-content > p{font-size:14px;}}
+/* MODERN_PRO_V484B_END */
+
+/* MODERN_PRO_V485B_START */
+.mp-editor-dialog .mp-dialog-header{padding:12px 16px;}
+.mp-editor-dialog .mp-dialog-header h2{font-size:21px;font-weight:700;}
+.mp-editor-dialog .mp-dialog-header p{line-height:1.6;}
+.mp-editor-dialog .mp-editor-content{display:block;scrollbar-width:thin;scrollbar-color:var(--product-border) transparent;}
+.mp-editor-dialog .mp-editor-image-select{min-height:76px;border-radius:12px;padding:8px;}
+.mp-editor-dialog .mp-editor-image-select > div:first-child{width:56px;height:56px;}
+.mp-editor-dialog input.mp-editor-price{font-size:24px!important;font-weight:700;letter-spacing:-.02em;}
+.mp-editor-dialog label > span{font-size:13px;font-weight:600;}
+.mp-editor-dialog textarea{min-height:88px;resize:vertical;}
+.mp-editor-dialog .mp-dialog-footer{flex-shrink:0;background:var(--product-surface)!important;}
+.mp-editor-dialog .mp-dialog-primary{min-height:52px;font-size:15px;font-weight:700;border-radius:12px;}
+.mp-editor-error{border:1px solid var(--mp-danger);background:var(--product-soft);color:var(--mp-danger);padding:12px;border-radius:10px;font-size:13px;line-height:1.6;}
+.mp-editor-dialog input[aria-invalid="true"]{border-color:var(--mp-danger)!important;}
+.mp-editor-dialog .grid-cols-2 > *{min-width:0;}
+.mp-editor-dialog button:disabled{cursor:not-allowed;}
+.mp-editor-dialog .mp-dialog-header button{flex-shrink:0;}
+@media(max-width:359px){.mp-editor-dialog .mp-editor-content{padding:12px;}.mp-editor-dialog .grid-cols-2{gap:8px;}.mp-editor-dialog input.mp-editor-price{font-size:21px!important;}.mp-editor-dialog .mp-editor-image-select > div:first-child{width:48px;height:48px;}}
+/* MODERN_PRO_V485B_END */
+
+
+
+
+
+/* EDITORIAL_V53A_START */
+html main.arfat-products{background:var(--product-page)!important;color:var(--product-text);}
+html main.arfat-products > section:first-of-type{background:var(--product-section)!important;border-bottom:1px solid var(--product-border)!important;}
+html main.arfat-products > section:first-of-type > div.relative{background:transparent;border:0;border-radius:0;backdrop-filter:none;padding:26px 16px!important;}
+html main.arfat-products > section:first-of-type > img{opacity:0!important;}
+html main.arfat-products > section:first-of-type > div.absolute{background:none!important;}
+html main.arfat-products > section:first-of-type h1{color:var(--product-text)!important;font-weight:700!important;letter-spacing:normal!important;}
+html main.arfat-products > section:first-of-type p{color:var(--product-muted)!important;}
+html main.arfat-products section[class*="bg-[#101110]"],html main.arfat-products section[class*="bg-[#f4f2ee]"]{background:var(--product-page)!important;}
+html main.arfat-products section[class*="bg-[#f4f2ee]"] > div{background:transparent;border:0;backdrop-filter:none;}
+html main.arfat-products section[class*="bg-[#101110]"] input{border-color:var(--mp-control-border);}
+html main.arfat-products section[class*="bg-[#101110]"] button:not([hidden]):not([aria-pressed="true"]){border-color:var(--mp-control-border);}
+html main.arfat-products .modern-pro-customer-grid article.group{background:var(--product-surface);border-color:var(--product-border);box-shadow:none;}
+html main.arfat-products article.group > button:first-child,html main.arfat-products article.group > button:first-child > div{background:var(--mp-image)!important;}
+html main.arfat-products article.group > button:first-child div[class*="tracking-[0.18em]"],html main.arfat-products article.group > button:first-child div[class*="tracking-[0.3em]"]{color:var(--mp-image-text)!important;}
+html main.arfat-products-admin .arfat-admin-toolbar{background:var(--product-page)!important;}
+html main.arfat-products-admin .modern-pro-admin-grid{background:transparent;border:0;padding:0;}
+.arfat-products .mp-admin-image{background:var(--mp-image);color:var(--mp-image-text);}
+.mp-details-image,.mp-details-image [class*="bg-[radial-gradient"]{background:var(--mp-image)!important;}
+.mp-details-image p{color:var(--mp-image-text)!important;}
+.mp-editor-dialog [class*="bg-[#efede8]"]{background:var(--mp-image)!important;color:var(--mp-image-text);}
+.mp-editor-dialog :is(input,select,textarea){border-color:var(--mp-control-border)!important;}
+.mp-editor-dialog input[aria-invalid="true"]{border-color:var(--mp-danger)!important;}
+.mp-product-dialog-root{background:rgba(24,21,17,.65)!important;}
+/* EDITORIAL_V53A_END */

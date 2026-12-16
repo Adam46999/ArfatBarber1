@@ -2534,3 +2534,14 @@ div:has(> div > input[id^="cancel-code-"])
 }
 
 /* END ARFAT V19B APPOINTMENT PASS */
+
+/* ARFAT V19G NARROW SCREEN
+   Contain decorative background only.
+   Preserve functional content and control geometry. */
+
+@media (max-width:359px) {
+  .arfat-public #check-booking[dir="ltr"]
+  > div[aria-hidden="true"].absolute {
+    overflow:clip;
+  }
+}

@@ -1,4 +1,6 @@
-import { FaWhatsapp, FaShoppingCart, FaPen, FaEyeSlash, FaStar, FaRegStar } from "react-icons/fa";
+import { formatProductPrice } from "../../domain/formatProductPrice.mjs";
+import { useState } from "react";
+import { FaWhatsapp, FaInfoCircle, FaPen, FaEyeSlash, FaStar, FaRegStar } from "react-icons/fa";
 
 export default function ProductCard({
   product,
@@ -12,8 +14,41 @@ export default function ProductCard({
   onAdminToggleFeatured,
   onAdminArchive,
 }) {
+  const [failedImageUrl, setFailedImageUrl] = useState(null);
   const available = product.inStock;
   const price = Number(product.price || 0);
+
+  if (adminMode) {
+    return (
+      <article className="mp-admin-card">
+        <div className="mp-admin-row">
+          <button type="button" className="mp-admin-image" aria-label={`${labels.details}: ${product.name}`} onClick={() => onDetails(product)}>
+            {product.imageUrl && failedImageUrl !== product.imageUrl ? <img src={product.imageUrl} alt="" loading="lazy" decoding="async" onError={() => setFailedImageUrl(product.imageUrl)} /> : <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>}
+          </button>
+          <div className="mp-admin-info">
+            <h3>{product.name}</h3>
+            {product.brand && <p>{product.brand}</p>}
+            <strong dir="ltr">{formatProductPrice(price)}</strong>
+          </div>
+          {product.featured && <FaStar className="mp-featured-icon" aria-label="منتج مميز" />}
+        </div>
+        <div className="mp-admin-footer">
+          <button type="button" className="mp-stock" data-available={available} disabled={adminBusy} aria-pressed={Boolean(available)} onClick={onAdminToggleStock}>{available ? "متوفر" : "غير متوفر"}</button>
+          <button type="button" className="mp-edit" disabled={adminBusy} onClick={onAdminEdit}><FaPen aria-hidden="true" /> تعديل</button>
+          <details className="mp-actions">
+            <summary aria-label={`إجراءات ${product.name}`}>⋯</summary>
+            <div className="mp-action-list">
+              <button type="button" onClick={() => onDetails(product)}>{labels.details}</button>
+              <button type="button" disabled={adminBusy} onClick={onAdminToggleFeatured}>{product.featured ? "إلغاء التمييز" : "تمييز المنتج"}</button>
+              {available && <button type="button" disabled={adminBusy} onClick={() => onOrder(product)}>{labels.order}</button>}
+              <button type="button" disabled={adminBusy} className="mp-danger" onClick={onAdminArchive}>إخفاء المنتج</button>
+            </div>
+          </details>
+        </div>
+      </article>
+    );
+  }
+
 
   return (
     <article
@@ -26,11 +61,13 @@ export default function ProductCard({
         onClick={() => onDetails(product)}
         className="relative block aspect-[1.12/1] w-full overflow-hidden bg-[#191816]"
       >
-        {product.imageUrl ? (
+        {product.imageUrl && failedImageUrl !== product.imageUrl ? (
           <img
             src={product.imageUrl}
             alt={product.name}
             loading="lazy"
+            decoding="async"
+            onError={() => setFailedImageUrl(product.imageUrl)}
             className={`h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] ${
               available ? "" : "grayscale opacity-55"
             }`}
@@ -77,8 +114,8 @@ export default function ProductCard({
         </button>
 
         <div className="mt-2 flex min-h-[34px] items-end justify-between gap-2">
-          <span className="shrink-0 text-[14px] font-black leading-none text-[#111] sm:text-[17px]">
-            ₪{price.toFixed(price % 1 === 0 ? 0 : 2)}
+          <span dir="ltr" className="shrink-0 text-[14px] font-black leading-none text-[#111] sm:text-[17px]">
+            {formatProductPrice(price)}
           </span>
 
           {available ? (
@@ -89,7 +126,7 @@ export default function ProductCard({
                 className="grid h-[32px] w-[32px] place-items-center text-[#e6c579] transition active:bg-white/10 active:scale-95 sm:h-[34px] sm:w-[34px]"
                 aria-label={labels.details}
               >
-                <FaShoppingCart size={12} />
+                <FaInfoCircle size={15} aria-hidden="true" />
               </button>
 
               <div className="my-2 w-px bg-white/15" />
@@ -100,7 +137,7 @@ export default function ProductCard({
                 className="grid h-[32px] w-[32px] place-items-center text-white transition active:bg-white/10 active:scale-95 sm:h-[34px] sm:w-[34px]"
                 aria-label={labels.order}
               >
-                <FaWhatsapp size={14} />
+                <FaWhatsapp size={16} aria-hidden="true" /><span className="mp-order-label">{labels.order}</span>
               </button>
             </div>
           ) : (

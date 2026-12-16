@@ -1,0 +1,66 @@
+# Product Category Management Standard
+
+Scope: Dynamic product categories and compact product management.
+
+Safety: No automatic migration, deletion, deployment or production writes without approval.
+
+- C001 Architecture - Single authoritative category registry
+- C002 Architecture - Stable immutable category identifiers
+- C003 Architecture - Independent localized display names
+- C004 Architecture - No hardcoded category lists in consumers
+- C005 Architecture - Separate all-filter from stored categories
+- C006 Architecture - Deterministic ordering
+- C007 Lifecycle - Three initial categories for new configuration
+- C008 Lifecycle - Allow adding categories
+- C009 Lifecycle - Allow renaming without changing product references
+- C010 Lifecycle - Allow reordering
+- C011 Lifecycle - Allow reversible archiving
+- C012 Lifecycle - Allow restoring archived categories
+- C013 Validation - Reject empty names
+- C014 Validation - Trim and normalize names
+- C015 Validation - Prevent normalized duplicate names
+- C016 Validation - Enforce reasonable name lengths
+- C017 Validation - Reject reserved identifiers
+- C018 Validation - Support Arabic Hebrew and English
+- C019 DataSafety - Preserve existing product identifiers
+- C020 DataSafety - Preserve existing category identifiers
+- C021 DataSafety - Preserve legacy tools and bundles references
+- C022 DataSafety - Never silently remap unknown categories
+- C023 DataSafety - Never cascade-delete products
+- C024 DataSafety - Require explicit reassignment before destructive removal
+- C025 Persistence - Persist categories across devices
+- C026 Persistence - Use server-authoritative configuration
+- C027 Persistence - Protect concurrent edits
+- C028 Persistence - Handle stale revisions
+- C029 Persistence - Handle failed writes visibly
+- C030 Persistence - Avoid duplicate writes during retries
+- C031 Security - Verify existing Firebase authentication
+- C032 Security - Enforce authorization at database rules
+- C033 Security - Reject unauthorized category mutations
+- C034 Security - Validate allowed fields at trust boundary
+- C035 Security - Test rules in isolated emulator
+- C036 Security - Never deploy unreviewed security rules
+- C037 CustomerUX - Keep all-products access
+- C038 CustomerUX - Hide empty category filters
+- C039 CustomerUX - Use predictable active filter fallback
+- C040 CustomerUX - Support long category names
+- C041 CustomerUX - Provide generic icon for custom categories
+- C042 CustomerUX - Preserve search and ordering behavior
+- C043 AdminUX - Compact mobile-first management interface
+- C044 AdminUX - Keep primary add-product action prominent
+- C045 AdminUX - Use progressive disclosure for secondary actions
+- C046 AdminUX - Provide visible save and cancel actions
+- C047 AdminUX - Show category product counts
+- C048 AdminUX - Keep archived categories recoverable
+- C049 Accessibility - Use semantic heading hierarchy
+- C050 Accessibility - Ensure readable text contrast
+- C051 Accessibility - Provide accessible action names
+- C052 Accessibility - Use adequate touch targets
+- C053 Accessibility - Support keyboard and focus navigation
+- C054 Accessibility - Respect reduced motion
+- C055 Acceptance - Test category creation and persistence
+- C056 Acceptance - Test rename reorder archive restore
+- C057 Acceptance - Test legacy product compatibility
+- C058 Acceptance - Test failed and concurrent mutations
+- C059 Acceptance - Test all supported languages and themes
+- C060 Acceptance - Require browser evidence and owner acceptance

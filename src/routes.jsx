@@ -74,6 +74,7 @@ export default function AppRoutes() {
       <Route path="/barber/reviews" element={<ProtectedBarberApp />} />
 
       <Route path="/barber/products" element={<ProtectedBarberApp />} />
+      <Route path="/barber/customer-store" element={<ProtectedBarberApp />} />
 
       <Route path="/barber/blocked" element={<ProtectedBarberApp />} />
 

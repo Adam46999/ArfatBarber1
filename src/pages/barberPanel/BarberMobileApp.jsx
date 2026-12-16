@@ -1,4 +1,5 @@
-﻿// src/pages/barberPanel/BarberMobileApp.jsx
+import ThemeSelector from "../../components/layout/ThemeSelector";
+// src/pages/barberPanel/BarberMobileApp.jsx
 
 import { createElement, useCallback, useEffect, useRef, useState } from "react";
 
@@ -19,6 +20,7 @@ import {
   FaClock,
   FaStar,
   FaBoxOpen,
+  FaStore,
   FaEllipsisH,
   FaSignOutAlt,
 } from "react-icons/fa";
@@ -28,6 +30,7 @@ import AdminBookings from "../AdminBookings";
 import WeeklyHoursPage from "./WeeklyHoursPage";
 import ReviewsManagerPage from "./reviews/ReviewsManagerPage";
 import ProductsPreviewOnly from "./products/ProductsPreviewOnly";
+import ProductsPage from "../products/ProductsPage";
 import BlockedPhones from "../BlockedPhones";
 import Dashboard from "../Dashboard";
 
@@ -94,6 +97,14 @@ const TABS = [
     fullLabel: "إدارة المنتجات",
     icon: FaBoxOpen,
     component: ProductsPreviewOnly,
+  },
+  {
+    id: "customer-store",
+    path: "/barber/customer-store",
+    shortLabel: "المتجر",
+    fullLabel: "متجر الزبائن",
+    icon: FaStore,
+    component: ProductsPage,
   },
 ];
 
@@ -345,7 +356,7 @@ export default function BarberMobileApp() {
   const dragRightConstraint = 0;
 
   return (
-    <div className="barber-mobile-app" dir="rtl">
+    <div className="barber-mobile-app" data-product-shell={["products","customer-store"].includes(TABS[activeIndex]?.id) ? "editorial" : undefined} dir="rtl">
       <header className="barber-app-header" data-no-page-swipe>
         <div className="barber-app-header-content">
           <button
@@ -372,15 +383,13 @@ export default function BarberMobileApp() {
             </span>
 
             <h1 className="barber-app-header-title">
-              {TABS[activeIndex]?.fullLabel}
+              {["products","customer-store"].includes(TABS[activeIndex]?.id) ? "المنتجات" : TABS[activeIndex]?.fullLabel}
             </h1>
           </div>
 
-          <span
-            className="barber-app-header-balance"
-            aria-hidden="true"
-          />
+          {["products","customer-store"].includes(TABS[activeIndex]?.id) ? <div className="flex h-11 w-11 items-center justify-center"><ThemeSelector /></div> : <span className="barber-app-header-balance" aria-hidden="true" />}
         </div>
+      {["products","customer-store"].includes(TABS[activeIndex]?.id) && <div className="product-workspace-switch" role="group" aria-label="عرض المنتجات" data-no-page-swipe>{[["products","إدارة المنتجات",FaBoxOpen],["customer-store","متجر الزبائن",FaStore]].map(([id,label,Icon])=><button key={id} type="button" aria-pressed={TABS[activeIndex]?.id===id} onClick={()=>{setMoreNavOpen(false);goToTab(TABS.findIndex(tab=>tab.id===id),{immediate:true});}}><Icon aria-hidden="true"/><span>{label}</span></button>)}</div>}
       </header>
       <div
         ref={viewportRef}
@@ -412,7 +421,7 @@ export default function BarberMobileApp() {
                 className={`barber-page-slide ${activeIndex === originalIndex ? "is-active" : ""} ${tab.slideClassName || ""}`}
                 aria-hidden={activeIndex !== originalIndex}
               >
-                {createElement(tab.component)}
+                {createElement(tab.component, tab.id === "customer-store" ? { embeddedStore: true } : undefined)}
               </section>
             );
           })}
@@ -449,8 +458,13 @@ export default function BarberMobileApp() {
             },
             {
               id: "products",
-              label: "المنتجات",
+              label: "إدارة المنتجات",
               icon: FaBoxOpen,
+            },
+            {
+              id: "customer-store",
+              label: "متجر الزبائن",
+              icon: FaStore,
             },
           ].map((item) => {
             const tabIndex = TABS.findIndex(
@@ -542,7 +556,7 @@ export default function BarberMobileApp() {
         <button
           type="button"
           className={`barber-nav-item ${
-            moreNavOpen || ["weekly-hours", "blocked", "products"].includes(
+            moreNavOpen || ["weekly-hours", "blocked", "products", "customer-store"].includes(
               TABS[activeIndex]?.id,
             )
               ? "is-active"

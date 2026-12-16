@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { FaTimes, FaImage, FaChevronDown, FaImages, FaCheck } from "react-icons/fa";
-import { getLocalProductImages } from "../../../services/productImageService";
+import { prepareProductImage } from "../../../services/productImageProcessor.mjs";
+import { useEffect, useRef, useState } from "react";
+import { FaTimes, FaImage, FaChevronDown, FaImages, FaCamera } from "react-icons/fa";
 
 const EMPTY_PRODUCT = {
   name: { ar: "", he: "", en: "" },
@@ -32,15 +32,52 @@ export default function QuickProductEditor({
   onDraftChange,
 }) {
   const [form, setForm] = useState(EMPTY_PRODUCT);
+  const [validationError, setValidationError] = useState(null);
+  const submitLock = useRef(false);
+const [imageSaving,setImageSaving] = useState(false);
+  const nameInputRef = useRef(null);
+  const priceInputRef = useRef(null);
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [language, setLanguage] = useState("ar");
-  const [imagePickerOpen, setImagePickerOpen] = useState(false);
+  const [nativeImageFile,setNativeImageFile]=useState(null);
+const [nativePreview,setNativePreview]=useState("");
+const [nativeImageError,setNativeImageError]=useState("");
+const imageRequest=useRef(0); const [imageProcessing,setImageProcessing]=useState(false); const galleryRef=useRef(null);
+const cameraRef=useRef(null);
+useEffect(()=>{
+  setNativeImageFile(null);
+  setNativeImageError("");
+  setImageProcessing(false); return ()=>{imageRequest.current++;}; },[open,product?.id]);
+useEffect(()=>{
+  if(!nativeImageFile){setNativePreview("");return;}
+  const url=URL.createObjectURL(nativeImageFile);
+  setNativePreview(url);
+  return ()=>URL.revokeObjectURL(url);
+},[nativeImageFile]);
+async function chooseNativeImage(event){
+  const file=event.target.files?.[0];
+  event.target.value="";
+  if(!file)return;
+  const version=++imageRequest.current;
+  setImageProcessing(true);
+  setNativeImageError("");
+  try{
+    const result=await prepareProductImage(file);
+    if(version!==imageRequest.current)return;
+    setNativeImageFile(result.blob);
+  }catch{
+    if(version===imageRequest.current)
+      setNativeImageError("تعذر تجهيز الصورة. جرّب صورة أخرى.");
+  }finally{
+    if(version===imageRequest.current)setImageProcessing(false);
+  }
+}
   const [rendered, setRendered] = useState(open);
   const [sheetVisible, setSheetVisible] = useState(false);
   const contentRef = useRef(null);
   const advancedRef = useRef(null);
   const [viewportHeight, setViewportHeight] = useState(null);
-  const localImages = useMemo(() => getLocalProductImages(), []);
+
 
   // VISUAL VIEWPORT TRACKING
   useEffect(() => {
@@ -110,6 +147,7 @@ export default function QuickProductEditor({
     );
 
     setAdvancedOpen(false);
+    setValidationError(null);
     setLanguage("ar");
   }, [product, open]);
 
@@ -165,20 +203,48 @@ export default function QuickProductEditor({
     }));
   }
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
-
+    if (saving || imageSaving || imageProcessing || submitLock.current) return;
     if (!form.name.ar.trim()) {
-      alert("اكتب اسم المنتج.");
+      setValidationError({ field: "name", message: "اكتب اسم المنتج." });
+      nameInputRef.current?.focus();
       return;
     }
-
-    if (form.price === "" || Number(form.price) < 0) {
-      alert("اكتب سعر صحيح.");
+    const price = Number(form.price);
+    if (String(form.price ?? "").trim() === "" || !Number.isFinite(price) || price < 0) {
+      setValidationError({ field: "price", message: "أدخل سعر صحيح." });
+      priceInputRef.current?.focus();
       return;
     }
+    setValidationError(null);
+    submitLock.current = true;
+    try {
+            setImageSaving(true);
+      let payload = form;
+      if (nativeImageFile) {
+        if (nativeImageFile.type !== "image/webp" ||
+            nativeImageFile.size > 80 * 1024 ||
+            nativeImageFile.size === 0) {
+          throw new Error("INVALID_IMAGE");
+        }
+        const imageUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error("IMAGE_READ_FAILED"));
+          reader.onabort = () => reject(new Error("IMAGE_READ_ABORTED"));
+          reader.readAsDataURL(nativeImageFile);
+        });
+        payload = { ...form, imageUrl };
+      }
+      const result = await onSave(payload);
+      if (result?.committed !== true) throw new Error("SAVE_NOT_CONFIRMED");
 
-    onSave(form);
+    } catch (error) {
+      setValidationError({ field: "general", message: "تعذر حفظ المنتج. حاول مرة أخرى." });
+    } finally {
+      submitLock.current = false; setImageSaving(false);
+    }
   }
 
   return (
@@ -189,19 +255,19 @@ export default function QuickProductEditor({
           : "bg-black/0 opacity-0 backdrop-blur-0"
       }`}
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget && !saving) onClose();
+        if (event.target === event.currentTarget && !saving && !imageSaving) onClose();
       }}
     >
       <form
         onSubmit={submit}
         dir="rtl"
-      className={`flex max-h-[calc(var(--editor-vh,100dvh)-32px)] w-full flex-col overflow-hidden rounded-[24px] border border-white/70 bg-[#f8f5ef] shadow-[0_22px_70px_rgba(0,0,0,0.24)] transition-all duration-200 ease-out sm:max-h-[76dvh] sm:max-w-[510px] ${
+      className={`mp-editor-dialog flex max-h-[calc(var(--editor-vh,100dvh)-32px)] w-full flex-col overflow-hidden rounded-[24px] border border-white/70 bg-[#f8f5ef] shadow-[0_22px_70px_rgba(0,0,0,0.24)] transition-all duration-200 ease-out sm:max-h-[76dvh] sm:max-w-[510px] ${
         sheetVisible
           ? "translate-y-0 scale-100 opacity-100"
           : "translate-y-1.5 scale-[0.995] opacity-0"
       }`}
     >
-        <div className="shrink-0 border-b border-black/5 bg-[#f6f3ed]/95 px-4 pb-2.5 pt-2 backdrop-blur">
+        <div className="mp-dialog-header shrink-0 border-b border-black/5 bg-[#f6f3ed]/95 px-4 pb-2.5 pt-2 backdrop-blur">
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-black/15 sm:hidden" />
 
           <div className="flex items-center justify-between gap-3">
@@ -219,7 +285,7 @@ export default function QuickProductEditor({
 
             <button
               type="button"
-              disabled={saving}
+              disabled={saving || imageSaving}
               onClick={onClose}
               className="grid h-10 w-10 place-items-center rounded-full border border-black/5 bg-white/80 text-black/55 transition duration-150 hover:bg-white active:scale-95"
               aria-label="إغلاق"
@@ -230,156 +296,36 @@ export default function QuickProductEditor({
         </div>
 
         <div ref={contentRef}
-        className="flex-1 space-y-3.5 overflow-y-auto overscroll-contain px-4 py-3.5">
+        className="mp-editor-content flex-1 space-y-3.5 overflow-y-auto overscroll-contain px-4 py-3.5">
           {/* IMAGE */}
-          <div>
-            <div className="mb-1.5 flex items-center justify-between gap-2">
-              <label className="text-xs font-black text-[#4a4338]">
-                صورة المنتج
-              </label>
-
-              {form.imageUrl && (
-                <button
-                  type="button"
-                  onClick={() => setField("imageUrl", "")}
-                  className="text-[10px] font-bold text-red-500"
-                >
-                  إزالة الصورة
-                </button>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setImagePickerOpen(true)}
-              className="flex min-h-[86px] w-full items-center gap-3 rounded-2xl border border-black/10 bg-white p-2.5 text-start transition active:scale-[0.99]"
-            >
-              <div className="grid h-[68px] w-[68px] shrink-0 place-items-center overflow-hidden rounded-xl bg-[#efede8]">
-                {form.imageUrl ? (
-                  <img
-                    src={form.imageUrl}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <FaImage className="text-xl text-black/20" />
-                )}
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-2 text-sm font-black text-[#171717]">
-                  <FaImages className="text-[#a47a2c]" />
-                  اختيار صورة
-                </p>
-
-                <p className="mt-1 text-[10px] leading-4 text-black/40">
-                  اختار من مكتبة صور المنتجات الجاهزة.
-                </p>
-
-                {form.imageUrl && (
-                  <p className="mt-1 truncate text-[9px] font-bold text-emerald-700">
-                    ✓ تم اختيار صورة
-                  </p>
-                )}
-              </div>
-            </button>
-          </div>
-
-          {/* LOCAL IMAGE PICKER */}
-          {imagePickerOpen && (
-            <div
-              className="fixed inset-0 z-[140] flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center sm:p-5"
-              onMouseDown={(event) => {
-                if (event.target === event.currentTarget) {
-                  setImagePickerOpen(false);
-                }
-              }}
-            >
-              <div className="max-h-[76dvh] w-full overflow-y-auto rounded-t-[26px] bg-[#f6f3ed] p-4 pb-[calc(18px+env(safe-area-inset-bottom))] shadow-2xl sm:max-h-[calc(var(--editor-vh,100dvh)-32px)] sm:max-w-[520px] sm:rounded-[24px]">
-                <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-black/15 sm:hidden" />
-
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-[10px] font-black tracking-[0.15em] text-[#a47a2c]">
-                      IMAGE LIBRARY
-                    </p>
-                    <h3 className="text-lg font-black text-[#171717]">
-                      اختار صورة المنتج
-                    </h3>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setImagePickerOpen(false)}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-black/5 bg-white/80 text-black/55 transition duration-150 hover:bg-white active:scale-95"
-                  >
-                    <FaTimes />
-                  </button>
-                </div>
-
-                {localImages.length === 0 ? (
-                  <div className="mt-5 rounded-2xl border border-dashed border-black/10 bg-white px-4 py-10 text-center">
-                    <FaImages className="mx-auto text-3xl text-black/15" />
-
-                    <p className="mt-3 text-sm font-black text-black/55">
-                      مكتبة الصور فاضية حاليًا
-                    </p>
-
-                    <p className="mx-auto mt-1 max-w-[280px] text-[11px] leading-5 text-black/40">
-                      أضف الصور داخل src/assets/products وبعد الـPush رح تظهر هون تلقائيًا.
-                    </p>
-                  </div>
-                ) : (
-                  <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4">
-                    {localImages.map((image) => {
-                      const selected = form.imageUrl === image.url;
-
-                      return (
-                        <button
-                          key={image.id}
-                          type="button"
-                          onClick={() => {
-                            setField("imageUrl", image.url);
-                            setImagePickerOpen(false);
-                          }}
-                          className={`relative overflow-hidden rounded-2xl border bg-white p-1.5 transition active:scale-[0.97] ${
-                            selected
-                              ? "border-[#c8a24e] ring-2 ring-[#c8a24e]/20"
-                              : "border-black/8"
-                          }`}
-                        >
-                          <div className="aspect-square overflow-hidden rounded-xl bg-black/5">
-                            <img
-                              src={image.url}
-                              alt={image.label}
-                              className="h-full w-full object-cover"
-                            />
-                          </div>
-
-                          <p className="mt-1.5 truncate px-1 text-[9px] font-bold text-black/55">
-                            {image.label}
-                          </p>
-
-                          {selected && (
-                            <span className="absolute end-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-[#171817] text-[#e8c779] shadow">
-                              <FaCheck size={9} />
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
+<div className="space-y-2">
+  <div className="flex items-center justify-between">
+    <span className="text-sm font-bold">صورة المنتج</span>
+    {(imageProcessing || nativeImageFile || form.imageUrl) && <button type="button" disabled={saving || imageSaving} className="min-h-[44px] px-2 text-sm" onClick={()=>{imageRequest.current++;setImageProcessing(false);setNativeImageError("");setNativeImageFile(null);setField("imageUrl","");}}>إزالة الصورة</button>}
+  </div>
+  <div className="mp-editor-image-select grid min-h-[140px] place-items-center overflow-hidden rounded-2xl border p-3">
+    {nativePreview || form.imageUrl ? <img src={nativePreview || form.imageUrl} alt="معاينة المنتج" className="max-h-[180px] w-full object-contain"/> : <div className="grid place-items-center gap-2"><FaImage size={30}/><span className="text-sm">أضف صورة المنتج</span></div>}
+  </div>
+  <div className="grid grid-cols-2 gap-2">
+    <button type="button" disabled={saving || imageSaving} onClick={()=>cameraRef.current?.click()} className="mp-editor-image-select flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-2 text-sm font-bold"><FaCamera aria-hidden="true"/> تصوير</button>
+    <button type="button" disabled={saving || imageSaving} onClick={()=>galleryRef.current?.click()} className="mp-editor-image-select flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-2 text-sm font-bold"><FaImages aria-hidden="true"/> صور الهاتف</button>
+  </div>
+  <input ref={galleryRef} type="file" accept="image/*" hidden onChange={chooseNativeImage}/>
+  <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={chooseNativeImage}/>
+  {imageProcessing && <p role="status" className="text-sm">جاري تجهيز الصورة...</p>}{nativeImageError && <p role="alert" className="mp-editor-error">{nativeImageError}</p>}
+  {!imageProcessing && nativeImageFile && <p role="status" className="text-xs">الصورة جاهزة للحفظ</p>}
+</div>
           {/* CORE FIELDS */}
+          {validationError && <div id="mp-editor-validation" className="mp-editor-error" role="alert">{validationError.message}</div>}
           <label className="block">
             <span className="mb-1.5 block text-xs font-black text-[#4a4338]">
               اسم المنتج
             </span>
             <input
-              value={form.name.ar}
+              ref={nameInputRef}
+               aria-invalid={validationError?.field === "name"}
+               aria-describedby={validationError?.field === "name" ? "mp-editor-validation" : undefined}
+               value={form.name.ar}
               onChange={(event) =>
                 setLocalized("name", "ar", event.target.value)
               }
@@ -398,10 +344,13 @@ export default function QuickProductEditor({
                 inputMode="decimal"
                 min="0"
                 step="0.01"
-                value={form.price}
+                ref={priceInputRef}
+                 aria-invalid={validationError?.field === "price"}
+                 aria-describedby={validationError?.field === "price" ? "mp-editor-validation" : undefined}
+                 value={form.price}
                 onChange={(event) => setField("price", event.target.value)}
                 placeholder="0"
-                className="min-h-[50px] w-full rounded-xl border border-black/10 bg-white px-3 text-base font-black text-[#171717] placeholder:text-black/30 outline-none transition focus:border-[#c8a24e] focus:ring-2 focus:ring-[#c8a24e]/10"
+                className="mp-editor-price min-h-[50px] w-full rounded-xl border border-black/10 bg-white px-3 text-base font-black text-[#171717] placeholder:text-black/30 outline-none transition focus:border-[#c8a24e] focus:ring-2 focus:ring-[#c8a24e]/10"
               />
             </label>
 
@@ -550,13 +499,13 @@ export default function QuickProductEditor({
 
         </div>
 
-        <div className="shrink-0 border-t border-black/5 bg-[#f8f5ef]/96 px-4 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur">
+        <div className="mp-dialog-footer shrink-0 border-t border-black/5 bg-[#f8f5ef]/96 px-4 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur">
           <button
             type="submit"
-            disabled={saving}
-            className="min-h-[52px] w-full rounded-[15px] bg-[#171817] px-5 text-[15px] font-black text-[#ebcc82] shadow-[0_8px_20px_rgba(0,0,0,0.15)] transition duration-150 active:scale-[0.992] disabled:opacity-45"
+            disabled={saving || imageSaving || imageProcessing}
+            className="mp-dialog-primary min-h-[52px] w-full rounded-[15px] bg-[#171817] px-5 text-[15px] font-black text-[#ebcc82] shadow-[0_8px_20px_rgba(0,0,0,0.15)] transition duration-150 active:scale-[0.992] disabled:opacity-45"
           >
-            {saving
+            {(saving || imageSaving)
               ? "جاري الحفظ..."
               : editing
                 ? "حفظ التعديلات"

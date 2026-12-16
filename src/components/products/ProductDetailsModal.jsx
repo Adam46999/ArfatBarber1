@@ -1,4 +1,5 @@
-﻿import { useEffect } from "react";
+import { formatProductPrice } from "../../domain/formatProductPrice.mjs";
+import { useEffect, useRef, useState, useId } from "react";
 import { createPortal } from "react-dom";
 import {
   FaTimes,
@@ -13,25 +14,47 @@ export default function ProductDetailsModal({
   onClose,
   onOrder,
 }) {
-  useEffect(() => {
-    if (!product) return;
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const titleId = useId();
+  const [failedImageUrl, setFailedImageUrl] = useState(null);
+  const isOpen = Boolean(product);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousFocus = document.activeElement;
     const oldOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
+    const frame = requestAnimationFrame(() => closeRef.current?.focus());
     function handleKeyDown(event) {
       if (event.key === "Escape") {
-        onClose();
+        event.preventDefault();
+        onCloseRef.current?.();
+        return;
       }
+      if (event.key !== "Tab") return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const controls = Array.from(dialog.querySelectorAll("button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]")).filter(el => el.tabIndex >= 0 && el.getClientRects().length > 0);
+      if (!controls.length) { event.preventDefault(); dialog.focus(); return; }
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const active = document.activeElement;
+      if (!dialog.contains(active)) { event.preventDefault(); (event.shiftKey ? last : first).focus(); }
+      else if (event.shiftKey && active === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && active === last) { event.preventDefault(); first.focus(); }
     }
-
     window.addEventListener("keydown", handleKeyDown);
-
     return () => {
+      cancelAnimationFrame(frame);
       document.body.style.overflow = oldOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
     };
-  }, [product, onClose]);
+  }, [isOpen]);
+  useEffect(() => { setFailedImageUrl(null); }, [isOpen, product?.id, product?.imageUrl]);
 
   if (!product) return null;
 
@@ -40,7 +63,7 @@ export default function ProductDetailsModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/65 p-0 backdrop-blur-[3px] sm:items-center sm:p-5"
+      className="mp-product-dialog-root fixed inset-0 z-[100] flex items-end justify-center bg-black/65 p-0 backdrop-blur-[3px] sm:items-center sm:p-5"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -48,8 +71,9 @@ export default function ProductDetailsModal({
       }}
     >
       <article
+        ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
         dir="auto"
-        className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[26px] border border-white/10 bg-[#f5f2ec] text-[#111] shadow-[0_-12px_50px_rgba(0,0,0,0.35)] sm:max-w-[520px] sm:rounded-[24px] sm:shadow-2xl"
+        className="mp-details-dialog relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[26px] border border-white/10 bg-[#f5f2ec] text-[#111] shadow-[0_-12px_50px_rgba(0,0,0,0.35)] sm:max-w-[520px] sm:rounded-[24px] sm:shadow-2xl"
       >
         {/* Mobile drag handle */}
         <div className="sticky top-0 z-20 flex h-6 items-center justify-center bg-[#f5f2ec]/95 backdrop-blur sm:hidden">
@@ -57,12 +81,13 @@ export default function ProductDetailsModal({
         </div>
 
         {/* IMAGE */}
-        <div className="relative mx-3 overflow-hidden rounded-[20px] bg-[#171613] sm:mx-4 sm:mt-4">
+        <div className="mp-details-image relative mx-3 overflow-hidden rounded-[20px] bg-[#171613] sm:mx-4 sm:mt-4">
           <div className="aspect-[1.18/1] w-full">
-            {product.imageUrl ? (
+            {product.imageUrl && failedImageUrl !== product.imageUrl ? (
               <img
                 src={product.imageUrl}
                 alt={product.name}
+                onError={() => setFailedImageUrl(product.imageUrl)}
                 className={`h-full w-full object-cover ${
                   available ? "" : "grayscale opacity-65"
                 }`}
@@ -84,9 +109,10 @@ export default function ProductDetailsModal({
           {/* Close */}
           <button
             type="button"
+            ref={closeRef}
             onClick={onClose}
             aria-label={labels.close}
-            className="absolute end-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-md transition active:scale-95"
+            className="mp-dialog-close absolute end-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-md transition active:scale-95"
           >
             <FaTimes size={15} />
           </button>
@@ -105,7 +131,7 @@ export default function ProductDetailsModal({
         </div>
 
         {/* CONTENT */}
-        <div className="px-4 pb-[calc(18px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pb-5">
+        <div className="mp-details-content px-4 pb-[calc(18px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pb-5">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               {product.brand && (
@@ -114,7 +140,7 @@ export default function ProductDetailsModal({
                 </p>
               )}
 
-              <h2 className="text-start text-[20px] font-black leading-tight text-[#111] sm:text-[23px]">
+              <h2 id={titleId} className="text-start text-[20px] font-black leading-tight text-[#111] sm:text-[23px]">
                 {product.name}
               </h2>
             </div>
@@ -123,8 +149,8 @@ export default function ProductDetailsModal({
               <p className="text-[10px] font-bold text-black/35">
                 {labels.price}
               </p>
-              <p className="mt-0.5 text-[22px] font-black leading-none text-[#111] sm:text-[25px]">
-                ₪{price.toFixed(price % 1 === 0 ? 0 : 2)}
+              <p dir="ltr" className="mp-dialog-price mt-0.5 text-[22px] font-black leading-none text-[#111] sm:text-[25px]">
+                {formatProductPrice(price)}
               </p>
             </div>
           </div>
@@ -159,7 +185,7 @@ export default function ProductDetailsModal({
             type="button"
             disabled={!available}
             onClick={() => onOrder(product)}
-            className={`mt-5 flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[15px] text-sm font-black shadow-sm transition active:scale-[0.985] ${
+            className={`mp-dialog-primary mt-5 flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[15px] text-sm font-black shadow-sm transition active:scale-[0.985] ${
               available
                 ? "bg-[#111211] text-[#efd38f]"
                 : "cursor-not-allowed bg-black/8 text-black/30 shadow-none"

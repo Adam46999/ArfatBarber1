@@ -1,4 +1,7 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { formatProductPrice } from "../../domain/formatProductPrice.mjs";
+import "../../styles/productsTheme.css";
+import { initialCategories, visibleCategories, categoryLabel } from "../../domain/productCategories.mjs";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -41,7 +44,7 @@ const CATEGORY_ICONS = {
   bundles: FaBoxOpen,
 };
 
-export default function ProductsPage({ barberPreview = false }) {
+export default function ProductsPage({ barberPreview = false, embeddedStore = false }) {
   const { t, i18n } = useTranslation();
 
   const lang = ["ar", "he", "en"].includes(i18n.language)
@@ -140,14 +143,7 @@ export default function ProductsPage({ barberPreview = false }) {
     adminEditingProduct,
     adminEditingId,
   ]);
-  const categories = [
-    { value: "all", label: t("products.all") },
-    { value: "hair_care", label: t("products.hair_care") },
-    { value: "beard_care", label: t("products.beard_care") },
-    { value: "styling", label: t("products.styling") },
-    { value: "tools", label: t("products.tools") },
-    { value: "bundles", label: t("products.bundles") },
-  ];
+  const categories = [{ value: "all", label: t("products.all") }, ...visibleCategories(initialCategories()).map(c => ({ value: c.id, label: categoryLabel(c, lang) }))];
 
   const filteredProducts = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
@@ -281,18 +277,27 @@ export default function ProductsPage({ barberPreview = false }) {
         await createProduct(form);
         setAdminMessage("تمت إضافة المنتج.");
       }
-
-      setAdminEditorOpen(false);
-      setAdminEditingId(null);
-      setAdminEditingProduct(null);
-      setAdminDraft(null);
-      await reloadProducts();
     } catch (error) {
       console.error(error);
       setAdminMessage("تعذر حفظ المنتج.");
+      setAdminSaving(false);
+      throw error;
+    }
+
+    setAdminEditorOpen(false);
+    setAdminEditingId(null);
+    setAdminEditingProduct(null);
+    setAdminDraft(null);
+
+    try {
+      await reloadProducts();
+    } catch {
+      setAdminMessage("تم حفظ المنتج، لكن تعذر تحديث العرض.");
     } finally {
       setAdminSaving(false);
     }
+
+    return { committed: true };
   }
 
   async function handleAdminStock(product) {
@@ -358,12 +363,12 @@ export default function ProductsPage({ barberPreview = false }) {
   }
   return (
     <main
-      id="main"
+      id={barberPreview ? "admin-products-main" : embeddedStore ? "embedded-products-main" : "main"}
       dir={dir}
-      className={`min-h-screen bg-[#0b0c0c] text-white ${barberPreview ? "pb-[92px]" : "pb-[76px] pt-[var(--app-header-h,64px)] md:pb-0"}`}
+      className={`arfat-products min-h-screen bg-[#0b0c0c] text-white ${barberPreview ? "arfat-products-admin pb-[92px]" : embeddedStore ? "arfat-products-embedded" : "pb-[76px] pt-[var(--app-header-h,64px)] md:pb-0"}`}
     >
       {/* HERO */}
-      <section className="relative min-h-[190px] overflow-hidden border-b border-[#d6b15e]/10 sm:min-h-[230px] lg:min-h-[250px]">
+      <section style={{ display: barberPreview ? "none" : undefined }} className="relative min-h-[190px] overflow-hidden border-b border-[#d6b15e]/10 sm:min-h-[230px] lg:min-h-[250px]">
 
         {/* Premium fallback background for demo / text-based images */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_28%,rgba(214,177,94,0.24),transparent_34%),linear-gradient(135deg,#20170d_0%,#10100f_48%,#0b0c0c_100%)]" />
@@ -402,19 +407,17 @@ export default function ProductsPage({ barberPreview = false }) {
       </section>
       {/* BARBER ADMIN BAR */}
       {barberPreview && (
-        <section className="sticky top-0 z-30 border-y border-[#d6b15e]/15 bg-[#f5f1e8]/95 px-3 py-2 text-[#171717] shadow-sm backdrop-blur-xl">
+        <section className="arfat-admin-toolbar relative z-30 border-y border-[#d6b15e]/15 bg-[#f5f1e8]/95 px-3 py-2 text-[#171717] shadow-sm backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center gap-2">
             <div className="min-w-0 flex-1">
-              <p className="text-[9px] font-black tracking-[0.14em] text-[#9d7428]">
-                وضع الإدارة
-              </p>
+              <h1 className="modern-pro-admin-title">المنتجات</h1>
               <p className="truncate text-xs font-bold text-black/50">
-                عدّل المنتجات وشوف النتيجة بنفس الصفحة
+                {rawProducts.length} منتج
               </p>
             </div>
 
             <div className="flex shrink-0 gap-2">
-              <button
+<button
                 type="button"
                 onClick={() => setAdminHiddenOpen(true)}
                 className="relative flex min-h-[46px] items-center justify-center rounded-xl border border-black/10 bg-white px-3 text-[11px] font-black text-black/60 shadow-sm transition active:scale-[0.97]"
@@ -428,12 +431,13 @@ export default function ProductsPage({ barberPreview = false }) {
                 )}
               </button>
 
+
               <button
                 type="button"
                 onClick={openAdminAdd}
                 className="flex min-h-[46px] items-center justify-center rounded-xl bg-[#171817] px-3 text-[11px] font-black text-[#e8c779] shadow transition active:scale-[0.97] sm:px-4 sm:text-xs"
               >
-                + إضافة
+                + إضافة منتج
               </button>
             </div>
           </div>
@@ -443,15 +447,34 @@ export default function ProductsPage({ barberPreview = false }) {
               {adminMessage}
             </div>
           )}
-        </section>
+
+
+</section>
       )}
       {/* CATEGORIES */}
       <section className="relative border-b border-[#d6b15e]/10 bg-[#101110] px-3 py-3 sm:py-4">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d6b15e]/30 to-transparent" />
 
+        {(searchOpen || true) && (
+          <div className="mx-auto mb-3 max-w-7xl">
+            <div className="relative">
+              <FaSearch className="absolute start-4 top-1/2 -translate-y-1/2 text-[#dfbd72]/65" />
+
+              <input
+
+                type="search"
+                aria-label={t("products.search")}
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder={t("products.search")}
+                className="min-h-[48px] w-full rounded-[14px] border border-[#d6b15e]/15 bg-[#1a1b19] px-11 text-sm text-white shadow-inner outline-none placeholder:text-white/35 focus:border-[#d6b15e]/60 focus:bg-[#1d1e1b]"
+              />
+            </div>
+          </div>
+        )}
         <div className="mx-auto flex max-w-7xl snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {categories.map((category) => {
-            const Icon = CATEGORY_ICONS[category.value];
+            const Icon = CATEGORY_ICONS[category.value] || FaBoxOpen;
             const active = selectedCategory === category.value;
 
             return (
@@ -459,6 +482,7 @@ export default function ProductsPage({ barberPreview = false }) {
                 key={category.value}
                 type="button"
                 onClick={() => setSelectedCategory(category.value)}
+                aria-pressed={active}
                 className={`flex min-h-[62px] min-w-[66px] snap-start shrink-0 flex-col items-center justify-center gap-1.5 rounded-[13px] border px-2.5 py-2 text-[10px] font-bold transition active:scale-[0.97] sm:min-h-[68px] sm:min-w-[82px] sm:px-3 sm:text-[11px] ${
                   active
                     ? "border-[#efd38f] bg-gradient-to-b from-[#f2dca8] to-[#d7b35e] text-[#15120d] shadow-[0_4px_18px_rgba(214,177,94,0.18)]"
@@ -478,7 +502,7 @@ export default function ProductsPage({ barberPreview = false }) {
           <button
             type="button"
             onClick={() => setSearchOpen((value) => !value)}
-            className={`flex min-h-[62px] min-w-[58px] snap-start shrink-0 items-center justify-center rounded-[13px] border transition active:scale-[0.97] sm:min-h-[68px] ${
+            hidden className={`flex min-h-[62px] min-w-[58px] snap-start shrink-0 items-center justify-center rounded-[13px] border transition active:scale-[0.97] sm:min-h-[68px] ${
               searchOpen
                 ? "border-[#efd38f] bg-[#efd38f] text-[#15120d]"
                 : "border-[#d6b15e]/15 bg-[#191a18] text-[#dfbd72]"
@@ -489,28 +513,14 @@ export default function ProductsPage({ barberPreview = false }) {
           </button>
         </div>
 
-        {searchOpen && (
-          <div className="mx-auto mt-3 max-w-7xl">
-            <div className="relative">
-              <FaSearch className="absolute start-4 top-1/2 -translate-y-1/2 text-[#dfbd72]/65" />
 
-              <input
-                autoFocus
-                type="search"
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder={t("products.search")}
-                className="min-h-[48px] w-full rounded-[14px] border border-[#d6b15e]/15 bg-[#1a1b19] px-11 text-sm text-white shadow-inner outline-none placeholder:text-white/35 focus:border-[#d6b15e]/60 focus:bg-[#1d1e1b]"
-              />
-            </div>
-          </div>
-        )}
       </section>
       {/* PRODUCTS */}
       <section className="min-h-[420px] rounded-t-[22px] bg-[#f4f2ee] px-2.5 pb-5 pt-4 text-[#111] sm:rounded-t-[28px] sm:px-5 sm:pb-8 sm:pt-6">
         <div className="mx-auto max-w-7xl">
+          <h2 id={barberPreview ? "admin-products-list-heading" : embeddedStore ? "embedded-products-list-heading" : "arfat-products-list-heading"} className="sr-only">{t("products.title")}</h2>
           {status === "loading" && (
-            <div className="grid grid-cols-2 gap-x-2.5 gap-y-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+            <div className={barberPreview ? "modern-pro-admin-grid" : "modern-pro-customer-grid grid grid-cols-2 gap-x-2.5 gap-y-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4"}>
               {Array.from({ length: 8 }).map((_, index) => (
                 <div
                   key={index}
@@ -553,7 +563,7 @@ export default function ProductsPage({ barberPreview = false }) {
           )}
 
           {status === "success" && filteredProducts.length > 0 && (
-            <div className="grid grid-cols-2 gap-x-2.5 gap-y-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+            <div className={barberPreview ? "modern-pro-admin-grid" : "modern-pro-customer-grid grid grid-cols-2 gap-x-2.5 gap-y-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4"}>
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -575,7 +585,7 @@ export default function ProductsPage({ barberPreview = false }) {
       </section>
 
       {/* MOBILE BOTTOM NAV */}
-      {!barberPreview && (
+      {!barberPreview && !embeddedStore && (
 <nav className="fixed inset-x-0 bottom-0 z-40 grid h-[72px] grid-cols-4 border-t border-white/10 bg-[#0a0b0b]/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
         <Link
           to="/"
@@ -622,7 +632,7 @@ export default function ProductsPage({ barberPreview = false }) {
         >
           <section
             dir="rtl"
-            className="flex max-h-[72dvh] w-full flex-col overflow-hidden rounded-t-[26px] bg-[#f6f3ed] shadow-[0_-12px_45px_rgba(0,0,0,0.28)] sm:max-h-[70dvh] sm:max-w-[520px] sm:rounded-[24px]"
+            className="mp-hidden-dialog flex max-h-[72dvh] w-full flex-col overflow-hidden rounded-t-[26px] bg-[#f6f3ed] shadow-[0_-12px_45px_rgba(0,0,0,0.28)] sm:max-h-[70dvh] sm:max-w-[520px] sm:rounded-[24px]"
           >
             <div className="shrink-0 border-b border-black/5 px-4 pb-3 pt-2">
               <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-black/15 sm:hidden" />
@@ -700,7 +710,7 @@ export default function ProductsPage({ barberPreview = false }) {
                       </p>
 
                       <p className="mt-1 text-sm font-black text-[#8c6927]">
-                        ₪{Number(product.price || 0)}
+                        {formatProductPrice(product.price)}
                       </p>
                     </div>
 
@@ -708,7 +718,7 @@ export default function ProductsPage({ barberPreview = false }) {
                       type="button"
                       disabled={adminBusyId === product.id}
                       onClick={() => handleAdminRestore(product)}
-                      className="min-h-[44px] shrink-0 rounded-xl bg-[#171817] px-3 text-[11px] font-black text-[#e8c779] transition active:scale-[0.97] disabled:opacity-50"
+                      className="mp-dialog-primary min-h-[44px] shrink-0 rounded-xl bg-[#171817] px-3 text-[11px] font-black text-[#e8c779] transition active:scale-[0.97] disabled:opacity-50"
                     >
                       إعادة
                     </button>
@@ -745,4 +755,3 @@ export default function ProductsPage({ barberPreview = false }) {
     </main>
   );
 }
-
