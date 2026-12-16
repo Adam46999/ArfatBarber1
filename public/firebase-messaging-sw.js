@@ -1,4 +1,68 @@
-self.addEventListener("notificationclick",e=>{e.stopImmediatePropagation();e.notification.close();const d=e.notification?.data?.FCM_MSG?.data||e.notification?.data||{};const p=typeof d.url==="string"&&d.url.startsWith("/")&&!d.url.startsWith("//")?d.url:"/";const u=new URL(p,self.location.origin).href;e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(async ws=>{for(const w of ws){try{if(new URL(w.url).origin===self.location.origin){if("navigate"in w)await w.navigate(u);return w.focus();}}catch{}}return clients.openWindow(u);}));});
+"use strict";
+
+function safeNotificationPath(value) {
+    if (
+        typeof value !== "string" ||
+        !value.startsWith("/") ||
+        value.startsWith("//") ||
+        value.includes("\\") ||
+        /[\x00-\x1f\x7f]/.test(value)
+    ) return "/";
+
+    try {
+        const target = new URL(value, self.location.origin);
+
+        return target.origin === self.location.origin
+            ? target.pathname + target.search + target.hash
+            : "/";
+    } catch {
+        return "/";
+    }
+}
+
+self.addEventListener("notificationclick", event => {
+    event.stopImmediatePropagation();
+    event.notification.close();
+
+    const data =
+        event.notification?.data?.FCM_MSG?.data ||
+        event.notification?.data ||
+        {};
+
+    const path = safeNotificationPath(data.url);
+    const target = new URL(path, self.location.origin).href;
+
+    event.waitUntil((async () => {
+        const windows = await clients.matchAll({
+            type: "window",
+            includeUncontrolled: true
+        });
+
+        for (const windowClient of windows) {
+            try {
+                if (windowClient.url === target) {
+                    return windowClient.focus();
+                }
+            } catch {}
+        }
+
+        for (const windowClient of windows) {
+            try {
+                if (
+                    new URL(windowClient.url).origin ===
+                    self.location.origin
+                ) {
+                    const opened = await windowClient.navigate(target);
+
+                    if (opened) return opened.focus();
+                }
+            } catch {}
+        }
+
+        return clients.openWindow(target);
+    })());
+});
+
 /* global importScripts, firebase */
 importScripts('https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.11.0/firebase-messaging-compat.js');
@@ -14,10 +78,42 @@ firebase.initializeApp({
 
 const messaging = firebase.messaging();
 
-messaging.onBackgroundMessage(function(payload) {
-  console.log('[firebase-messaging-sw.js] Received background message ', payload);
-  self.registration.showNotification(payload.notification.title, {
-    body: payload.notification.body,
-    icon: '/barber-logo.png' // أيقونة اختيارية
-  });
+
+messaging.onBackgroundMessage(payload => {
+    // Firebase displays notification payloads automatically.
+    // Only data-only messages require manual display here.
+    if (payload?.notification) return;
+
+    const data = payload?.data || {};
+
+    if (typeof data.title !== "string" || !data.title.trim()) {
+        return;
+    }
+
+    const title = data.title.slice(0, 120);
+
+    const body = typeof data.body === "string"
+        ? data.body.slice(0, 400)
+        : "";
+
+    const eventId =
+        typeof data.eventId === "string" &&
+        /^[a-z0-9-]{16,64}$/i.test(data.eventId)
+            ? data.eventId
+            : undefined;
+
+    const options = {
+        body,
+        icon: "/barber-logo.png",
+        badge: "/barber-logo.png",
+        data: {
+            url: safeNotificationPath(data.url),
+            eventId
+        },
+        renotify: false
+    };
+
+    if (eventId) options.tag = "arfat-" + eventId;
+
+    return self.registration.showNotification(title, options);
 });

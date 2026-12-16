@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 
 import HeroNoteCard from "./components/HeroNoteCard";
 
@@ -44,7 +43,6 @@ function timeToMinutes(time) {
 
 export default function BarberPanel() {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
 
   const isArabic = i18n.language === "ar";
   const fontClass = isArabic ? "font-ar" : "font-body";
@@ -300,39 +298,6 @@ export default function BarberPanel() {
     const timer = setTimeout(() => setStatusMessage(""), 4500);
     return () => clearTimeout(timer);
   }, [statusMessage]);
-
-  // ====== auto logout ======
-  useEffect(() => {
-    let timer;
-
-    const resetTimer = () => {
-      if (timer) {
-        clearTimeout(timer);
-      }
-
-      timer = setTimeout(
-        () => {
-          localStorage.removeItem("barberUser");
-          alert("⚠️ تم تسجيل الخروج بسبب عدم النشاط لمدة ساعتين.");
-          navigate("/login");
-        },
-        2 * 60 * 60 * 1000,
-      );
-    };
-
-    resetTimer();
-
-    const handleActivity = () => resetTimer();
-
-    window.addEventListener("click", handleActivity);
-    window.addEventListener("keydown", handleActivity);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("click", handleActivity);
-      window.removeEventListener("keydown", handleActivity);
-    };
-  }, [navigate]);
 
   // ====== times grid: workingHours + extraSlots ======
   const timesForBarberGrid = useMemo(() => {
