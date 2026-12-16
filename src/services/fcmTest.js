@@ -7,8 +7,7 @@
 //   ليتم التقاطه وإرساله من GitHub Actions (Firebase Admin + Secret)
 
 import { getMessaging, getToken } from "firebase/messaging";
-import { app, db, auth } from "../firebase";
-import { getIdTokenResult } from "firebase/auth";
+import { app, db } from "../firebase";
 import {
   addDoc,
   collection,
@@ -30,28 +29,20 @@ const DEVICE_TOKENS_COL = "deviceTokens";
 const TEST_NOTIFS_COL = "testNotifications";
 
 // ---------- identity helper (بدون فرض Auth) ----------
-async function getBarberIdentity() {
-  await auth.authStateReady();
-
-  const user = auth.currentUser;
-
-  if (!user) {
-    throw new Error("BARBER_AUTH_REQUIRED");
+function getLocalIdentity() {
+  try {
+    const raw = localStorage.getItem("barberUser");
+    if (raw) {
+      const u = JSON.parse(raw);
+      return {
+        role: "barber",
+        username: u?.username ? String(u.username) : null,
+      };
+    }
+  } catch {
+    // ignore
   }
-
-  const result = await getIdTokenResult(user, true);
-
-  if (
-    auth.currentUser !== user ||
-    result.claims.barber !== true
-  ) {
-    throw new Error("BARBER_PERMISSION_REQUIRED");
-  }
-
-  return {
-    role: "barber",
-    username: "Arafat1999",
-  };
+  return { role: "unknown", username: null };
 }
 
 // ---------- permission helper ----------
@@ -66,7 +57,6 @@ export function getNotificationPermission() {
  * يرجع null إذا المستخدم رفض أو ما طلع token
  */
 export async function getOrRequestFcmToken() {
-  await getBarberIdentity();
   if (!("Notification" in window)) {
     throw new Error("Notifications are not supported in this browser.");
   }
@@ -97,7 +87,7 @@ export async function getOrRequestFcmToken() {
 export async function saveDeviceToken(token) {
   if (!token) throw new Error("Missing FCM token.");
 
-  const ident = await getBarberIdentity();
+  const ident = getLocalIdentity();
   const ref = doc(db, "deviceTokens", token);
 
   // اكتب مباشرة بدون قراءة
@@ -125,7 +115,7 @@ export async function saveDeviceToken(token) {
 export async function createTestNotificationRequest(token, payload) {
   if (!token) throw new Error("Missing FCM token.");
 
-  const ident = await getBarberIdentity();
+  const ident = getLocalIdentity();
 
   const title = payload?.title || "🧪 Test Notification";
   const body =

@@ -1,5 +1,3 @@
-import { signOut } from "firebase/auth";
-import { auth as barberSessionAuth } from "../../firebase";
 import ThemeSelector from "../../components/layout/ThemeSelector";
 // src/pages/barberPanel/BarberMobileApp.jsx
 
@@ -28,8 +26,6 @@ import {
 } from "react-icons/fa";
 
 import BarberPanel from "./BarberPanel";
-import NotificationTestCard from "./components/NotificationTestCard";
-import { FaBell as NotificationBellIcon } from "react-icons/fa";
 import AdminBookings from "../AdminBookings";
 import WeeklyHoursPage from "./WeeklyHoursPage";
 import ReviewsManagerPage from "./reviews/ReviewsManagerPage";
@@ -44,16 +40,6 @@ import "./BarberMobileApp.css";
 
 const MotionDiv = motion.div;
 
-function NotificationSettingsPage() {
-  return (
-    <div
-      className="mx-auto w-full max-w-3xl px-3 py-4 sm:px-5"
-      data-no-page-swipe
-    >
-      <NotificationTestCard />
-    </div>
-  );
-}
 const TABS = [
   {
     id: "manage",
@@ -119,14 +105,6 @@ const TABS = [
     fullLabel: "متجر الزبائن",
     icon: FaStore,
     component: ProductsPage,
-  },
-  {
-    id: "notifications",
-    path: "/barber/notifications",
-    shortLabel: "إشعارات",
-    fullLabel: "الإشعارات",
-    icon: NotificationBellIcon,
-    component: NotificationSettingsPage,
   },
 ];
 
@@ -308,25 +286,14 @@ export default function BarberMobileApp() {
     window.dispatchEvent(new Event("barber-bookings-refresh"));
   }, [activeIndex]);
 
-  const handleBarberLogout = async () => {
+  const handleBarberLogout = () => {
     const confirmed = window.confirm("هل تريد تسجيل الخروج من لوحة الحلاق؟");
 
     if (!confirmed) {
       return;
     }
 
-    try {
-      await signOut(barberSessionAuth);
-    } catch {
-      window.alert("تعذر تسجيل الخروج، حاول مرة أخرى.");
-      return;
-    }
-
-    try {
-      localStorage.removeItem("barberUser");
-    } catch {
-      // Legacy cleanup only.
-    }
+    localStorage.removeItem("barberUser");
     setMoreNavOpen(false);
     navigate("/login", { replace: true });
   };
@@ -480,11 +447,6 @@ export default function BarberMobileApp() {
         >
           {[
             {
-              id: "notifications",
-              label: "الإشعارات",
-              icon: NotificationBellIcon,
-            },
-            {
               id: "weekly-hours",
               label: "الساعات الأسبوعية",
               icon: FaCalendarAlt,
@@ -594,7 +556,7 @@ export default function BarberMobileApp() {
         <button
           type="button"
           className={`barber-nav-item ${
-            moreNavOpen || ["weekly-hours", "blocked", "products", "customer-store", "notifications"].includes(
+            moreNavOpen || ["weekly-hours", "blocked", "products", "customer-store"].includes(
               TABS[activeIndex]?.id,
             )
               ? "is-active"
