@@ -1,0 +1,134 @@
+/* Scoped Arfat story identity. No global layout overrides. */
+
+.arfat-story-anchor {
+  --story-ring: #916022;
+  --story-shine: #bc8b43;
+  --story-seen: #786f63;
+  --story-hint-bg: #654823;
+  --story-hint-text: #ffffff;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  vertical-align: middle;
+}
+
+:root[data-arfat-theme="dark"] .arfat-story-anchor,
+.arfat-story-anchor[data-story-surface="dark"] {
+  --story-ring: #e7bc78;
+  --story-shine: #fff1cf;
+  --story-seen: #a79e91;
+  --story-hint-bg: #efd29f;
+  --story-hint-text: #30251a;
+}
+
+.arfat-story-anchor[data-story-surface="light"] {
+  --story-ring: #916022;
+  --story-shine: #bc8b43;
+  --story-seen: #786f63;
+  --story-hint-bg: #654823;
+  --story-hint-text: #ffffff;
+}
+
+.arfat-story-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.arfat-story-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.arfat-story-ring circle {
+  fill: none;
+  stroke-width: 2.6px;
+  vector-effect: non-scaling-stroke;
+}
+
+.arfat-story-ring-track {
+  stroke: var(--story-ring);
+}
+
+[data-story-state="seen"] .arfat-story-ring-track {
+  stroke: var(--story-seen);
+}
+
+.arfat-story-ring-shine {
+  stroke: var(--story-shine);
+  stroke-linecap: round;
+  transform-origin: 50% 50%;
+  animation: arfat-story-shine 2.4s ease-in-out 2;
+}
+
+.arfat-story-hint {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(100% + 9px);
+  inset-inline-start: 0;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--story-hint-bg);
+  color: var(--story-hint-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: arfat-story-hint-in 180ms ease-out both;
+}
+
+@keyframes arfat-story-shine {
+  from { transform: rotate(0deg); opacity: 0; }
+  15%, 80% { opacity: 1; }
+  to { transform: rotate(360deg); opacity: 0; }
+}
+
+@keyframes arfat-story-hint-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arfat-story-ring-shine {
+    display: none;
+    animation: none;
+  }
+  .arfat-story-hint {
+    animation: none;
+  }
+}
+
+/* S2.1 - Premium story identity refinement. */
+
+.arfat-story-ring circle {
+    stroke-width: 2px;
+}
+
+.arfat-story-anchor[data-story-state="fresh"] .arfat-story-ring {
+    filter: drop-shadow(0 0 2px rgba(225, 183, 115, .22));
+}
+
+.arfat-story-anchor[data-story-state="seen"] .arfat-story-ring circle {
+    stroke-width: 1.6px;
+}
+
+.arfat-story-hint {
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+    inset-block-start: calc(100% + 8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arfat-story-ring-shine {
+        animation: none;
+    }
+}

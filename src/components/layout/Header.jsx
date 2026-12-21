@@ -1,3 +1,7 @@
+import StoryViewer from "../stories/StoryViewer";
+import { useStoryConnection } from "../stories/useStoryConnection";
+import StoryRing from "../stories/StoryRing";
+const storyPreview = import.meta.env.DEV && new URLSearchParams(window.location.search).get("storiesPreview") === "1";
 // ✅ src/components/layout/Header.jsx — Polish بصري (2+3+4+5+6) بدون كسر المنطق
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -12,6 +16,39 @@ function Header() {
   const fontClass = isArabic ? "font-tajawal" : "font-heading";
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const storyConnection = useStoryConnection();
+  const previewStories = storyConnection.stories;
+  const storyEnabled = storyConnection.enabled;
+
+  useEffect(() => {
+    if (!previewStories.length) {
+      setStoryViewerOpen(false);
+    }
+  }, [previewStories.length]);
+  const [storyViewerOpen, setStoryViewerOpen] = useState(false);
+  const [seenStories, setSeenStories] = useState(() => {
+    if (!storyEnabled) return [];
+    try {
+      const value = JSON.parse(localStorage.getItem("arfat-preview-seen") || "[]");
+      return Array.isArray(value) ? value.slice(-50) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const unseenStories = previewStories.some(
+    story => !seenStories.includes(story.id)
+  );
+
+  function markPreviewSeen(id) {
+    setSeenStories(previous => {
+      const next = [...new Set([...previous, id])].slice(-50);
+      try {
+        localStorage.setItem("arfat-preview-seen", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }
   const location = useLocation();
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
@@ -88,9 +125,22 @@ function Header() {
           to="/"
           className="flex items-center gap-3 text-gold select-none"
           aria-label="Arfat Barber - Home"
+          onClick={event => {
+            if (storyEnabled && previewStories.length &&
+                event.target.closest(".arfat-story-anchor")) {
+              event.preventDefault();
+              setStoryViewerOpen(true);
+            }
+          }}
         >
           {/* (6) Glow subtle على اللوجو */}
-          <span className="relative">
+          <StoryRing
+            count={previewStories.length}
+            unseen={unseenStories}
+            storyKey={previewStories.map(story => story.id).join(",")}
+            language={i18n.language}
+            surface="dark"
+          ><span className="relative">
             <img
               src={logo}
               alt="Arfat Barber Logo"
@@ -98,7 +148,7 @@ function Header() {
               loading="eager"
               fetchPriority="high"
             />
-          </span>
+          </span></StoryRing>
 
           {/* (3) Brand typographic polish (بدون أنيميشن) */}
           <span className="leading-none">
@@ -227,6 +277,17 @@ function Header() {
           {t("book_now")}
         </Link>
       </div>
+          {storyEnabled && storyViewerOpen && previewStories.length > 0 && (
+        <StoryViewer
+          stories={previewStories}
+          language={i18n.language}
+          onSeen={markPreviewSeen}
+          loadImage={storyConnection.loadImage}
+          allowVideo={storyConnection.allowVideo}
+          loadVideo={storyConnection.loadVideo}
+          onClose={() => setStoryViewerOpen(false)}
+        />
+      )}
     </header>
   );
 }

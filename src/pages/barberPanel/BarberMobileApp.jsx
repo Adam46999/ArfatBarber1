@@ -1,3 +1,10 @@
+import { signOut } from "firebase/auth";
+import { auth as barberSessionAuth } from "../../firebase";
+import StoryViewer from "../../components/stories/StoryViewer";
+import { useStoryConnection } from "../../components/stories/useStoryConnection";
+import StoryComposer from "../../components/stories/StoryComposer";
+import StoryRing from "../../components/stories/StoryRing";
+const storyPreview = import.meta.env.DEV && new URLSearchParams(window.location.search).get("storiesPreview") === "1";
 import ThemeSelector from "../../components/layout/ThemeSelector";
 // src/pages/barberPanel/BarberMobileApp.jsx
 
@@ -164,6 +171,27 @@ function getTargetX(tabIndex, width) {
 }
 
 export default function BarberMobileApp() {
+  const [storyComposerOpen, setStoryComposerOpen] = useState(false);
+  const [ownerStoryViewerOpen, setOwnerStoryViewerOpen] = useState(false);
+  const storyConnection = useStoryConnection();
+  const previewStories = storyConnection.stories;
+  const storyEnabled = storyConnection.enabled;
+
+  useEffect(() => {
+    if (!previewStories.length) {
+      setOwnerStoryViewerOpen(false);
+    }
+  }, [previewStories.length]);
+  const closeStoryComposer = useCallback(() => {
+    setStoryComposerOpen(false);
+  }, []);
+  const previewStoryPublication = useCallback(async (photo) => {
+    if (!storyEnabled || !(photo?.blob instanceof Blob)) {
+      throw new Error("STORY_PUBLICATION_UNAVAILABLE");
+    }
+    return await storyConnection.publish(photo);
+  }, [storyEnabled, storyConnection.publish]);
+
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -286,14 +314,25 @@ export default function BarberMobileApp() {
     window.dispatchEvent(new Event("barber-bookings-refresh"));
   }, [activeIndex]);
 
-  const handleBarberLogout = () => {
+  const handleBarberLogout = async () => {
     const confirmed = window.confirm("هل تريد تسجيل الخروج من لوحة الحلاق؟");
 
     if (!confirmed) {
       return;
     }
 
-    localStorage.removeItem("barberUser");
+    try {
+      await signOut(barberSessionAuth);
+    } catch {
+      window.alert("تعذر تسجيل الخروج، حاول مرة أخرى.");
+      return;
+    }
+
+    try {
+      localStorage.removeItem("barberUser");
+    } catch {
+      // Legacy cleanup only.
+    }
     setMoreNavOpen(false);
     navigate("/login", { replace: true });
   };
@@ -357,24 +396,68 @@ export default function BarberMobileApp() {
 
   return (
     <div className="barber-mobile-app" data-product-shell={["products","customer-store"].includes(TABS[activeIndex]?.id) ? "editorial" : undefined} dir="rtl">
+      {storyEnabled && ownerStoryViewerOpen && previewStories.length > 0 && (
+        <StoryViewer
+          stories={previewStories}
+          language="ar"
+          onClose={() => setOwnerStoryViewerOpen(false)}
+          loadImage={storyConnection.loadImage}
+          allowVideo={storyConnection.allowVideo}
+          loadVideo={storyConnection.loadVideo}
+          onDelete={async id => {
+            const story = previewStories.find(item => item.id === id);
+            if (!story) {
+              throw new Error("STORY_NOT_FOUND");
+            }
+            return storyConnection.remove(story);
+          }}
+          onHome={() => {
+            setOwnerStoryViewerOpen(false);
+            navigate("/");
+          }}
+          onAdd={() => {
+            setOwnerStoryViewerOpen(false);
+            setStoryComposerOpen(true);
+          }}
+        />
+      )}
+      {storyEnabled && storyComposerOpen && (
+        <StoryComposer
+          onClose={closeStoryComposer}
+          onPublish={previewStoryPublication}
+          allowVideo={storyConnection.allowVideo}
+          onHome={() => {
+            setStoryComposerOpen(false);
+            navigate("/");
+          }}
+        />
+      )}
       <header className="barber-app-header" data-no-page-swipe>
         <div className="barber-app-header-content">
           <button
             type="button"
             className="barber-app-home-button"
-            onClick={() => navigate("/")}
-            aria-label="العودة إلى الصفحة الرئيسية"
-            title="الرئيسية"
+            onClick={() => {
+              if (!storyEnabled) {
+                navigate("/");
+              } else if (previewStories.length) {
+                setOwnerStoryViewerOpen(true);
+              } else {
+                setStoryComposerOpen(true);
+              }
+            }}
+            aria-label={storyEnabled ? (previewStories.length ? "إدارة الستوري" : "إضافة ستوري") : "العودة إلى الصفحة الرئيسية"}
+            title={storyEnabled ? "إضافة ستوري" : "الرئيسية"}
             data-no-page-swipe
           >
-            <span className="barber-app-logo-shell">
+            <StoryRing count={previewStories.length} storyKey="local-preview-v1" language="ar" enableHint={false}><span className="barber-app-logo-shell">
               <img
                 src={barberLogo}
                 alt="Arfat Barber"
                 className="barber-app-logo"
                 draggable="false"
               />
-            </span>
+            </span></StoryRing>
           </button>
 
           <div className="barber-app-page-heading">

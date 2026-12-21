@@ -1,10 +1,14 @@
 // src/pages/Login.jsx
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { db } from "../firebase";
-import { collection, query, where, getDocs } from "firebase/firestore";
+import { auth } from "../firebase";
+import { authenticateBarber } from "../services/barberAuthService.mjs";
+
+const BARBER_ACCOUNTS = Object.freeze({
+  Arafat1999: "arfat99@example.com",
+});
 
 export default function Login() {
   const { t } = useTranslation();
@@ -12,39 +16,62 @@ export default function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
+
+    if (submittingRef.current) return;
+
     setError("");
 
-    if (!username || !password) {
+    if (!username.trim() || !password) {
       setError(t("fill_required_fields") || "يرجى تعبئة جميع الحقول");
       return;
     }
 
+    submittingRef.current = true;
+    setSubmitting(true);
+
     try {
-      const q = query(collection(db, "users"), where("username", "==", username));
-      const querySnapshot = await getDocs(q);
+      await authenticateBarber(
+        auth,
+        username,
+        password,
+        BARBER_ACCOUNTS
+      );
 
-      if (querySnapshot.empty) {
-        setError(t("wrong_username_or_password") || "اسم المستخدم أو كلمة المرور خاطئة");
-        return;
+      try {
+        localStorage.removeItem("barberUser");
+      } catch {
+        // Legacy storage is not an authority.
       }
 
-      let userDoc;
-      querySnapshot.forEach((doc) => {
-        userDoc = doc.data();
-      });
-
-      if (userDoc.password === password) {
-        localStorage.setItem("barberUser", JSON.stringify({ username: userDoc.username }));
-        navigate("/barber");
-      } else {
-        setError(t("wrong_username_or_password") || "اسم المستخدم أو كلمة المرور خاطئة");
-      }
+      setPassword("");
+      navigate("/barber", { replace: true });
     } catch (err) {
-      console.error(err);
-      setError(t("login_error") || "حدث خطأ أثناء تسجيل الدخول");
+      const code = err?.code || err?.message;
+
+      const invalidCredentials = [
+        "INVALID_CREDENTIALS",
+        "BARBER_PERMISSION_REQUIRED",
+        "auth/invalid-credential",
+        "auth/invalid-login-credentials",
+        "auth/user-not-found",
+        "auth/wrong-password",
+        "auth/user-disabled",
+        "auth/invalid-email"
+      ].includes(code);
+
+      setError(
+        invalidCredentials
+          ? t("wrong_username_or_password")
+          : t("login_error")
+      );
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
     }
   };
 
@@ -59,7 +86,7 @@ export default function Login() {
         </h2>
 
         {error && (
-          <p className="text-red-600 text-sm mb-4 text-center">{error}</p>
+          <p role="alert" className="text-red-600 text-sm mb-4 text-center">{error}</p>
         )}
 
         <form onSubmit={handleLogin} autoComplete="on" className="space-y-4">
@@ -98,7 +125,7 @@ export default function Login() {
           />
 
           <button
-            type="submit"
+            type="submit" disabled={submitting} aria-busy={submitting}
             className="
               w-full bg-gold text-white font-medium
               py-3 rounded-lg

@@ -1,6 +1,13 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import React, { useEffect, useState } from "react";
+import { onIdTokenChanged, getIdTokenResult } from "firebase/auth";
+import { auth } from "./firebase";
+import {
+  useBarberIdleSession,
+  isBarberIdleExpired,
+  expireBarberSession,
+} from "./hooks/useBarberIdleSession.mjs";
 
 import Home from "./pages/Home";
 import BookingIntro from "./pages/BookingIntro";
@@ -13,18 +20,94 @@ import Login from "./pages/Login";
 import BarberMobileApp from "./pages/barberPanel/BarberMobileApp";
 
 function PrivateRoute({ children }) {
-  const [loading, setLoading] = useState(true);
-
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [session, setSession] = useState({
+    loading: true,
+    allowed: false,
+    uid: null,
+  });
 
   useEffect(() => {
-    const user = localStorage.getItem("barberUser");
+    let active = true;
+    let generation = 0;
 
-    setIsLoggedIn(Boolean(user));
-    setLoading(false);
+    const deny = () => {
+      if (active) {
+        setSession({
+          loading: false,
+          allowed: false,
+          uid: null,
+        });
+      }
+    };
+
+    const unsubscribe = onIdTokenChanged(
+      auth,
+      async (user) => {
+        const request = ++generation;
+
+        if (!user) {
+          deny();
+          return;
+        }
+
+        if (active) {
+          setSession({
+            loading: true,
+            allowed: false,
+            uid: null,
+          });
+        }
+
+        try {
+          const result = await getIdTokenResult(user);
+
+          if (
+            !active ||
+            request !== generation ||
+            auth.currentUser?.uid !== user.uid
+          ) return;
+
+                    const allowed = result.claims.barber === true;
+
+          if (
+            allowed &&
+            isBarberIdleExpired(user.uid, result.authTime)
+          ) {
+            deny();
+            await expireBarberSession(user);
+            return;
+          }
+
+          setSession({
+            loading: false,
+            allowed,
+            uid: user.uid,
+            authTime: result.authTime,
+          });
+        } catch {
+          if (request === generation) deny();
+        }
+      },
+      () => {
+        generation++;
+        deny();
+      }
+    );
+
+    return () => {
+      active = false;
+      generation++;
+      unsubscribe();
+    };
   }, []);
 
-  if (loading) {
+  const idleLocked = useBarberIdleSession(
+    session.allowed,
+    session.uid,
+    session.authTime
+  );
+
+  if (session.loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         Loading...
@@ -32,7 +115,10 @@ function PrivateRoute({ children }) {
     );
   }
 
-  return isLoggedIn ? children : <Navigate to="/login" replace />;
+  return !idleLocked && session.allowed &&
+    auth.currentUser?.uid === session.uid
+    ? children
+    : <Navigate to="/login" replace />;
 }
 
 function ProtectedBarberApp() {
