@@ -133,7 +133,7 @@ export default function StoryComposer({ onClose, onPublish, onHome, allowVideo =
         setError(
           err.message === "INVALID_FILE_SIZE"
             ? "اختر صورة بحجم أقل من 20 ميجابايت."
-            : "تعذر تجهيز الصورة. جرّب صورة أخرى بصيغة JPG أو PNG."
+            : "تعذر تجهيز هذه الصورة. اختر صورة أخرى أو التقط صورة جديدة."
         );
       }
     } finally {
