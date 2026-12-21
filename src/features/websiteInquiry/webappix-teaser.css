@@ -83,3 +83,94 @@
     color: #a3e635;
   }
 }
+
+/* WebAppix compact footer integration */
+
+.webappix-teaser {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon brand action"
+    "icon title action"
+    "icon body action";
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 3px;
+  width: 100%;
+  max-width: 580px;
+  margin: 24px auto 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  text-align: start;
+}
+
+.webappix-teaser > .webappix-teaser-icon {
+  grid-area: icon;
+  align-self: center;
+  justify-self: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+.webappix-teaser > p:nth-of-type(1) {
+  grid-area: title;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.webappix-teaser > p:nth-of-type(2) {
+  grid-area: body;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.webappix-teaser > p:nth-of-type(3) {
+  grid-area: brand;
+  justify-self: start;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.webappix-teaser > .webappix-teaser-action {
+  grid-area: action;
+  justify-self: end;
+  margin: 0;
+  min-height: 48px;
+  min-width: 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.webappix-teaser-action svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .webappix-teaser {
+    grid-template-columns: 30px minmax(0, 1fr);
+    grid-template-areas:
+      "icon brand"
+      "icon title"
+      "icon body"
+      "action action";
+    column-gap: 10px;
+    margin-top: 20px;
+    padding: 12px;
+  }
+
+  .webappix-teaser > .webappix-teaser-action {
+    justify-self: stretch;
+    margin-top: 7px;
+    width: 100%;
+    min-height: 48px;
+  }
+}
