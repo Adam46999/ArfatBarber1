@@ -15,6 +15,8 @@ import {
   getIdTokenResult,
 } from "firebase/auth";
 
+import { withStoryDeadline } from "./storyPublicationDeadline.mjs";
+
 export const STORY_POLICY = Object.freeze({
   slots: 10,
   durationMs: 86400000,
@@ -153,17 +155,28 @@ export async function encodeStoryImage(photo) {
     throw new Error("INVALID_STORY_IMAGE");
   }
 
-  const url = await new Promise((resolve,reject) => {
-    const reader = new FileReader();
+  const buffer = await withStoryDeadline(
+    typeof blob.arrayBuffer === "function"
+      ? blob.arrayBuffer()
+      : new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error("IMAGE_READ_FAILED"));
+          reader.onabort = () => reject(new Error("IMAGE_READ_ABORTED"));
+          reader.readAsArrayBuffer(blob);
+        }),
+    8000,
+    "STORY_IMAGE_READ_TIMEOUT"
+  );
 
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = () =>
-      reject(new Error("IMAGE_READ_FAILED"));
-    reader.onabort = () =>
-      reject(new Error("IMAGE_READ_ABORTED"));
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
 
-    reader.readAsDataURL(blob);
-  });
+  for (let i = 0; i < bytes.length; i += 32768) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+  }
+
+  const url = "data:image/webp;base64," + btoa(binary);
 
   return validateImageUrl(url);
 }
@@ -265,7 +278,9 @@ export async function publishStory(
   photo,
   generation = crypto.randomUUID()
 ) {
-  const uid = await requireBarber(auth);
+  const uid = await withStoryDeadline(
+    requireBarber(auth), 10000, "STORY_AUTH_TIMEOUT"
+  );
 
   if (!validGeneration(generation)) {
     throw new Error("INVALID_STORY_GENERATION");
@@ -275,10 +290,12 @@ export async function publishStory(
 
   try {
     return await runTransaction(db,async transaction => {
-    const snapshots = await Promise.all(
-      slotIds.map(id =>
+    const snapshots = await withStoryDeadline(
+      Promise.all(slotIds.map(id =>
         transaction.get(doc(db,"storySlots",id))
-      )
+      )),
+      12000,
+      "STORY_SLOT_READ_TIMEOUT"
     );
 
     if (auth.currentUser?.uid !== uid) {

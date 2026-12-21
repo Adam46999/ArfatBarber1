@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Camera, Images, X, ImagePlus, LoaderCircle, Check } from "lucide-react";
 import { prepareStoryImage } from "../../services/storyImageProcessor.mjs";
 import { prepareStoryVideo } from "../../services/storyVideoProcessor.mjs";
+import { createImagePublicationController } from "../../services/storyPublicationDeadline.mjs";
 import "./storyComposer.css";
 
 export default function StoryComposer({ onClose, onPublish, onHome, allowVideo = false }) {
@@ -13,11 +14,16 @@ export default function StoryComposer({ onClose, onPublish, onHome, allowVideo =
   const videoAbort = useRef(null);
   const busy = useRef(false);
   const mounted = useRef(false);
+  const imagePublication = useRef(null);
+  if (!imagePublication.current) {
+    imagePublication.current = createImagePublicationController();
+  }
 
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState("");
   const [processing, setProcessing] = useState(false);
   const [publishing, setPublishing] = useState(false);
+  const [pendingConfirmation, setPendingConfirmation] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -88,7 +94,7 @@ export default function StoryComposer({ onClose, onPublish, onHome, allowVideo =
     const file = event.target.files?.[0];
     event.target.value = "";
 
-    if (!file || busy.current) return;
+    if (!file || busy.current || pendingConfirmation) return;
 
     videoAbort.current?.abort();
 
@@ -144,7 +150,7 @@ export default function StoryComposer({ onClose, onPublish, onHome, allowVideo =
   }
 
   function removePhoto() {
-    if (busy.current) return;
+    if (busy.current || pendingConfirmation) return;
     videoAbort.current?.abort();
     revision.current += 1;
     setPhoto(null);
@@ -162,16 +168,36 @@ export default function StoryComposer({ onClose, onPublish, onHome, allowVideo =
     setError("");
 
     try {
-      const result = await onPublish(photo);
+      const start = async () => {
+        const value = await onPublish(photo);
+
+        if (value?.committed !== true) {
+          throw new Error("PUBLICATION_NOT_CONFIRMED");
+        }
+
+        return value;
+      };
+
+      const result = photo.mediaType === "video"
+        ? await start()
+        : await imagePublication.current.wait(photo.blob, start);
+
+      if (!mounted.current) return;
+      setPendingConfirmation(false);
 
       if (result?.committed !== true) {
         throw new Error("PUBLICATION_NOT_CONFIRMED");
       }
 
       onClose();
-    } catch {
+    } catch (failure) {
       if (mounted.current) {
-        setError("تعذر نشر الستوري. المحتوى محفوظ في المعاينة، حاول مرة أخرى.");
+        const pending = failure.code === "STORY_PUBLICATION_PENDING";
+        setPendingConfirmation(pending);
+        setError(pending
+          ? "تأخر تأكيد النشر. صورتك محفوظة، اضغط تحقق من النشر قبل إعادة المحاولة."
+          : "تعذر نشر الستوري. المحتوى محفوظ في المعاينة، حاول مرة أخرى."
+        );
       }
     } finally {
       busy.current = false;
@@ -253,7 +279,7 @@ export default function StoryComposer({ onClose, onPublish, onHome, allowVideo =
               </div>
             )}
 
-            {photo && !publishing && (
+            {photo && !publishing && !pendingConfirmation && (
               <button
                 type="button"
                 className="story-composer-remove"
@@ -268,7 +294,7 @@ export default function StoryComposer({ onClose, onPublish, onHome, allowVideo =
           <div className="story-composer-sources">
             <button
               type="button"
-              disabled={publishing}
+              disabled={publishing || pendingConfirmation}
               onClick={() => camera.current?.click()}
             >
               <Camera size={22} aria-hidden="true" />
@@ -276,7 +302,7 @@ export default function StoryComposer({ onClose, onPublish, onHome, allowVideo =
             </button>
             <button
               type="button"
-              disabled={publishing}
+              disabled={publishing || pendingConfirmation}
               onClick={() => gallery.current?.click()}
             >
               <Images size={22} aria-hidden="true" />
@@ -303,7 +329,7 @@ export default function StoryComposer({ onClose, onPublish, onHome, allowVideo =
             ) : (
               <Check size={21} aria-hidden="true" />
             )}
-            {publishing ? "جاري النشر..." : "نشر الستوري"}
+            {publishing ? "جاري النشر..." : pendingConfirmation ? "تحقق من النشر" : "نشر الستوري"}
           </button>
 
           <p>تظهر الستوري للزبائن لمدة 24 ساعة</p>
