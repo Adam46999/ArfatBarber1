@@ -1089,3 +1089,38 @@ html[data-arfat-theme="dark"] .barber-story-button:focus-visible {
     transition: none;
   }
 }
+
+/* ARFAT S13.5 - Centered barber identity */
+
+.barber-app-header .barber-app-header-content {
+  direction: ltr;
+  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+}
+
+.barber-app-header-content > .barber-app-home-button {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+}
+
+.barber-app-header-content > .barber-app-page-heading {
+  grid-column: 1;
+  grid-row: 1;
+  direction: rtl;
+  min-width: 0;
+  justify-self: stretch;
+}
+
+.barber-app-header-content > .barber-app-story-tools {
+  grid-column: 3;
+  grid-row: 1;
+  direction: rtl;
+  justify-content: flex-start;
+  justify-self: stretch;
+}
+
+@media (max-width: 380px) {
+  .barber-app-header .barber-app-header-content {
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  }
+}

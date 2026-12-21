@@ -1,12 +1,11 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 
-import React, { useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { onIdTokenChanged, getIdTokenResult } from "firebase/auth";
 import { auth } from "./firebase";
 import {
   useBarberIdleSession,
   isBarberIdleExpired,
-  expireBarberSession,
 } from "./hooks/useBarberIdleSession.mjs";
 
 import Home from "./pages/Home";
@@ -19,7 +18,9 @@ import Login from "./pages/Login";
 
 import BarberMobileApp from "./pages/barberPanel/BarberMobileApp";
 
-function PrivateRoute({ children }) {
+const BarberSessionContext = createContext(null);
+
+function useVerifiedBarberSession() {
   const [session, setSession] = useState({
     loading: true,
     allowed: false,
@@ -64,24 +65,18 @@ function PrivateRoute({ children }) {
           if (
             !active ||
             request !== generation ||
-            auth.currentUser?.uid !== user.uid
+            auth.currentUser !== user
           ) return;
 
                     const allowed = result.claims.barber === true;
 
-          if (
-            allowed &&
-            isBarberIdleExpired(user.uid, result.authTime)
-          ) {
-            deny();
-            await expireBarberSession(user);
-            return;
-          }
+
 
           setSession({
             loading: false,
             allowed,
             uid: user.uid,
+            user,
             authTime: result.authTime,
           });
         } catch {
@@ -101,6 +96,12 @@ function PrivateRoute({ children }) {
     };
   }, []);
 
+  return session;
+}
+
+function PrivateRoute({ children }) {
+  const session = useContext(BarberSessionContext);
+
   const idleLocked = useBarberIdleSession(
     session.allowed,
     session.uid,
@@ -116,7 +117,9 @@ function PrivateRoute({ children }) {
   }
 
   return !idleLocked && session.allowed &&
-    auth.currentUser?.uid === session.uid
+    auth.currentUser === session.user &&
+    auth.currentUser?.uid === session.uid &&
+    !isBarberIdleExpired(session.uid, session.authTime)
     ? children
     : <Navigate to="/login" replace />;
 }
@@ -130,7 +133,10 @@ function ProtectedBarberApp() {
 }
 
 export default function AppRoutes() {
+  const session = useVerifiedBarberSession();
+
   return (
+    <BarberSessionContext.Provider value={session}>
     <Routes>
       <Route path="/" element={<Home />} />
 
@@ -204,5 +210,6 @@ export default function AppRoutes() {
 
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </BarberSessionContext.Provider>
   );
 }

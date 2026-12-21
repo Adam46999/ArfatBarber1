@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 // src/components/layout/Footer.jsx
 
 import { useTranslation } from "react-i18next";
@@ -160,8 +161,8 @@ function Footer() {
         </div>
       </div>
 
-      <a
-        href="/barber"
+      <Link
+        to="/barber"
         className={[
           "absolute bottom-4 left-4 z-10",
           "font-serif text-sm font-bold text-[#c9a54f]",
@@ -174,7 +175,7 @@ function Footer() {
         })}
       >
         Arfat Barber
-      </a>
+      </Link>
     </footer>
   );
 }
