@@ -9,18 +9,21 @@ import "./webappix-teaser.css";
 const copy = {
   ar: {
     title: "عجبك الموقع؟",
-    body: "مصلحتك بتستاهل حضور رقمي احترافي.",
-    action: "خلّينا نبني موقعك"
+    body: "مواقع وتطبيقات مصممة خصيصًا لمصلحتك.",
+    action: "خلّينا نحكي عن مشروعك",
+    note: "استشارة أولية بدون التزام"
   },
   he: {
     title: "אהבתם את האתר?",
-    body: "גם לעסק שלכם מגיעה נוכחות דיגיטלית מקצועית.",
-    action: "בואו נבנה את האתר שלכם"
+    body: "אתרים ואפליקציות בהתאמה אישית לעסק שלכם.",
+    action: "בואו נדבר על הפרויקט שלכם",
+    note: "ייעוץ ראשוני ללא התחייבות"
   },
   en: {
     title: "Like this website?",
-    body: "Give your business a professional digital presence.",
-    action: "Let's build your website"
+    body: "Websites and apps designed for your business.",
+    action: "Let's talk about your project",
+    note: "Initial consultation, no obligation"
   }
 };
 
@@ -80,28 +83,44 @@ export default function WebsiteInquiryTeaser() {
   const t = copy[language];
 
   return (
-    <aside ref={cardRef} data-webappix-visible={visible ? "true" : "false"}
+    <aside
+      ref={cardRef}
+      data-webappix-visible={visible ? "true" : "false"}
       dir={language === "en" ? "ltr" : "rtl"}
       lang={language}
-      className="webappix-teaser mt-10 rounded-2xl border border-white/10 bg-[#181c18] p-5 text-center"
+      className="webappix-teaser"
     >
-      <MonitorSmartphone size={26} className="webappix-teaser-icon mx-auto text-[#a3e635]" aria-hidden="true" />
+      <div className="webappix-teaser-main">
+        <div className="webappix-teaser-mark">
+          <MonitorSmartphone
+            size={24}
+            className="webappix-teaser-icon"
+            aria-hidden="true"
+          />
+        </div>
 
-      <p className="mt-3 text-lg font-bold text-white">{t.title}</p>
-      <p className="mt-1 text-sm leading-6 text-[#c1c9be]">{t.body}</p>
+        <div className="webappix-teaser-copy">
+          <span className="webappix-teaser-brand" dir="ltr">
+            Web<span>Appix</span>
+          </span>
 
-      <Link
-        data-testid="website-inquiry-teaser"
-        to={WEBAPPIX_ROUTE}
-        className="webappix-teaser-action mt-4 inline-flex min-h-[48px] max-w-full items-center justify-center gap-2 rounded-xl bg-[#a3e635] px-4 py-3 text-sm font-bold text-[#17210a] transition hover:bg-[#bef264] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a3e635]"
-      >
-        {t.action}
-        <ArrowUpRight size={17} aria-hidden="true" />
-      </Link>
+          <p className="webappix-teaser-title">{t.title}</p>
+          <p className="webappix-teaser-body">{t.body}</p>
+        </div>
+      </div>
 
-      <p dir="ltr" className="mt-3 text-xs font-semibold tracking-wide text-[#a3e635]">
-        WebAppix
-      </p>
+      <div className="webappix-teaser-cta">
+        <Link
+          data-testid="website-inquiry-teaser"
+          to={WEBAPPIX_ROUTE}
+          className="webappix-teaser-action"
+        >
+          <span>{t.action}</span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+
+        <p className="webappix-teaser-note">{t.note}</p>
+      </div>
     </aside>
   );
 }
