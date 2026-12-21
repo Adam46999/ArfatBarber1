@@ -3,7 +3,7 @@ import { auth as barberSessionAuth } from "../../firebase";
 import StoryViewer from "../../components/stories/StoryViewer";
 import { useStoryConnection } from "../../components/stories/useStoryConnection";
 import StoryComposer from "../../components/stories/StoryComposer";
-import StoryRing from "../../components/stories/StoryRing";
+import BarberStoryButton from "./components/BarberStoryButton";
 const storyPreview = import.meta.env.DEV && new URLSearchParams(window.location.search).get("storiesPreview") === "1";
 import ThemeSelector from "../../components/layout/ThemeSelector";
 // src/pages/barberPanel/BarberMobileApp.jsx
@@ -433,31 +433,31 @@ export default function BarberMobileApp() {
         />
       )}
       <header className="barber-app-header" data-no-page-swipe>
-        <div className="barber-app-header-content">
+        <div
+          className="barber-app-header-content"
+          data-story-tools={
+            storyEnabled &&
+            ["products","customer-store"].includes(TABS[activeIndex]?.id)
+              ? "with-theme"
+              : undefined
+          }
+        >
           <button
             type="button"
             className="barber-app-home-button"
-            onClick={() => {
-              if (!storyEnabled) {
-                navigate("/");
-              } else if (previewStories.length) {
-                setOwnerStoryViewerOpen(true);
-              } else {
-                setStoryComposerOpen(true);
-              }
-            }}
-            aria-label={storyEnabled ? (previewStories.length ? "إدارة الستوري" : "إضافة ستوري") : "العودة إلى الصفحة الرئيسية"}
-            title={storyEnabled ? "إضافة ستوري" : "الرئيسية"}
+            onClick={() => navigate("/")}
+            aria-label="العودة إلى الصفحة الرئيسية"
+            title="الرئيسية"
             data-no-page-swipe
           >
-            <StoryRing count={previewStories.length} storyKey="local-preview-v1" language="ar" enableHint={false}><span className="barber-app-logo-shell">
+            <span className="barber-app-logo-shell">
               <img
                 src={barberLogo}
                 alt="Arfat Barber"
                 className="barber-app-logo"
                 draggable="false"
               />
-            </span></StoryRing>
+            </span>
           </button>
 
           <div className="barber-app-page-heading">
@@ -470,7 +470,27 @@ export default function BarberMobileApp() {
             </h1>
           </div>
 
-          {["products","customer-store"].includes(TABS[activeIndex]?.id) ? <div className="flex h-11 w-11 items-center justify-center"><ThemeSelector /></div> : <span className="barber-app-header-balance" aria-hidden="true" />}
+          <div className="barber-app-story-tools">
+            {storyEnabled && (
+              <BarberStoryButton
+                stories={previewStories}
+                loadImage={storyConnection.loadImage}
+                onClick={() => {
+                  if (previewStories.length) {
+                    setOwnerStoryViewerOpen(true);
+                  } else {
+                    setStoryComposerOpen(true);
+                  }
+                }}
+              />
+            )}
+
+            {["products","customer-store"].includes(TABS[activeIndex]?.id)
+              ? <div className="flex h-11 w-11 items-center justify-center"><ThemeSelector /></div>
+              : !storyEnabled
+                ? <span className="barber-app-header-balance" aria-hidden="true" />
+                : null}
+          </div>
         </div>
       {["products","customer-store"].includes(TABS[activeIndex]?.id) && <div className="product-workspace-switch" role="group" aria-label="عرض المنتجات" data-no-page-swipe>{[["products","إدارة المنتجات",FaBoxOpen],["customer-store","متجر الزبائن",FaStore]].map(([id,label,Icon])=><button key={id} type="button" aria-pressed={TABS[activeIndex]?.id===id} onClick={()=>{setMoreNavOpen(false);goToTab(TABS.findIndex(tab=>tab.id===id),{immediate:true});}}><Icon aria-hidden="true"/><span>{label}</span></button>)}</div>}
       </header>
