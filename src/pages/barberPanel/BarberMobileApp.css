@@ -1090,25 +1090,31 @@ html[data-arfat-theme="dark"] .barber-story-button:focus-visible {
   }
 }
 
-/* ARFAT S13.5 - Centered barber identity */
+/* ARFAT S13.8 - Left logo, centered title, right story */
 
 .barber-app-header .barber-app-header-content {
   direction: ltr;
-  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+}
+
+.barber-app-header .barber-app-header-content[data-story-tools="with-theme"] {
+  grid-template-columns: 98px minmax(0, 1fr) 98px;
 }
 
 .barber-app-header-content > .barber-app-home-button {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 1;
-  justify-self: center;
+  justify-self: start;
 }
 
 .barber-app-header-content > .barber-app-page-heading {
-  grid-column: 1;
+  grid-column: 2;
   grid-row: 1;
   direction: rtl;
   min-width: 0;
   justify-self: stretch;
+  align-items: center;
+  text-align: center;
 }
 
 .barber-app-header-content > .barber-app-story-tools {
@@ -1121,6 +1127,10 @@ html[data-arfat-theme="dark"] .barber-story-button:focus-visible {
 
 @media (max-width: 380px) {
   .barber-app-header .barber-app-header-content {
-    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+
+  .barber-app-header .barber-app-header-content[data-story-tools="with-theme"] {
+    grid-template-columns: 94px minmax(0, 1fr) 94px;
   }
 }
