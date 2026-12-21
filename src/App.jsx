@@ -14,7 +14,7 @@ import { showForegroundNotification } from "./services/foregroundNotification";
 function App() {
   const { i18n } = useTranslation();
   const location = useLocation();
-  const isBarberRoute = location.pathname.startsWith("/barber");
+  const isBarberRoute = location.pathname.startsWith("/barber"); const isWebsiteInquiry = location.pathname.replace(/\/+$/, "").toLowerCase() === "/website-request";
   const isArabic = i18n.language === "ar";
   const fontClass = isArabic ? "font-ar" : "font-body";
 
@@ -37,9 +37,9 @@ function App() {
 
   return (
     <div className={`${fontClass} min-h-screen ${["/", "/booking", "/booking-form", "/contact"].includes(location.pathname) ? "arfat-public" : ""}`}>
-      {!isBarberRoute && <Header />}
+      {!isBarberRoute && !isWebsiteInquiry && <Header />}
       <AppRoutes />
-      <FloatingWhatsappButton />
+      {!isWebsiteInquiry && <FloatingWhatsappButton />}
     </div>
   );
 }

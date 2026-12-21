@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import WebsiteInquiryTeaser from "../../features/websiteInquiry/WebsiteInquiryTeaser";
 // src/components/layout/Footer.jsx
 
 import { useTranslation } from "react-i18next";
@@ -151,6 +152,7 @@ function Footer() {
           </div>
         </div>
 
+        <WebsiteInquiryTeaser />
         <div className="mt-8 border-t border-white/[0.08] pt-5">
           <p className="text-center text-xs leading-6 text-white/55">
             © {currentYear} Arfat Barber.{" "}

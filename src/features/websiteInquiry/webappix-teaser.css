@@ -1,0 +1,85 @@
+/* WebAppix - restrained dual-brand color transition */
+
+.webappix-teaser {
+  background-color: #201c16;
+  border-color: #61513a;
+
+  animation: webappix-teaser-card-cycle 12s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.webappix-teaser .webappix-teaser-icon {
+  color: #d4b477;
+  animation: webappix-teaser-ink-cycle 12s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.webappix-teaser .webappix-teaser-action {
+  background-color: #d4b477;
+  color: #17210a;
+  animation: webappix-teaser-action-cycle 12s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+@keyframes webappix-teaser-card-cycle {
+  0%, 25%, 82%, 100% {
+    background-color: #201c16;
+    border-color: #61513a;
+  }
+  42%, 65% {
+    background-color: #181f15;
+    border-color: #516834;
+  }
+}
+
+@keyframes webappix-teaser-ink-cycle {
+  0%, 25%, 82%, 100% {
+    color: #d4b477;
+  }
+  42%, 65% {
+    color: #a3e635;
+  }
+}
+
+@keyframes webappix-teaser-action-cycle {
+  0%, 25%, 82%, 100% {
+    background-color: #d4b477;
+  }
+  42%, 65% {
+    background-color: #a3e635;
+  }
+}
+
+.webappix-teaser[data-webappix-visible="true"],
+.webappix-teaser[data-webappix-visible="true"] .webappix-teaser-icon,
+.webappix-teaser[data-webappix-visible="true"] .webappix-teaser-action {
+  animation-play-state: running;
+}
+
+.webappix-teaser:is(:hover, :focus-within),
+.webappix-teaser:is(:hover, :focus-within) .webappix-teaser-icon,
+.webappix-teaser:is(:hover, :focus-within) .webappix-teaser-action {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .webappix-teaser,
+  .webappix-teaser .webappix-teaser-icon,
+  .webappix-teaser .webappix-teaser-action {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .webappix-teaser {
+    background-color: #1b2018;
+  }
+
+  .webappix-teaser .webappix-teaser-action {
+    background-color: #d4b477;
+  }
+
+  .webappix-teaser .webappix-teaser-icon {
+    color: #a3e635;
+  }
+}

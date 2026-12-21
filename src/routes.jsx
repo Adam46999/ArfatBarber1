@@ -18,6 +18,8 @@ import Login from "./pages/Login";
 
 import BarberMobileApp from "./pages/barberPanel/BarberMobileApp";
 
+const WebsiteInquiryPage = React.lazy(() => import("./features/websiteInquiry/WebsiteInquiryPage"));
+
 const BarberSessionContext = createContext(null);
 
 function useVerifiedBarberSession() {
@@ -145,6 +147,14 @@ export default function AppRoutes() {
       <Route path="/booking-form" element={<BookingForm />} />
 
       <Route path="/contact" element={<Contact />} />
+      <Route
+        path="/website-request"
+        element={
+          <React.Suspense fallback={<main className="min-h-screen grid place-items-center bg-[#171717] text-[#a3e635]">WebAppix</main>}>
+            <WebsiteInquiryPage />
+          </React.Suspense>
+        }
+      />
 
       <Route
         path="/products"
